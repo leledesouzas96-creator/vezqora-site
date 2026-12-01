@@ -64,7 +64,6 @@
       color: var(--text-primary);
     }
 
-    /* Somente o "V" grande e brilhoso pulsa, sem esfera ou fundo ao redor */
     .v-glow-pulse {
       display: inline-flex;
       align-items: center;
@@ -266,7 +265,37 @@
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+    }
+
+    .voice-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 8px;
+      align-items: center;
+    }
+
+    .voice-select {
+      width: 100%;
+      background: #090614;
+      color: #fff;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .btn-sound-toggle {
+      background: var(--bg-elevated);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn-mic-only {
@@ -292,7 +321,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-height: 440px;
+      max-height: 420px;
       overflow-y: auto;
       padding-right: 4px;
       margin-bottom: 14px;
@@ -302,7 +331,22 @@
     .msg-bot { align-self: flex-start; background: var(--bg-elevated); border: 1px solid var(--line-subtle); color: var(--text-primary); }
     .msg-user { align-self: flex-end; background: var(--grad-brand); color: #fff; font-weight: 500; }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .msg-tools { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn-listen {
+      background: #100c22;
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-listen:disabled { opacity: 0.6; cursor: wait; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 
     .chip {
       background: var(--bg-elevated);
@@ -493,8 +537,8 @@
           <div class="stat-label">Escopo ajustado ao seu fluxo</div>
         </div>
         <div class="stat-item">
-          <div class="stat-value">Ativação por Voz</div>
-          <div class="stat-label">Fale direto com o microfone</div>
+          <div class="stat-value">Voz + Microfone</div>
+          <div class="stat-label">Fale e ouça respostas com a IA</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">Briefing Automático</div>
@@ -516,6 +560,19 @@
         <button class="btn-mic-only" id="btn-mic" type="button" onclick="alternarMicrofone()">
           🎙️ Falar com a IA por Voz
         </button>
+        <div class="voice-row">
+          <select class="voice-select" id="voz-gemini-select" aria-label="Voz do Gemini">
+            <option value="Charon" selected>Voz Gemini: Charon</option>
+            <option value="Aoede">Voz Gemini: Aoede</option>
+            <option value="Kore">Voz Gemini: Kore</option>
+            <option value="Puck">Voz Gemini: Puck</option>
+            <option value="Fenrir">Voz Gemini: Fenrir</option>
+            <option value="Leda">Voz Gemini: Leda</option>
+          </select>
+          <button class="btn-sound-toggle" id="btn-som" type="button" onclick="alternarSom()">
+            🔊 Voz: Ativa
+          </button>
+        </div>
         <div class="mic-hint">Toque no microfone para falar com a IA</div>
       </div>
 
@@ -741,12 +798,14 @@
   </a>
 
   <script>
-    // Substitua pela URL completa do seu Cloudflare Worker (ex.: "https://vezqora-ia.seu-subdominio.workers.dev")
-    const WORKER_URL = "https://vezqora-ia.workers.dev";
+    const WORKER_URL = "https://vezqoraai.vezqoraai.workers.dev";
     const SHEETS_WEBHOOK = "https://script.google.com/macros/s/AKfycbwNe6oNJ-rjj2uDWUwQr2ekJc9fC8-9fY62BMzx8H0RhqRgOr2NSt7ezhR4rbx-hfsz/exec";
     const WHATSAPP_VEZQORA = "5551991895177";
 
+    let somAtivo = true;
     let enviandoTexto = false;
+    let audioAtual = null;
+    let audioUrlAtual = null;
     let recognition = null;
     let ouvindo = false;
     let promptOpcaoSelecionada = "";
@@ -756,6 +815,8 @@
     const chatInput = document.getElementById("chat-input");
     const btnSend = document.getElementById("btn-send");
     const statusNote = document.getElementById("status-note");
+    const voiceSelect = document.getElementById("voz-gemini-select");
+    const btnSom = document.getElementById("btn-som");
     const btnMic = document.getElementById("btn-mic");
     const vHero = document.getElementById("v-hero");
     const vLive = document.getElementById("v-live");
@@ -776,9 +837,155 @@
       liveStatePill.textContent = rotulo;
     }
 
+    function getVozSelecionada() {
+      return String(voiceSelect.value || "Charon").trim() || "Charon";
+    }
+
     function irParaChat() {
       document.getElementById("assistente-vezqora").scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(() => chatInput.focus(), 250);
+    }
+
+    function pararAudioAtual() {
+      if (audioAtual) {
+        audioAtual.pause();
+        audioAtual.currentTime = 0;
+        audioAtual = null;
+      }
+      if (audioUrlAtual) {
+        URL.revokeObjectURL(audioUrlAtual);
+        audioUrlAtual = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (!enviandoTexto && !ouvindo) {
+        definirEstadoV(false, "Voz por Microfone • IA");
+      }
+    }
+
+    function alternarSom() {
+      somAtivo = !somAtivo;
+      btnSom.textContent = somAtivo ? "🔊 Voz: Ativa" : "🔇 Voz: Muda";
+      if (!somAtivo) {
+        pararAudioAtual();
+      }
+    }
+
+    function falarFallbackNavegador(texto) {
+      if (!("speechSynthesis" in window)) return false;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(texto);
+      utter.lang = "pt-BR";
+      utter.onstart = () => definirEstadoV(true, "Falando...");
+      utter.onend = () => definirEstadoV(false, "Voz por Microfone • IA");
+      utter.onerror = () => definirEstadoV(false, "Voz por Microfone • IA");
+      window.speechSynthesis.speak(utter);
+      return true;
+    }
+
+    function pcm16Base64ToWavBlob(base64Pcm, sampleRate = 24000, numChannels = 1) {
+      const binaryString = atob(base64Pcm);
+      const pcmLength = binaryString.length;
+      const buffer = new ArrayBuffer(44 + pcmLength);
+      const view = new DataView(buffer);
+
+      const writeAscii = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeAscii(0, "RIFF");
+      view.setUint32(4, 36 + pcmLength, true);
+      writeAscii(8, "WAVE");
+      writeAscii(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true);
+      view.setUint16(34, 16, true);
+      writeAscii(36, "data");
+      view.setUint32(40, pcmLength, true);
+
+      for (let i = 0; i < pcmLength; i++) {
+        view.setUint8(44 + i, binaryString.charCodeAt(i));
+      }
+
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    async function tocarAudioBase64(audioBase64, audioMimeType = "audio/L16;rate=24000") {
+      if (!audioBase64) return false;
+      pararAudioAtual();
+
+      const rateMatch = /rate=(\d+)/.exec(audioMimeType || "");
+      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+      const wavBlob = pcm16Base64ToWavBlob(audioBase64, sampleRate, 1);
+
+      audioUrlAtual = URL.createObjectURL(wavBlob);
+      audioAtual = new Audio(audioUrlAtual);
+
+      audioAtual.onplay = () => definirEstadoV(true, "Falando com voz Gemini...");
+      audioAtual.onended = () => {
+        if (audioUrlAtual) {
+          URL.revokeObjectURL(audioUrlAtual);
+          audioUrlAtual = null;
+        }
+        audioAtual = null;
+        definirEstadoV(false, "Voz por Microfone • IA");
+      };
+
+      await audioAtual.play();
+      return true;
+    }
+
+    async function ouvirComVozGemini(texto, botaoEl = null) {
+      const textoLimpo = String(texto || "").trim();
+      if (!textoLimpo) return;
+
+      const voiceName = getVozSelecionada();
+      const textoOriginalBtn = botaoEl ? botaoEl.textContent : "";
+
+      try {
+        if (botaoEl) {
+          botaoEl.disabled = true;
+          botaoEl.textContent = `⏳ Voz ${voiceName}...`;
+        }
+        definirEstadoV(true, `Gerando voz ${voiceName}...`);
+        statusNote.textContent = `Gerando voz Gemini (${voiceName})...`;
+
+        const res = await fetch(`${WORKER_URL}/api/tts`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: textoLimpo,
+            voiceName
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.audioBase64) {
+          throw new Error(data.details || data.error || "Rota /api/tts indisponível");
+        }
+
+        await tocarAudioBase64(data.audioBase64, data.audioMimeType);
+        statusNote.textContent = `Voz Gemini ativa: ${voiceName}`;
+      } catch (err) {
+        if (falarFallbackNavegador(textoLimpo)) {
+          statusNote.textContent = `Rota /api/tts ainda não configurada no Worker — usando voz local do navegador.`;
+        } else {
+          definirEstadoV(false, "Voz por Microfone • IA");
+          statusNote.textContent = `Voz indisponível no momento (${err.message}).`;
+        }
+      } finally {
+        if (botaoEl) {
+          botaoEl.disabled = false;
+          botaoEl.textContent = textoOriginalBtn || "🔊 Ouvir resposta";
+        }
+      }
     }
 
     function abrirOpcao(titulo, descricao, mensagemIa, imagemUrl = "", siteUrl = "") {
@@ -855,14 +1062,29 @@
       textoNode.textContent = "Digitando...";
       div.appendChild(textoNode);
 
+      const tools = document.createElement("div");
+      tools.className = "msg-tools";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-listen";
+      btn.textContent = "🔊 Ouvir resposta";
+      tools.appendChild(btn);
+
+      div.appendChild(tools);
       chatBox.appendChild(div);
       chatBox.scrollTop = chatBox.scrollHeight;
 
+      let textoAtual = "";
+      btn.onclick = () => ouvirComVozGemini(textoAtual, btn);
+
       return {
         atualizar(novoTexto) {
+          textoAtual = novoTexto;
           textoNode.textContent = novoTexto || "Digitando...";
           chatBox.scrollTop = chatBox.scrollHeight;
-        }
+        },
+        btn
       };
     }
 
@@ -902,13 +1124,16 @@
 
     function respostaLocalTriagem(msg) {
       const lower = msg.toLowerCase();
-      let solucaoSugerida = "um projeto sob medida";
-      if (lower.includes("site")) solucaoSugerida = "um Site Profissional com IA";
-      else if (lower.includes("app") || lower.includes("aplicativo")) solucaoSugerida = "um Aplicativo Interativo";
-      else if (lower.includes("agente") || lower.includes("ia")) solucaoSugerida = "um Agente de IA";
-      else if (lower.includes("sistema")) solucaoSugerida = "um Sistema Personalizado";
-
-      return `Perfeito, podemos estruturar ${solucaoSugerida} para o seu negócio. Qual é o seu ramo de atuação e o que você precisa automatizar ou melhorar hoje? Se quiser, já pode me deixar seu nome e WhatsApp com DDD.`;
+      if (lower.includes("salão") || lower.includes("salao") || lower.includes("beleza")) {
+        return "Para um Salão de Beleza, a IA apresenta serviços, tira dúvidas de horários e envia alerta automático do agendamento. Qual é o seu principal gargalo hoje?";
+      }
+      if (lower.includes("hamburguer") || lower.includes("burger")) {
+        return "Para uma Hamburgueria, o agente guia o cliente pelo cardápio, monta o pedido e coleta endereço ou retirada. Vocês atendem mais por WhatsApp ou link próprio?";
+      }
+      if (lower.includes("roupa") || lower.includes("loja") || lower.includes("varejo")) {
+        return "Para uma Loja de Roupas, a IA ajuda com tamanhos, disponibilidade e encaminha o cliente pronto para comprar. Qual é o foco da loja hoje?";
+      }
+      return "Podemos estruturar uma solução sob medida para o seu negócio. Qual é o seu ramo, o que você quer automatizar e qual seu WhatsApp com DDD?";
     }
 
     async function enviarMensagem(texto) {
@@ -932,6 +1157,7 @@
           body: JSON.stringify({
             message: msgLimpa,
             history: historico.slice(-10),
+            voiceName: getVozSelecionada(),
             stream: true,
             includeAudio: false
           })
@@ -1001,16 +1227,26 @@
         } else {
           statusNote.textContent = "";
         }
+
+        if (somAtivo && cleanReply) {
+          ouvirComVozGemini(cleanReply, botMsg.btn).catch(() => {});
+        } else {
+          definirEstadoV(false, "Voz por Microfone • IA");
+        }
       } catch (err) {
         console.error(err);
         const fallbackReply = respostaLocalTriagem(msgLimpa);
         botMsg.atualizar(fallbackReply);
         historico.push({ role: "assistant", content: fallbackReply });
         statusNote.textContent = `Worker sem resposta (${err.message}) — usando modo local de triagem`;
+        if (somAtivo) {
+          falarFallbackNavegador(fallbackReply);
+        } else {
+          definirEstadoV(false, "Voz por Microfone • IA");
+        }
       } finally {
         enviandoTexto = false;
         btnSend.disabled = false;
-        definirEstadoV(false, "Voz por Microfone • IA");
         chatInput.focus();
       }
     }
@@ -1056,7 +1292,7 @@
         ouvindo = false;
         btnMic.textContent = "🎙️ Falar com a IA por Voz";
         btnMic.classList.remove("listening");
-        if (!enviandoTexto) {
+        if (!enviandoTexto && !audioAtual) {
           definirEstadoV(false, "Voz por Microfone • IA");
         }
       };
