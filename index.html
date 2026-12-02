@@ -17,8 +17,9 @@
       --text-muted: #7f78a2;
       --accent-green: #10b981;
       --grad-brand: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #ec4899 100%);
+      --grad-v-bright: linear-gradient(135deg, #60a5fa 0%, #c084fc 48%, #f472b6 100%);
       --v-voice-scale: 1;
-      --v-voice-glow: 24px;
+      --v-voice-glow: 32px;
     }
 
     * {
@@ -34,8 +35,8 @@
 
     body {
       background:
-        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(124, 58, 237, 0.25), transparent 65%),
-        radial-gradient(ellipse 50% 35% at 90% 20%, rgba(236, 72, 153, 0.12), transparent 60%),
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(124, 58, 237, 0.28), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 90% 20%, rgba(236, 72, 153, 0.14), transparent 60%),
         var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
@@ -66,64 +67,69 @@
       color: var(--text-primary);
     }
 
-    /* Somente o "V" grande e brilhoso pulsa, sem esfera ou fundo ao redor */
+    /* "V" super brilhante e pulsante sem esfera ao redor */
     .v-glow-pulse {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      background: var(--grad-brand);
+      background: var(--grad-v-bright);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
-        drop-shadow(0 0 14px rgba(139, 92, 246, 0.82))
-        drop-shadow(0 0 28px rgba(236, 72, 153, 0.58));
-      animation: pulseVGlow 1.8s infinite ease-in-out;
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.55))
+        drop-shadow(0 0 24px rgba(139, 92, 246, 0.98))
+        drop-shadow(0 0 46px rgba(236, 72, 153, 0.88));
+      animation: pulseVGlowSuper 1.35s infinite ease-in-out;
       user-select: none;
       will-change: transform, filter;
-      transition: transform 0.06s linear;
+      transition: transform 0.05s linear;
     }
 
-    .v-top { font-size: 32px; line-height: 1; width: 36px; height: 36px; }
-    .v-hero-giant { font-size: 124px; line-height: 1; width: 138px; height: 138px; margin: 0 auto 14px; }
-    .v-ai-big { font-size: 52px; line-height: 1; width: 58px; height: 58px; }
+    .v-top { font-size: 34px; line-height: 1; width: 38px; height: 38px; }
+    .v-hero-giant { font-size: 132px; line-height: 1; width: 146px; height: 146px; margin: 0 auto 14px; }
+    .v-ai-big { font-size: 54px; line-height: 1; width: 60px; height: 60px; }
 
-    /* Estado ouvindo: brilho azul/violeta suave */
+    /* Estado ouvindo: brilho intenso verde/azul */
     .v-glow-pulse.listening {
-      animation: listenVGlow 1.1s infinite ease-in-out;
+      animation: listenVGlowSuper 0.85s infinite ease-in-out;
       filter:
-        drop-shadow(0 0 18px rgba(16, 185, 129, 0.9))
-        drop-shadow(0 0 36px rgba(59, 130, 246, 0.85));
+        drop-shadow(0 0 12px rgba(255, 255, 255, 0.65))
+        drop-shadow(0 0 28px rgba(16, 185, 129, 0.98))
+        drop-shadow(0 0 54px rgba(59, 130, 246, 0.95));
     }
 
-    /* Estado falando: pulsa e brilha em tempo real conforme o áudio da IA */
+    /* Estado falando: pulsa e brilha fortemente no ritmo real da voz */
     .v-glow-pulse.speaking {
       animation: none;
       transform: scale(var(--v-voice-scale));
       filter:
-        drop-shadow(0 0 var(--v-voice-glow) rgba(59, 130, 246, 0.98))
-        drop-shadow(0 0 calc(var(--v-voice-glow) * 1.55) rgba(168, 85, 247, 0.95))
-        drop-shadow(0 0 calc(var(--v-voice-glow) * 2.1) rgba(236, 72, 153, 0.92));
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.8))
+        drop-shadow(0 0 var(--v-voice-glow) rgba(96, 165, 250, 1))
+        drop-shadow(0 0 calc(var(--v-voice-glow) * 1.65) rgba(192, 132, 252, 0.98))
+        drop-shadow(0 0 calc(var(--v-voice-glow) * 2.3) rgba(244, 114, 182, 0.95));
     }
 
-    @keyframes pulseVGlow {
+    @keyframes pulseVGlowSuper {
       0%, 100% {
-        transform: scale(1);
+        transform: scale(0.97);
         filter:
-          drop-shadow(0 0 12px rgba(139, 92, 246, 0.72))
-          drop-shadow(0 0 24px rgba(236, 72, 153, 0.45));
+          drop-shadow(0 0 8px rgba(255, 255, 255, 0.42))
+          drop-shadow(0 0 20px rgba(139, 92, 246, 0.88))
+          drop-shadow(0 0 38px rgba(236, 72, 153, 0.72));
       }
       50% {
-        transform: scale(1.13);
+        transform: scale(1.19);
         filter:
-          drop-shadow(0 0 24px rgba(139, 92, 246, 0.96))
-          drop-shadow(0 0 46px rgba(236, 72, 153, 0.88));
+          drop-shadow(0 0 16px rgba(255, 255, 255, 0.85))
+          drop-shadow(0 0 34px rgba(96, 165, 250, 1))
+          drop-shadow(0 0 64px rgba(236, 72, 153, 0.98));
       }
     }
 
-    @keyframes listenVGlow {
-      0%, 100% { transform: scale(1.04); }
-      50% { transform: scale(1.16); }
+    @keyframes listenVGlowSuper {
+      0%, 100% { transform: scale(1.03); }
+      50% { transform: scale(1.22); }
     }
 
     .brand-title { font-weight: 800; letter-spacing: 0.07em; font-size: 16px; line-height: 1.15; }
@@ -274,29 +280,29 @@
     }
 
     .live-stage {
-      background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.16), rgba(18, 14, 36, 0.95) 72%);
+      background: radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.24), rgba(18, 14, 36, 0.96) 72%);
       border: 1px solid var(--line-accent);
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 20px 16px;
       margin-bottom: 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .v-stage-giant {
-      font-size: 94px;
+      font-size: 112px;
       line-height: 1;
-      width: 108px;
-      height: 108px;
+      width: 126px;
+      height: 126px;
     }
 
     .live-caption {
       font-size: 13px;
       font-weight: 600;
-      color: #e9d5ff;
+      color: #f3e8ff;
       min-height: 20px;
     }
 
@@ -307,34 +313,31 @@
       gap: 10px;
     }
 
-    .voice-row {
+    /* Apenas 2 vozes do Gemini: Feminina e Masculina */
+    .voice-pair {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      align-items: center;
-    }
-
-    .voice-select {
       width: 100%;
-      background: #090614;
-      color: #fff;
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      outline: none;
     }
 
-    .btn-sound-toggle {
-      background: var(--bg-elevated);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+    .btn-voice-choice {
+      background: #0b0818;
+      color: var(--text-secondary);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-voice-choice.active {
+      background: var(--grad-brand);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
     }
 
     .btn-mic-only {
@@ -347,13 +350,13 @@
       font-weight: 800;
       font-size: 14.5px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.32);
     }
 
     .btn-mic-only.live-active {
       background: #ef4444;
       color: #fff;
-      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.38);
     }
 
     .mic-hint { text-align: center; font-size: 12px; color: var(--text-muted); }
@@ -590,19 +593,26 @@
           <button class="btn-mic-only" id="btn-mic" type="button" onclick="alternarConversaLive()">
             🎙️ Iniciar Conversa ao Vivo (Estilo Gemini)
           </button>
-          <div class="voice-row">
-            <select class="voice-select" id="voz-gemini-select" aria-label="Voz do Gemini">
-              <option value="Charon" selected>Voz Gemini: Charon</option>
-              <option value="Aoede">Voz Gemini: Aoede</option>
-              <option value="Kore">Voz Gemini: Kore</option>
-              <option value="Puck">Voz Gemini: Puck</option>
-              <option value="Fenrir">Voz Gemini: Fenrir</option>
-              <option value="Leda">Voz Gemini: Leda</option>
-            </select>
-            <button class="btn-sound-toggle" id="btn-som" type="button" onclick="alternarSom()">
-              🔊 Voz: Ativa
+
+          <div class="voice-pair" role="group" aria-label="Escolha da voz Gemini">
+            <button
+              type="button"
+              class="btn-voice-choice active"
+              id="btn-voz-feminina"
+              onclick="selecionarVozGemini('Aoede')"
+            >
+              👩 Voz Feminina
+            </button>
+            <button
+              type="button"
+              class="btn-voice-choice"
+              id="btn-voz-masculina"
+              onclick="selecionarVozGemini('Charon')"
+            >
+              👨 Voz Masculina
             </button>
           </div>
+
           <div class="mic-hint">Fale naturalmente: quando você parar de falar, a IA responde e volta a ouvir</div>
         </div>
       </div>
@@ -814,7 +824,7 @@
     const WORKER_URL = "https://vezqoraai.vezqoraai.workers.dev";
     const SHEETS_WEBHOOK = "https://script.google.com/macros/s/AKfycbwNe6oNJ-rjj2uDWUwQr2ekJc9fC8-9fY62BMzx8H0RhqRgOr2NSt7ezhR4rbx-hfsz/exec";
 
-    let somAtivo = true;
+    let vozGeminiAtual = "Aoede"; // Aoede = Feminina | Charon = Masculina
     let enviandoTexto = false;
     let conversaLiveAtiva = false;
     let ouvindoAgora = false;
@@ -833,8 +843,8 @@
     const chatInput = document.getElementById("chat-input");
     const btnSend = document.getElementById("btn-send");
     const statusNote = document.getElementById("status-note");
-    const voiceSelect = document.getElementById("voz-gemini-select");
-    const btnSom = document.getElementById("btn-som");
+    const btnVozFeminina = document.getElementById("btn-voz-feminina");
+    const btnVozMasculina = document.getElementById("btn-voz-masculina");
     const btnMic = document.getElementById("btn-mic");
     const vHero = document.getElementById("v-hero");
     const vLive = document.getElementById("v-live");
@@ -852,7 +862,19 @@
 
     const todosOsVs = [vHero, vLive, vStage];
 
-    function atualizarPulsoRealV(scale = 1, glowPx = 24) {
+    function selecionarVozGemini(voiceName) {
+      vozGeminiAtual = voiceName === "Charon" ? "Charon" : "Aoede";
+      btnVozFeminina.classList.toggle("active", vozGeminiAtual === "Aoede");
+      btnVozMasculina.classList.toggle("active", vozGeminiAtual === "Charon");
+      statusNote.textContent =
+        vozGeminiAtual === "Aoede" ? "Voz Feminina selecionada" : "Voz Masculina selecionada";
+    }
+
+    function getVozSelecionada() {
+      return vozGeminiAtual;
+    }
+
+    function atualizarPulsoRealV(scale = 1, glowPx = 32) {
       document.documentElement.style.setProperty("--v-voice-scale", scale.toFixed(3));
       document.documentElement.style.setProperty("--v-voice-glow", `${Math.round(glowPx)}px`);
     }
@@ -866,18 +888,18 @@
       });
 
       if (modo === "listening") {
-        atualizarPulsoRealV(1, 24);
+        atualizarPulsoRealV(1, 32);
         liveStatePill.textContent = "Ouvindo você...";
         liveCaption.textContent = legenda || "Pode falar... quando você parar, eu respondo";
       } else if (modo === "speaking") {
         liveStatePill.textContent = "IA falando...";
         liveCaption.textContent = legenda || "VEZQORA IA respondendo por voz...";
       } else if (modo === "thinking") {
-        atualizarPulsoRealV(1.12, 34);
+        atualizarPulsoRealV(1.16, 44);
         liveStatePill.textContent = "Pensando...";
         liveCaption.textContent = legenda || "Analisando sua solicitação...";
       } else {
-        atualizarPulsoRealV(1, 24);
+        atualizarPulsoRealV(1, 32);
         liveStatePill.textContent = conversaLiveAtiva ? "Live ativo" : "Voz ao Vivo • IA";
         liveCaption.textContent =
           legenda ||
@@ -885,10 +907,6 @@
             ? "Pronto para ouvir você..."
             : "Toque no microfone abaixo para iniciar a conversa por voz");
       }
-    }
-
-    function getVozSelecionada() {
-      return String(voiceSelect.value || "Charon").trim() || "Charon";
     }
 
     function irParaChat() {
@@ -918,7 +936,7 @@
         cancelAnimationFrame(animFrameVoz);
         animFrameVoz = null;
       }
-      atualizarPulsoRealV(1, 24);
+      atualizarPulsoRealV(1, 32);
     }
 
     function iniciarAnimacaoReativaVoz(audioElement) {
@@ -941,10 +959,10 @@
             for (let i = 0; i < dataArray.length; i++) {
               soma += dataArray[i];
             }
-            const media = soma / dataArray.length; // 0..255
-            const intensidade = Math.min(1, media / 95);
-            const scale = 1.03 + intensidade * 0.34;
-            const glow = 20 + intensidade * 46;
+            const media = soma / dataArray.length;
+            const intensidade = Math.min(1, media / 80);
+            const scale = 1.05 + intensidade * 0.42;
+            const glow = 28 + intensidade * 58;
             atualizarPulsoRealV(scale, glow);
             animFrameVoz = requestAnimationFrame(loop);
           };
@@ -953,13 +971,12 @@
         }
       } catch (_) {}
 
-      // Fallback de pulso orgânico caso o navegador restrinja analyser
       let t = 0;
       const loopFallback = () => {
         if (!falandoAgora) return;
-        t += 0.24;
+        t += 0.28;
         const onda = (Math.sin(t) + 1) / 2;
-        atualizarPulsoRealV(1.06 + onda * 0.24, 24 + onda * 34);
+        atualizarPulsoRealV(1.08 + onda * 0.30, 30 + onda * 44);
         animFrameVoz = requestAnimationFrame(loopFallback);
       };
       animFrameVoz = requestAnimationFrame(loopFallback);
@@ -988,14 +1005,6 @@
       }
     }
 
-    function alternarSom() {
-      somAtivo = !somAtivo;
-      btnSom.textContent = somAtivo ? "🔊 Voz: Ativa" : "🔇 Voz: Muda";
-      if (!somAtivo) {
-        pararAudioAtual();
-      }
-    }
-
     function aoTerminarFalaDaIA() {
       falandoAgora = false;
       pararAnimacaoReativaVoz();
@@ -1019,6 +1028,7 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(texto);
       utter.lang = "pt-BR";
+      utter.pitch = vozGeminiAtual === "Aoede" ? 1.12 : 0.88;
       utter.onstart = () => {
         falandoAgora = true;
         definirModoVisualV("speaking");
@@ -1106,15 +1116,16 @@
       }
 
       const voiceName = getVozSelecionada();
+      const rotuloVoz = voiceName === "Aoede" ? "Feminina" : "Masculina";
       const textoOriginalBtn = botaoEl ? botaoEl.textContent : "";
 
       try {
         if (botaoEl) {
           botaoEl.disabled = true;
-          botaoEl.textContent = `⏳ Voz ${voiceName}...`;
+          botaoEl.textContent = `⏳ Voz ${rotuloVoz}...`;
         }
-        definirModoVisualV("thinking", `Gerando voz Gemini (${voiceName})...`);
-        statusNote.textContent = `Gerando voz Gemini (${voiceName})...`;
+        definirModoVisualV("thinking", `Gerando voz ${rotuloVoz}...`);
+        statusNote.textContent = `Gerando voz Gemini (${rotuloVoz})...`;
 
         const res = await fetch(`${WORKER_URL}/api/tts`, {
           method: "POST",
@@ -1130,7 +1141,7 @@
           throw new Error(data.details || data.error || "Rota /api/tts indisponível");
         }
 
-        statusNote.textContent = `Voz Gemini ativa: ${voiceName}`;
+        statusNote.textContent = `Voz Gemini ${rotuloVoz} ativa`;
         await tocarAudioBase64(data.audioBase64, data.audioMimeType);
       } catch (err) {
         statusNote.textContent = `Usando voz local do navegador (${err.message})`;
@@ -1391,7 +1402,7 @@
         enviandoTexto = false;
         btnSend.disabled = false;
 
-        if (somAtivo && cleanReply) {
+        if (cleanReply) {
           await ouvirComVozGemini(cleanReply, botMsg.btn);
         } else {
           aoTerminarFalaDaIA();
@@ -1406,11 +1417,7 @@
         enviandoTexto = false;
         btnSend.disabled = false;
 
-        if (somAtivo) {
-          falarFallbackNavegador(fallbackReply);
-        } else {
-          aoTerminarFalaDaIA();
-        }
+        falarFallbackNavegador(fallbackReply);
       }
     }
 
@@ -1488,7 +1495,6 @@
           pararEscutaTemporaria();
           enviarMensagem(frasePronta);
         } else if (atual) {
-          // Se o usuário pausar por 1.3s após falar, envia automaticamente
           silencioTimer = setTimeout(() => {
             if (transcricaoAcumulada && conversaLiveAtiva && !enviandoTexto) {
               const frase = transcricaoAcumulada;
@@ -1510,7 +1516,6 @@
           return;
         }
 
-        // Em caso de silêncio ("no-speech"), retoma a escuta continuamente como no Gemini Live
         if (conversaLiveAtiva && !enviandoTexto && !falandoAgora) {
           setTimeout(() => iniciarEscutaContinua(), 350);
         }
@@ -1543,7 +1548,6 @@
     function alternarConversaLive() {
       desbloquearAudioContext();
 
-      // Se a IA estiver falando no meio da conversa ao vivo, tocar interrompe a fala e volta a ouvir você
       if (conversaLiveAtiva && falandoAgora) {
         pararAudioAtual(true);
         iniciarEscutaContinua();
@@ -1569,4 +1573,3 @@
   </script>
 </body>
 </html>
-
