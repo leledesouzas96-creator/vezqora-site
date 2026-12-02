@@ -253,7 +253,7 @@
     .stat-value { font-size: 15px; font-weight: 800; color: var(--text-primary); margin-bottom: 3px; }
     .stat-label { font-size: 12px; color: var(--text-muted); }
 
-    /* Consultor IA Live */
+    /* Consultor VEZQORA IA Live */
     .assistant-card {
       background: var(--bg-card);
       border: 1px solid var(--line-accent);
@@ -374,21 +374,6 @@
     .msg { max-width: 88%; padding: 12px 15px; border-radius: 16px; font-size: 14px; line-height: 1.5; white-space: pre-line; }
     .msg-bot { align-self: flex-start; background: var(--bg-elevated); border: 1px solid var(--line-subtle); color: var(--text-primary); }
     .msg-user { align-self: flex-end; background: var(--grad-brand); color: #fff; font-weight: 500; }
-
-    .msg-tools { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .btn-listen {
-      background: #100c22;
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-listen:disabled { opacity: 0.6; cursor: wait; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 
@@ -555,12 +540,18 @@
 
     .card-thumb {
       width: 100%;
-      height: 158px;
+      height: 168px;
       object-fit: cover;
       display: block;
       background: #0d091c;
       border-bottom: 1px solid var(--line-subtle);
       pointer-events: none;
+    }
+
+    /* Enquadramento exato da foto real do projeto DIVAS Salão de Beleza */
+    .card-thumb-divas {
+      object-fit: cover;
+      object-position: center 14%;
     }
 
     .card-body { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; pointer-events: none; }
@@ -643,7 +634,7 @@
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
     }
 
-    .modal-img { width: 100%; height: 180px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--line-subtle); }
+    .modal-img { width: 100%; height: 210px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--line-subtle); }
     .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
     .modal-title { font-size: 19px; font-weight: 800; }
 
@@ -748,7 +739,7 @@
       </div>
     </a>
     <nav class="nav-links">
-      <a href="#assistente-vezqora">Consultor IA</a>
+      <a href="#assistente-vezqora">VEZQORA IA Live</a>
       <a href="#antes-depois">Por que IA?</a>
       <a href="#simulador">Simulador</a>
       <a href="#projetos">Portfólio Real</a>
@@ -772,13 +763,13 @@
         Criamos sites, aplicativos, sistemas e agentes de IA que atendem seus clientes na hora, tiram dúvidas, fecham agendamentos e enviam o resumo pronto — com implantação rápida e proposta sob orçamento.
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" type="button" onclick="iniciarOuAlternarLive()">🎙️ Falar ao Vivo com a IA</button>
+        <button class="btn-primary" type="button" onclick="iniciarOuAlternarLive()">🎙️ Falar ao Vivo com VEZQORA IA</button>
         <a class="btn-secondary" href="#projetos">Ver Case Real &amp; Demos</a>
       </div>
       <div class="stats-strip">
         <div class="stat-item">
-          <div class="stat-value">Resposta em 3 seg</div>
-          <div class="stat-label">Nenhum cliente fica esperando</div>
+          <div class="stat-value">Tempo Real</div>
+          <div class="stat-label">Conversa contínua com VEZQORA IA Live</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">Entrega em até 7 dias</div>
@@ -791,7 +782,7 @@
       </div>
     </section>
 
-    <!-- Consultor IA em Tempo Real -->
+    <!-- Consultor VEZQORA IA Live -->
     <section class="assistant-card" id="assistente-vezqora">
       <div class="assistant-header">
         <div class="assistant-left">
@@ -804,7 +795,7 @@
           </span>
           <div class="assistant-title">VEZQORA IA Live</div>
         </div>
-        <div class="assistant-pill" id="live-state-pill">Voz Oficial • Tempo Real</div>
+        <div class="assistant-pill" id="live-state-pill">VEZQORA IA Live • Tempo Real</div>
       </div>
 
       <div class="live-stage">
@@ -815,19 +806,19 @@
             <polygon points="42,18 60,78 78,18 60,54" fill="rgba(255,255,255,0.28)" />
           </svg>
         </div>
-        <div class="live-caption" id="live-caption">Toque no botão verde para conversar e pedir seu orçamento por voz</div>
+        <div class="live-caption" id="live-caption">Toque no botão verde para conversar com a VEZQORA IA Live</div>
 
         <div class="mic-only-bar">
           <button class="btn-mic-only" id="btn-mic" type="button" onclick="alternarConversaLive()">
-            🎙️ Iniciar Conversa ao Vivo (Tempo Real)
+            🎙️ Iniciar Conversa ao Vivo (VEZQORA IA Live)
           </button>
 
-          <div class="voice-pair" role="group" aria-label="Escolha da voz Gemini">
+          <div class="voice-pair" role="group" aria-label="Escolha da voz VEZQORA IA">
             <button
               type="button"
               class="btn-voice-choice active"
               id="btn-voz-feminina"
-              onclick="selecionarVozGemini('Aoede')"
+              onclick="selecionarVoz('Aoede')"
             >
               👩 Voz Oficial (Feminina)
             </button>
@@ -835,13 +826,13 @@
               type="button"
               class="btn-voice-choice"
               id="btn-voz-masculina"
-              onclick="selecionarVozGemini('Charon')"
+              onclick="selecionarVoz('Charon')"
             >
               👨 Voz Masculina
             </button>
           </div>
 
-          <div class="mic-hint">Diga o ramo da sua empresa e o que deseja automatizar — a IA monta o briefing na hora</div>
+          <div class="mic-hint">Diga o que você quer criar e se o prazo é urgente, para 1 mês ou 2 meses — enviamos o relatório na hora</div>
         </div>
       </div>
 
@@ -888,7 +879,7 @@
           <ul class="compare-list">
             <li><span>•</span><span>Atendimento imediato 24h por dia com linguagem natural e personalizada.</span></li>
             <li><span>•</span><span>A IA apresenta serviços, tira dúvidas e conduz o cliente até o agendamento ou pedido.</span></li>
-            <li><span>•</span><span>Você recebe um alerta estruturado com o resumo completo do cliente pronto.</span></li>
+            <li><span>•</span><span>Você recebe um relatório resumido com o pedido e o prazo do cliente pronto.</span></li>
             <li><span>•</span><span>Visual moderno que passa autoridade e diferencia sua empresa da concorrência.</span></li>
           </ul>
         </div>
@@ -1015,17 +1006,17 @@
           type="button"
           class="info-card"
           data-titulo="DIVAS Salão de Beleza (Case Real)"
-          data-descricao="Site completo e recepcionista com IA que apresenta serviços, verifica horários disponíveis e envia alerta automático do agendamento."
+          data-descricao="Site completo e recepcionista com IA que apresenta serviços, verifica horários disponíveis em tempo real e envia alerta automático do agendamento."
           data-prompt="Vi o projeto real do DIVAS Salão de Beleza e quero algo parecido para o meu negócio"
-          data-imagem="https://leledesouzas96-creator.github.io/Divas/fotos/salao.jpg"
-          data-site="https://leledesouzas96-creator.github.io/Divas/"
+          data-imagem="./divas-projeto.png"
+          data-site="https://divasbeleza.vezqoraai.workers.dev"
           data-site-label="Abrir Site Real DIVAS"
         >
           <img
-            class="card-thumb"
-            src="https://leledesouzas96-creator.github.io/Divas/fotos/salao.jpg"
-            alt="Foto real do projeto DIVAS Salão de Beleza"
-            onerror="this.onerror=null;this.src='https://leledesouzas96-creator.github.io/Divas/fotos/logo.png';"
+            class="card-thumb card-thumb-divas"
+            src="./divas-projeto.png"
+            alt="Projeto real DIVAS Salão de Beleza"
+            onerror="this.onerror=null;this.src='./fotos/divas-projeto.png';"
           />
           <div class="card-body">
             <div>
@@ -1096,7 +1087,7 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <h3>Diagnóstico em 2 minutos</h3>
-          <p>Converse por voz ou texto com nossa IA acima e conte qual é o seu negócio e o que você precisa automatizar.</p>
+          <p>Converse por voz ou texto com a VEZQORA IA Live acima e conte o que precisa e o seu prazo desejado.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
@@ -1113,13 +1104,13 @@
 
     <footer class="footer-box">
       <div>VEZQORA — AI Engineering &amp; Systems • Soluções Sob Orçamento</div>
-      <div class="footer-infra">Infraestrutura em nuvem de alta disponibilidade • Atendimento Consultivo com IA</div>
+      <div class="footer-infra">Infraestrutura em nuvem de alta disponibilidade • VEZQORA IA Live</div>
     </footer>
   </main>
 
   <!-- Barra fixa mobile para visitantes vindos do TikTok -->
   <div class="mobile-sticky-bar">
-    <button type="button" onclick="iniciarOuAlternarLive()">🎙️ Falar com IA &amp; Pedir Orçamento</button>
+    <button type="button" onclick="iniciarOuAlternarLive()">🎙️ Falar com VEZQORA IA Live</button>
   </div>
 
   <div class="modal-backdrop" id="opcao-modal">
@@ -1146,34 +1137,27 @@
     </div>
   </div>
 
-  <audio id="global-tts-player" playsinline preload="auto" style="display:none;"></audio>
-
   <script>
     const WORKER_URL = "https://vezqoraai.vezqoraai.workers.dev";
-    const SHEETS_WEBHOOK = "https://script.google.com/macros/s/AKfycbwNe6oNJ-rjj2uDWUwQr2ekJc9fC8-9fY62BMzx8H0RhqRgOr2NSt7ezhR4rbx-hfsz/exec";
-    const SILENT_WAV_DATA_URI =
-      "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
-    // Aoede = Voz Oficial Feminina igual ao vídeo | Charon = Voz Masculina
-    let vozGeminiAtual = "Aoede";
-    let enviandoTexto = false;
+    let vozAtual = "Aoede"; // Aoede = Voz Oficial Feminina | Charon = Masculina
     let conversaLiveAtiva = false;
-    let ouvindoAgora = false;
     let falandoAgora = false;
-    let audioUrlAtual = null;
-    let audioCtx = null;
-    let analyserNode = null;
-    let mediaSourceConectado = false;
-    let animFrameVoz = null;
-    let recognition = null;
-    let silencioTimer = null;
-    let transcricaoAcumulada = "";
-    let ultimaMensagemEnviada = "";
-    let ultimoEnvioTimestamp = 0;
+    let enviandoTexto = false;
     let promptOpcaoSelecionada = "";
+
+    let liveSocket = null;
+    let captureAudioCtx = null;
+    let playbackAudioCtx = null;
+    let micStream = null;
+    let micProcessor = null;
+    let nextPlayTime = 0;
+    let activeSources = [];
+    let animFrameVoz = null;
+    let currentOutputAnalyser = null;
+
     const historico = [];
 
-    const playerGlobal = document.getElementById("global-tts-player");
     const chatBox = document.getElementById("chat-box");
     const chatInput = document.getElementById("chat-input");
     const btnSend = document.getElementById("btn-send");
@@ -1207,45 +1191,26 @@
     }
 
     function enviarSimuladorParaIa() {
-      desbloquearAudioMobile();
       const leads = document.getElementById("range-leads").value;
       const ticket = document.getElementById("range-ticket").value;
       const total = document.getElementById("calc-total").textContent;
       irParaChat();
-      enviarMensagem(
-        `Fiz a simulação no site: perco cerca de ${leads} clientes por semana com ticket médio de R$ ${ticket} (${total}). Quero um orçamento para automatizar meu atendimento com IA.`
+      enviarMensagemTexto(
+        `Fiz a simulação no site: perco cerca de ${leads} clientes por semana com ticket médio de R$ ${ticket} (${total}). Quero orçamento para automatizar meu atendimento.`
       );
     }
 
-    function desbloquearAudioMobile() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-        }
-      } catch (_) {}
-
-      if (playerGlobal && playerGlobal.paused) {
-        playerGlobal.src = SILENT_WAV_DATA_URI;
-        playerGlobal.play().then(() => {
-          playerGlobal.pause();
-          playerGlobal.currentTime = 0;
-        }).catch(() => {});
-      }
-    }
-
-    function selecionarVozGemini(voiceName) {
-      desbloquearAudioMobile();
-      vozGeminiAtual = voiceName === "Charon" ? "Charon" : "Aoede";
-      btnVozFeminina.classList.toggle("active", vozGeminiAtual === "Aoede");
-      btnVozMasculina.classList.toggle("active", vozGeminiAtual === "Charon");
+    function selecionarVoz(voiceName) {
+      vozAtual = voiceName === "Charon" ? "Charon" : "Aoede";
+      btnVozFeminina.classList.toggle("active", vozAtual === "Aoede");
+      btnVozMasculina.classList.toggle("active", vozAtual === "Charon");
       statusNote.textContent =
-        vozGeminiAtual === "Aoede" ? "Voz Oficial Feminina ativa" : "Voz Masculina ativa";
-    }
+        vozAtual === "Aoede" ? "Voz Oficial Feminina selecionada" : "Voz Masculina selecionada";
 
-    function getVozSelecionada() {
-      return vozGeminiAtual;
+      if (conversaLiveAtiva) {
+        encerrarConversaLive();
+        setTimeout(() => iniciarConversaLive(), 150);
+      }
     }
 
     function atualizarPulsoRealV(scale = 1, glowPx = 36) {
@@ -1262,24 +1227,21 @@
       });
 
       if (modo === "listening") {
-        atualizarPulsoRealV(1, 36);
-        liveStatePill.textContent = "Ouvindo você...";
-        liveCaption.textContent = legenda || "Pode falar... respondo assim que você parar";
+        atualizarPulsoRealV(1.04, 38);
+        liveStatePill.textContent = "VEZQORA IA Live • Ouvindo";
+        liveCaption.textContent = legenda || "Pode falar normalmente — resposta instantânea";
       } else if (modo === "speaking") {
-        liveStatePill.textContent = "IA falando...";
-        liveCaption.textContent = legenda || "VEZQORA IA falando ao vivo...";
+        liveStatePill.textContent = "VEZQORA IA Live • Falando";
+        liveCaption.textContent = legenda || "VEZQORA IA Live respondendo em tempo real...";
       } else if (modo === "thinking") {
-        atualizarPulsoRealV(1.18, 48);
-        liveStatePill.textContent = "Respondendo...";
-        liveCaption.textContent = legenda || "Gerando resposta em tempo real...";
+        atualizarPulsoRealV(1.16, 46);
+        liveStatePill.textContent = "Conectando VEZQORA IA Live...";
+        liveCaption.textContent = legenda || "Estabelecendo canal de voz em tempo real...";
       } else {
         atualizarPulsoRealV(1, 36);
-        liveStatePill.textContent = conversaLiveAtiva ? "Tempo Real Ativo" : "Voz Oficial • Tempo Real";
+        liveStatePill.textContent = "VEZQORA IA Live • Tempo Real";
         liveCaption.textContent =
-          legenda ||
-          (conversaLiveAtiva
-            ? "Ouvindo você..."
-            : "Toque no botão verde para conversar e pedir seu orçamento por voz");
+          legenda || "Toque no botão verde para conversar com a VEZQORA IA Live";
       }
     }
 
@@ -1288,418 +1250,359 @@
     }
 
     function iniciarOuAlternarLive() {
-      desbloquearAudioMobile();
       irParaChat();
       if (!conversaLiveAtiva) {
-        alternarConversaLive();
+        iniciarConversaLive();
       }
     }
 
-    function pararAnimacaoReativaVoz() {
+    function pararAudioReproducao() {
+      activeSources.forEach((src) => {
+        try { src.stop(); } catch (_) {}
+      });
+      activeSources = [];
+      if (playbackAudioCtx) {
+        nextPlayTime = playbackAudioCtx.currentTime;
+      }
+      falandoAgora = false;
+      if (conversaLiveAtiva) {
+        definirModoVisualV("listening");
+      }
+    }
+
+    function iniciarLoopVisualVoz() {
+      if (animFrameVoz) cancelAnimationFrame(animFrameVoz);
+      const dataArray = new Uint8Array(64);
+      const tick = () => {
+        if (!conversaLiveAtiva) return;
+        if (falandoAgora && currentOutputAnalyser) {
+          currentOutputAnalyser.getByteFrequencyData(dataArray);
+          let soma = 0;
+          for (let i = 0; i < dataArray.length; i++) soma += dataArray[i];
+          const media = soma / dataArray.length;
+          const intensidade = Math.min(1, media / 65);
+          atualizarPulsoRealV(1.06 + intensidade * 0.48, 34 + intensidade * 68);
+        }
+        animFrameVoz = requestAnimationFrame(tick);
+      };
+      animFrameVoz = requestAnimationFrame(tick);
+    }
+
+    function float32ToPcm16Base64(float32Array) {
+      const pcm16 = new Int16Array(float32Array.length);
+      for (let i = 0; i < float32Array.length; i++) {
+        const s = Math.max(-1, Math.min(1, float32Array[i]));
+        pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+      }
+      const bytes = new Uint8Array(pcm16.buffer);
+      let binary = "";
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    function tocarChunkPcm24k(base64Pcm) {
+      if (!playbackAudioCtx) return;
+      if (playbackAudioCtx.state === "suspended") {
+        playbackAudioCtx.resume().catch(() => {});
+      }
+
+      const binary = atob(base64Pcm);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+
+      const int16 = new Int16Array(bytes.buffer);
+      const float32 = new Float32Array(int16.length);
+      for (let i = 0; i < int16.length; i++) {
+        float32[i] = int16[i] / 32768;
+      }
+
+      const audioBuffer = playbackAudioCtx.createBuffer(1, float32.length, 24000);
+      audioBuffer.getChannelData(0).set(float32);
+
+      const source = playbackAudioCtx.createBufferSource();
+      source.buffer = audioBuffer;
+      source.connect(currentOutputAnalyser);
+
+      const now = playbackAudioCtx.currentTime;
+      if (nextPlayTime < now) nextPlayTime = now + 0.02;
+
+      source.start(nextPlayTime);
+      nextPlayTime += audioBuffer.duration;
+      activeSources.push(source);
+
+      if (!falandoAgora) {
+        falandoAgora = true;
+        definirModoVisualV("speaking");
+      }
+
+      source.onended = () => {
+        activeSources = activeSources.filter((s) => s !== source);
+        if (activeSources.length === 0) {
+          falandoAgora = false;
+          if (conversaLiveAtiva) {
+            definirModoVisualV("listening");
+          } else {
+            definirModoVisualV("idle");
+          }
+        }
+      };
+    }
+
+    async function iniciarCapturaMicrofone() {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          sampleRate: 16000,
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      captureAudioCtx = new AudioCtx({ sampleRate: 16000 });
+      const source = captureAudioCtx.createMediaStreamSource(micStream);
+      micProcessor = captureAudioCtx.createScriptProcessor(2048, 1, 1);
+
+      micProcessor.onaudioprocess = (e) => {
+        if (!conversaLiveAtiva || !liveSocket || liveSocket.readyState !== WebSocket.OPEN) return;
+        const inputData = e.inputBuffer.getChannelData(0);
+        const base64Audio = float32ToPcm16Base64(inputData);
+        liveSocket.send(
+          JSON.stringify({
+            realtimeInput: {
+              mediaChunks: [
+                {
+                  mimeType: "audio/pcm;rate=16000",
+                  data: base64Audio
+                }
+              ]
+            }
+          })
+        );
+      };
+
+      source.connect(micProcessor);
+      micProcessor.connect(captureAudioCtx.destination);
+    }
+
+    async function iniciarConversaLive() {
+      if (conversaLiveAtiva) return;
+
+      try {
+        conversaLiveAtiva = true;
+        btnMic.textContent = "⏹️ Encerrar VEZQORA IA Live";
+        btnMic.classList.add("live-active");
+        definirModoVisualV("thinking", "Conectando VEZQORA IA Live...");
+        statusNote.textContent = "Abrindo canal de voz VEZQORA IA Live em tempo real...";
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        playbackAudioCtx = new AudioCtx({ sampleRate: 24000 });
+        currentOutputAnalyser = playbackAudioCtx.createAnalyser();
+        currentOutputAnalyser.fftSize = 128;
+        currentOutputAnalyser.connect(playbackAudioCtx.destination);
+        nextPlayTime = playbackAudioCtx.currentTime;
+
+        await iniciarCapturaMicrofone();
+
+        const tokenResp = await fetch(`${WORKER_URL}/api/live-token`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ voiceName: vozAtual })
+        });
+
+        const tokenData = await tokenResp.json();
+        if (!tokenResp.ok || !tokenData.token) {
+          throw new Error(tokenData.details || tokenData.error || "Não foi possível iniciar VEZQORA IA Live");
+        }
+
+        const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(
+          tokenData.token
+        )}`;
+
+        liveSocket = new WebSocket(wsUrl);
+
+        liveSocket.onopen = () => {
+          liveSocket.send(
+            JSON.stringify({
+              setup: {
+                model: tokenData.model
+              }
+            })
+          );
+          definirModoVisualV("listening", "VEZQORA IA Live conectada! Pode falar...");
+          statusNote.textContent = `VEZQORA IA Live ativa • Voz ${vozAtual === "Aoede" ? "Oficial Feminina" : "Masculina"}`;
+          iniciarLoopVisualVoz();
+        };
+
+        liveSocket.onmessage = async (event) => {
+          let payload = null;
+          try {
+            const raw = event.data instanceof Blob ? await event.data.text() : event.data;
+            payload = JSON.parse(raw);
+          } catch (_) {
+            return;
+          }
+
+          if (payload?.serverContent?.interrupted) {
+            pararAudioReproducao();
+            return;
+          }
+
+          const parts = payload?.serverContent?.modelTurn?.parts || [];
+          for (const part of parts) {
+            if (part?.inlineData?.data) {
+              tocarChunkPcm24k(part.inlineData.data);
+            }
+          }
+
+          const functionCalls = payload?.toolCall?.functionCalls || [];
+          for (const call of functionCalls) {
+            if (call.name === "registrar_relatorio_cliente") {
+              const args = call.args || {};
+              statusNote.textContent = `Relatório enviado! Prazo: ${args.prazo || "definido"}`;
+              adicionarMensagemChat(
+                "bot",
+                `Relatório enviado para a VEZQORA!\nCliente: ${args.nome || "-"}\nPedido: ${args.oQueQuer || "-"}\nPrazo: ${args.prazo || "-"}`
+              );
+
+              fetch(`${WORKER_URL}/api/report`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(args)
+              }).catch(() => {});
+
+              if (liveSocket && liveSocket.readyState === WebSocket.OPEN) {
+                liveSocket.send(
+                  JSON.stringify({
+                    toolResponse: {
+                      functionResponses: [
+                        {
+                          id: call.id,
+                          name: call.name,
+                          response: { result: "Relatório enviado com sucesso para a equipe VEZQORA." }
+                        }
+                      ]
+                    }
+                  })
+                );
+              }
+            }
+          }
+        };
+
+        liveSocket.onerror = () => {
+          statusNote.textContent = "Falha na conexão VEZQORA IA Live. Tente novamente.";
+          encerrarConversaLive();
+        };
+
+        liveSocket.onclose = () => {
+          if (conversaLiveAtiva) {
+            encerrarConversaLive();
+          }
+        };
+      } catch (err) {
+        statusNote.textContent = `Erro ao iniciar VEZQORA IA Live: ${err.message}`;
+        encerrarConversaLive();
+      }
+    }
+
+    function encerrarConversaLive() {
+      conversaLiveAtiva = false;
+      falandoAgora = false;
+
       if (animFrameVoz) {
         cancelAnimationFrame(animFrameVoz);
         animFrameVoz = null;
       }
-      atualizarPulsoRealV(1, 36);
+
+      if (liveSocket) {
+        try { liveSocket.close(); } catch (_) {}
+        liveSocket = null;
+      }
+
+      if (micProcessor) {
+        try { micProcessor.disconnect(); } catch (_) {}
+        micProcessor = null;
+      }
+
+      if (micStream) {
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+      }
+
+      if (captureAudioCtx) {
+        try { captureAudioCtx.close(); } catch (_) {}
+        captureAudioCtx = null;
+      }
+
+      pararAudioReproducao();
+
+      if (playbackAudioCtx) {
+        try { playbackAudioCtx.close(); } catch (_) {}
+        playbackAudioCtx = null;
+      }
+
+      btnMic.textContent = "🎙️ Iniciar Conversa ao Vivo (VEZQORA IA Live)";
+      btnMic.classList.remove("live-active");
+      definirModoVisualV("idle", "Conversa encerrada. Toque para falar novamente.");
     }
 
-    function iniciarAnimacaoReativaVoz() {
-      pararAnimacaoReativaVoz();
-
-      try {
-        if (audioCtx && playerGlobal) {
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-          if (!mediaSourceConectado) {
-            const source = audioCtx.createMediaElementSource(playerGlobal);
-            analyserNode = audioCtx.createAnalyser();
-            analyserNode.fftSize = 128;
-            source.connect(analyserNode);
-            analyserNode.connect(audioCtx.destination);
-            mediaSourceConectado = true;
-          }
-
-          if (analyserNode) {
-            const dataArray = new Uint8Array(analyserNode.frequencyBinCount);
-            const loop = () => {
-              if (!falandoAgora) return;
-              analyserNode.getByteFrequencyData(dataArray);
-              let soma = 0;
-              for (let i = 0; i < dataArray.length; i++) {
-                soma += dataArray[i];
-              }
-              const media = soma / dataArray.length;
-              const intensidade = Math.min(1, media / 72);
-              const scale = 1.07 + intensidade * 0.46;
-              const glow = 34 + intensidade * 64;
-              atualizarPulsoRealV(scale, glow);
-              animFrameVoz = requestAnimationFrame(loop);
-            };
-            animFrameVoz = requestAnimationFrame(loop);
-            return;
-          }
-        }
-      } catch (_) {}
-
-      let t = 0;
-      const loopFallback = () => {
-        if (!falandoAgora) return;
-        t += 0.3;
-        const onda = (Math.sin(t) + 1) / 2;
-        atualizarPulsoRealV(1.08 + onda * 0.32, 34 + onda * 46);
-        animFrameVoz = requestAnimationFrame(loopFallback);
-      };
-      animFrameVoz = requestAnimationFrame(loopFallback);
-    }
-
-    function pararAudioAtual(manterEstado = false) {
-      falandoAgora = false;
-      pararAnimacaoReativaVoz();
-
-      if (playerGlobal) {
-        playerGlobal.onplay = null;
-        playerGlobal.onended = null;
-        playerGlobal.onerror = null;
-        playerGlobal.pause();
-        playerGlobal.currentTime = 0;
-      }
-      if (audioUrlAtual) {
-        URL.revokeObjectURL(audioUrlAtual);
-        audioUrlAtual = null;
-      }
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      if (!manterEstado && !enviandoTexto && !ouvindoAgora) {
-        definirModoVisualV("idle");
-      }
-    }
-
-    function aoTerminarFalaDaIA() {
-      falandoAgora = false;
-      pararAnimacaoReativaVoz();
-      if (conversaLiveAtiva && !enviandoTexto) {
-        definirModoVisualV("listening", "Sua vez — pode falar...");
-        setTimeout(() => {
-          if (conversaLiveAtiva && !falandoAgora && !enviandoTexto) {
-            iniciarEscutaContinua();
-          }
-        }, 160);
+    function alternarConversaLive() {
+      if (conversaLiveAtiva) {
+        encerrarConversaLive();
       } else {
-        definirModoVisualV("idle");
+        iniciarConversaLive();
       }
     }
 
-    function falarFallbackNavegador(texto) {
-      if (!("speechSynthesis" in window)) {
-        aoTerminarFalaDaIA();
-        return false;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(texto);
-      utter.lang = "pt-BR";
-      utter.pitch = vozGeminiAtual === "Aoede" ? 1.12 : 0.88;
-      utter.onstart = () => {
-        falandoAgora = true;
-        definirModoVisualV("speaking");
-        iniciarAnimacaoReativaVoz();
-      };
-      utter.onend = () => aoTerminarFalaDaIA();
-      utter.onerror = () => aoTerminarFalaDaIA();
-      window.speechSynthesis.speak(utter);
-      return true;
-    }
-
-    function pcm16Base64ToWavBlob(base64Pcm, sampleRate = 24000, numChannels = 1) {
-      const binaryString = atob(base64Pcm);
-      const pcmLength = binaryString.length;
-      const buffer = new ArrayBuffer(44 + pcmLength);
-      const view = new DataView(buffer);
-
-      const writeAscii = (offset, str) => {
-        for (let i = 0; i < str.length; i++) {
-          view.setUint8(offset + i, str.charCodeAt(i));
-        }
-      };
-
-      writeAscii(0, "RIFF");
-      view.setUint32(4, 36 + pcmLength, true);
-      writeAscii(8, "WAVE");
-      writeAscii(12, "fmt ");
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, numChannels, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * numChannels * 2, true);
-      view.setUint16(32, numChannels * 2, true);
-      view.setUint16(34, 16, true);
-      writeAscii(36, "data");
-      view.setUint32(40, pcmLength, true);
-
-      for (let i = 0; i < pcmLength; i++) {
-        view.setUint8(44 + i, binaryString.charCodeAt(i));
-      }
-
-      return new Blob([buffer], { type: "audio/wav" });
-    }
-
-    async function tocarAudioBase64(audioBase64, audioMimeType = "audio/L16;rate=24000") {
-      if (!audioBase64 || !playerGlobal) return false;
-      pararAudioAtual(true);
-
-      const rateMatch = /rate=(\d+)/.exec(audioMimeType || "");
-      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
-      const wavBlob = pcm16Base64ToWavBlob(audioBase64, sampleRate, 1);
-
-      audioUrlAtual = URL.createObjectURL(wavBlob);
-      playerGlobal.src = audioUrlAtual;
-
-      playerGlobal.onplay = () => {
-        falandoAgora = true;
-        definirModoVisualV("speaking");
-        iniciarAnimacaoReativaVoz();
-        if (conversaLiveAtiva) {
-          iniciarEscutaBargeIn();
-        }
-      };
-
-      playerGlobal.onended = () => {
-        if (audioUrlAtual) {
-          URL.revokeObjectURL(audioUrlAtual);
-          audioUrlAtual = null;
-        }
-        aoTerminarFalaDaIA();
-      };
-
-      playerGlobal.onerror = () => {
-        aoTerminarFalaDaIA();
-      };
-
-      await playerGlobal.play();
-      return true;
-    }
-
-    async function ouvirComVozGemini(texto, botaoEl = null) {
-      const textoLimpo = String(texto || "").trim();
-      if (!textoLimpo) {
-        aoTerminarFalaDaIA();
-        return;
-      }
-
-      const voiceName = getVozSelecionada();
-      const rotuloVoz = voiceName === "Aoede" ? "Oficial Feminina" : "Masculina";
-      const textoOriginalBtn = botaoEl ? botaoEl.textContent : "";
-
-      try {
-        if (botaoEl) {
-          botaoEl.disabled = true;
-          botaoEl.textContent = `⏳ Voz ${rotuloVoz}...`;
-        }
-        definirModoVisualV("thinking", `Gerando voz ${rotuloVoz}...`);
-
-        const res = await fetch(`${WORKER_URL}/api/tts`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            text: textoLimpo,
-            voiceName
-          })
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.audioBase64) {
-          throw new Error(data.details || data.error || "Rota /api/tts indisponível");
-        }
-
-        statusNote.textContent = `Voz Gemini ${rotuloVoz} ativa`;
-        await tocarAudioBase64(data.audioBase64, data.audioMimeType);
-      } catch (err) {
-        statusNote.textContent = `Voz local (${err.message})`;
-        falarFallbackNavegador(textoLimpo);
-      } finally {
-        if (botaoEl) {
-          botaoEl.disabled = false;
-          botaoEl.textContent = textoOriginalBtn || "🔊 Ouvir resposta";
-        }
-      }
-    }
-
-    function abrirOpcao(titulo, descricao, mensagemIa, imagemUrl = "", siteUrl = "", siteLabel = "") {
-      promptOpcaoSelecionada = mensagemIa;
-      modalTitulo.textContent = titulo;
-      modalDescricao.textContent = descricao;
-
-      if (imagemUrl) {
-        modalImagem.src = imagemUrl;
-        modalImagem.alt = titulo;
-        modalImagem.style.display = "block";
-      } else {
-        modalImagem.style.display = "none";
-      }
-
-      if (siteUrl) {
-        modalBtnSite.href = siteUrl;
-        modalBtnSite.textContent = siteLabel || "Testar Demo ao Vivo";
-        modalBtnSite.style.display = "inline-flex";
-      } else {
-        modalBtnSite.href = "#";
-        modalBtnSite.style.display = "none";
-      }
-
-      opcaoModal.classList.add("open");
-    }
-
-    function fecharOpcaoModal() {
-      opcaoModal.classList.remove("open");
-    }
-
-    document.querySelectorAll("button.info-card").forEach((card) => {
-      card.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        abrirOpcao(
-          card.dataset.titulo || "Projeto",
-          card.dataset.descricao || "",
-          card.dataset.prompt || "",
-          card.dataset.imagem || "",
-          card.dataset.site || "",
-          card.dataset.siteLabel || ""
-        );
-      });
-    });
-
-    btnFecharModal.addEventListener("click", (e) => {
-      e.stopPropagation();
-      fecharOpcaoModal();
-    });
-
-    modalBox.addEventListener("click", (e) => {
-      e.stopPropagation();
-    });
-
-    opcaoModal.addEventListener("click", () => {
-      fecharOpcaoModal();
-    });
-
-    modalBtnIa.addEventListener("click", () => {
-      desbloquearAudioMobile();
-      const msg = promptOpcaoSelecionada;
-      fecharOpcaoModal();
-      irParaChat();
-      if (msg) {
-        enviarMensagem(msg);
-      }
-    });
-
-    function criarMensagemBotStreaming() {
+    function adicionarMensagemChat(tipo, texto) {
       const div = document.createElement("div");
-      div.className = "msg msg-bot";
-
-      const textoNode = document.createElement("div");
-      textoNode.textContent = "Respondendo...";
-      div.appendChild(textoNode);
-
-      const tools = document.createElement("div");
-      tools.className = "msg-tools";
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-listen";
-      btn.textContent = "🔊 Ouvir resposta";
-      tools.appendChild(btn);
-
-      div.appendChild(tools);
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      let textoAtual = "";
-      btn.onclick = () => {
-        desbloquearAudioMobile();
-        ouvirComVozGemini(textoAtual, btn);
-      };
-
-      return {
-        atualizar(novoTexto) {
-          textoAtual = novoTexto;
-          textoNode.textContent = novoTexto || "Respondendo...";
-          chatBox.scrollTop = chatBox.scrollHeight;
-        },
-        btn
-      };
-    }
-
-    function adicionarMensagemUsuario(texto) {
-      const div = document.createElement("div");
-      div.className = "msg msg-user";
+      div.className = tipo === "user" ? "msg msg-user" : "msg msg-bot";
       div.textContent = texto;
       chatBox.appendChild(div);
       chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
     }
 
     function enviarRapido(texto) {
-      desbloquearAudioMobile();
-      enviarMensagem(texto);
+      enviarMensagemTexto(texto);
     }
 
     function enviarFormulario(event) {
       event.preventDefault();
-      desbloquearAudioMobile();
       const texto = chatInput.value.trim();
       if (!texto) return;
       chatInput.value = "";
-      enviarMensagem(texto);
+      enviarMensagemTexto(texto);
     }
 
-    function registrarLeadLocal(lead) {
-      if (!lead || typeof lead !== "object") return;
-      fetch(SHEETS_WEBHOOK, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          origem: "VEZQORA Site Live",
-          dataHora: new Date().toISOString(),
-          ...lead
-        })
-      }).catch(() => {});
-    }
-
-    function respostaLocalTriagem(msg) {
-      const lower = msg.toLowerCase();
-      if (lower.includes("salão") || lower.includes("salao") || lower.includes("beleza")) {
-        return "Para um Salão de Beleza, a IA apresenta serviços, tira dúvidas de horários e envia alerta automático do agendamento. Qual é o seu principal gargalo hoje?";
-      }
-      if (lower.includes("hamburguer") || lower.includes("burger")) {
-        return "Para uma Hamburgueria, o agente guia o cliente pelo cardápio, monta o pedido e coleta endereço ou retirada. Vocês atendem mais por WhatsApp ou link próprio?";
-      }
-      if (lower.includes("roupa") || lower.includes("loja") || lower.includes("varejo")) {
-        return "Para uma Loja de Roupas, a IA ajuda com tamanhos, disponibilidade e encaminha o cliente pronto para comprar. Qual é o foco da loja hoje?";
-      }
-      return "Podemos estruturar uma solução sob medida para o seu negócio. Qual é o seu ramo e o que você quer automatizar primeiro?";
-    }
-
-    async function enviarMensagem(texto) {
+    async function enviarMensagemTexto(texto) {
       const msgLimpa = String(texto || "").trim();
       if (!msgLimpa || enviandoTexto) return;
 
-      const agora = Date.now();
-      if (msgLimpa === ultimaMensagemEnviada && agora - ultimoEnvioTimestamp < 2500) {
+      if (conversaLiveAtiva && liveSocket && liveSocket.readyState === WebSocket.OPEN) {
+        adicionarMensagemChat("user", msgLimpa);
+        liveSocket.send(
+          JSON.stringify({
+            clientContent: {
+              turns: [{ role: "user", parts: [{ text: msgLimpa }] }],
+              turnComplete: true
+            }
+          })
+        );
         return;
       }
-      ultimaMensagemEnviada = msgLimpa;
-      ultimoEnvioTimestamp = agora;
-
-      pararEscutaTemporaria();
-      pararAudioAtual(true);
 
       enviandoTexto = true;
       btnSend.disabled = true;
-      definirModoVisualV("thinking", "Consultando Gemini em tempo real...");
-
-      adicionarMensagemUsuario(msgLimpa);
+      adicionarMensagemChat("user", msgLimpa);
       historico.push({ role: "user", content: msgLimpa });
 
-      const botMsg = criarMensagemBotStreaming();
-      const voiceName = getVozSelecionada();
-      const rotuloVoz = voiceName === "Aoede" ? "Oficial Feminina" : "Masculina";
+      const bolhaBot = adicionarMensagemChat("bot", "Respondendo...");
 
       try {
         const res = await fetch(`${WORKER_URL}/api/chat`, {
@@ -1707,241 +1610,74 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: msgLimpa,
-            history: historico.slice(-8),
-            voiceName,
-            stream: false,
-            includeAudio: true
+            history: historico.slice(-8)
           })
         });
 
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.details || data.error || `HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(data.details || data.error || `HTTP ${res.status}`);
 
-        const cleanReply = String(data.reply || "")
-          .replace(/<LEAD_JSON>[\s\S]*?<\/LEAD_JSON>/gi, "")
-          .replace(/[*#_`]/g, "")
-          .trim() || respostaLocalTriagem(msgLimpa);
-
-        botMsg.atualizar(cleanReply);
-        historico.push({ role: "assistant", content: cleanReply });
-
+        bolhaBot.textContent = data.reply;
+        historico.push({ role: "assistant", content: data.reply });
         if (data.lead) {
-          registrarLeadLocal(data.lead);
-          statusNote.textContent = "Briefing registrado automaticamente!";
-        } else {
-          statusNote.textContent = `Tempo real ativo • Voz ${rotuloVoz}`;
-        }
-
-        enviandoTexto = false;
-        btnSend.disabled = false;
-
-        if (data.audioBase64) {
-          await tocarAudioBase64(data.audioBase64, data.audioMimeType);
-        } else {
-          await ouvirComVozGemini(cleanReply, botMsg.btn);
+          statusNote.textContent = "Relatório resumido com prazo enviado!";
         }
       } catch (err) {
-        console.error(err);
-        const fallbackReply = respostaLocalTriagem(msgLimpa);
-        botMsg.atualizar(fallbackReply);
-        historico.push({ role: "assistant", content: fallbackReply });
-        statusNote.textContent = `Modo local (${err.message})`;
-
+        bolhaBot.textContent =
+          "Para te passar o orçamento exato, me diga o que você precisa criar e se o prazo é urgente, para 1 mês ou 2 meses.";
+        statusNote.textContent = `Aviso: ${err.message}`;
+      } finally {
         enviandoTexto = false;
         btnSend.disabled = false;
-
-        falarFallbackNavegador(fallbackReply);
       }
     }
 
-    function pararEscutaTemporaria() {
-      clearTimeout(silencioTimer);
-      silencioTimer = null;
-      if (recognition) {
-        try {
-          recognition.onresult = null;
-          recognition.onerror = null;
-          recognition.onend = null;
-          recognition.stop();
-        } catch (_) {}
-        recognition = null;
-      }
-      ouvindoAgora = false;
-    }
+    document.querySelectorAll("button.info-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        e.preventDefault();
+        promptOpcaoSelecionada = card.dataset.prompt || "";
+        modalTitulo.textContent = card.dataset.titulo || "Projeto";
+        modalDescricao.textContent = card.dataset.descricao || "";
 
-    function encerrarConversaLive() {
-      conversaLiveAtiva = false;
-      pararEscutaTemporaria();
-      pararAudioAtual();
-      btnMic.textContent = "🎙️ Iniciar Conversa ao Vivo (Tempo Real)";
-      btnMic.classList.remove("live-active");
-      definirModoVisualV("idle", "Conversa encerrada. Toque para falar novamente.");
-    }
-
-    function iniciarEscutaBargeIn() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition || !conversaLiveAtiva || !falandoAgora) return;
-
-      pararEscutaTemporaria();
-      const recBarge = new SpeechRecognition();
-      recBarge.lang = "pt-BR";
-      recBarge.continuous = false;
-      recBarge.interimResults = true;
-      recognition = recBarge;
-
-      recBarge.onresult = (event) => {
-        let textoDetectado = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          textoDetectado += event.results[i][0]?.transcript || "";
-        }
-        const limpo = textoDetectado.trim();
-        if (limpo.length >= 4 && falandoAgora) {
-          pararAudioAtual(true);
-          transcricaoAcumulada = limpo;
-          iniciarEscutaContinua(limpo);
-        }
-      };
-
-      recBarge.onerror = () => {};
-      recBarge.onend = () => {};
-
-      try {
-        recBarge.start();
-      } catch (_) {}
-    }
-
-    function iniciarEscutaContinua(textoInicial = "") {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        statusNote.textContent = "Este navegador não suporta reconhecimento de voz. Use o Chrome ou digite abaixo.";
-        encerrarConversaLive();
-        return;
-      }
-
-      if (!conversaLiveAtiva || enviandoTexto || falandoAgora) return;
-
-      pararEscutaTemporaria();
-      transcricaoAcumulada = textoInicial;
-
-      const rec = new SpeechRecognition();
-      rec.lang = "pt-BR";
-      rec.continuous = false;
-      rec.interimResults = true;
-      rec.maxAlternatives = 1;
-      recognition = rec;
-
-      rec.onstart = () => {
-        ouvindoAgora = true;
-        definirModoVisualV("listening", textoInicial ? `“${textoInicial}”` : "Ouvindo você... pode falar");
-        statusNote.textContent = "Microfone ao vivo ativo...";
-      };
-
-      rec.onresult = (event) => {
-        let textoParcial = "";
-        let textoFinal = "";
-
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const resItem = event.results[i];
-          const trecho = resItem[0]?.transcript || "";
-          if (resItem.isFinal) {
-            textoFinal += trecho;
-          } else {
-            textoParcial += trecho;
-          }
+        if (card.dataset.imagem) {
+          modalImagem.src = card.dataset.imagem;
+          modalImagem.style.objectPosition = card.dataset.imagem.includes("divas")
+            ? "center 14%"
+            : "center center";
+          modalImagem.style.display = "block";
+        } else {
+          modalImagem.style.display = "none";
         }
 
-        const atual = (textoFinal || textoParcial).trim();
-        if (atual) {
-          transcricaoAcumulada = atual;
-          liveCaption.textContent = `“${atual}”`;
+        if (card.dataset.site) {
+          modalBtnSite.href = card.dataset.site;
+          modalBtnSite.textContent = card.dataset.siteLabel || "Testar Demo ao Vivo";
+          modalBtnSite.style.display = "inline-flex";
+        } else {
+          modalBtnSite.style.display = "none";
         }
 
-        clearTimeout(silencioTimer);
-        if (textoFinal.trim()) {
-          const frasePronta = textoFinal.trim();
-          transcricaoAcumulada = "";
-          pararEscutaTemporaria();
-          enviarMensagem(frasePronta);
-        } else if (atual) {
-          silencioTimer = setTimeout(() => {
-            if (transcricaoAcumulada && conversaLiveAtiva && !enviandoTexto) {
-              const frase = transcricaoAcumulada;
-              transcricaoAcumulada = "";
-              pararEscutaTemporaria();
-              enviarMensagem(frase);
-            }
-          }, 750);
-        }
-      };
+        opcaoModal.classList.add("open");
+      });
+    });
 
-      rec.onerror = (event) => {
-        ouvindoAgora = false;
-        if (!conversaLiveAtiva) return;
+    btnFecharModal.addEventListener("click", () => opcaoModal.classList.remove("open"));
+    modalBox.addEventListener("click", (e) => e.stopPropagation());
+    opcaoModal.addEventListener("click", () => opcaoModal.classList.remove("open"));
 
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          statusNote.textContent = "Permissão de microfone bloqueada no navegador.";
-          encerrarConversaLive();
-          return;
-        }
-
-        if (conversaLiveAtiva && !enviandoTexto && !falandoAgora) {
-          setTimeout(() => iniciarEscutaContinua(), 180);
-        }
-      };
-
-      rec.onend = () => {
-        ouvindoAgora = false;
-        if (transcricaoAcumulada && conversaLiveAtiva && !enviandoTexto) {
-          const frase = transcricaoAcumulada;
-          transcricaoAcumulada = "";
-          enviarMensagem(frase);
-          return;
-        }
-        if (conversaLiveAtiva && !enviandoTexto && !falandoAgora) {
-          setTimeout(() => iniciarEscutaContinua(), 150);
-        }
-      };
-
-      try {
-        rec.start();
-      } catch (_) {
-        setTimeout(() => {
-          if (conversaLiveAtiva && !enviandoTexto && !falandoAgora) {
-            iniciarEscutaContinua();
-          }
-        }, 250);
-      }
-    }
-
-    function alternarConversaLive() {
-      desbloquearAudioMobile();
-
-      if (conversaLiveAtiva && falandoAgora) {
-        pararAudioAtual(true);
-        iniciarEscutaContinua();
-        return;
-      }
-
-      if (conversaLiveAtiva) {
-        encerrarConversaLive();
-        return;
-      }
-
-      conversaLiveAtiva = true;
-      btnMic.textContent = "⏹️ Encerrar Conversa ao Vivo";
-      btnMic.classList.add("live-active");
-      iniciarEscutaContinua();
-    }
+    modalBtnIa.addEventListener("click", () => {
+      const msg = promptOpcaoSelecionada;
+      opcaoModal.classList.remove("open");
+      irParaChat();
+      if (msg) enviarMensagemTexto(msg);
+    });
 
     atualizarSimulador();
 
-    const mensagemInicial =
-      "Olá! Bem-vindo à VEZQORA. Toque no botão verde acima e me diga qual é o ramo da sua empresa — eu monto seu diagnóstico e orçamento sob medida na hora.";
-    historico.push({ role: "assistant", content: mensagemInicial });
-    const msgInicialView = criarMensagemBotStreaming();
-    msgInicialView.atualizar(mensagemInicial);
+    const boasVindas =
+      "Olá! Bem-vindo à VEZQORA. Toque no botão verde acima para conversar com a VEZQORA IA Live em tempo real — me conte o que você precisa e se o prazo é urgente, 1 mês ou 2 meses.";
+    historico.push({ role: "assistant", content: boasVindas });
+    adicionarMensagemChat("bot", boasVindas);
   </script>
 </body>
 </html>
