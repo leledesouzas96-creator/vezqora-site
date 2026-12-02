@@ -6,20 +6,19 @@
   <title>VEZQORA — AI Engineering, Sites, Apps &amp; Sistemas</title>
   <style>
     :root {
-      --bg-base: #06040e;
-      --bg-card: #120e24;
-      --bg-panel: #181330;
-      --bg-elevated: #211b40;
+      --bg-base: #05030c;
+      --bg-card: #100c20;
+      --bg-panel: #16112c;
+      --bg-elevated: #1e183b;
       --line-subtle: rgba(255, 255, 255, 0.08);
-      --line-accent: rgba(139, 92, 246, 0.45);
+      --line-accent: rgba(139, 92, 246, 0.48);
       --text-primary: #f7f5ff;
       --text-secondary: #b5aed8;
       --text-muted: #7f78a2;
       --accent-green: #10b981;
-      --grad-brand: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #ec4899 100%);
-      --grad-v-bright: linear-gradient(135deg, #60a5fa 0%, #c084fc 48%, #f472b6 100%);
+      --grad-brand: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 52%, #ec4899 100%);
       --v-voice-scale: 1;
-      --v-voice-glow: 34px;
+      --v-voice-glow: 36px;
     }
 
     * {
@@ -35,8 +34,8 @@
 
     body {
       background:
-        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(124, 58, 237, 0.28), transparent 65%),
-        radial-gradient(ellipse 50% 35% at 90% 20%, rgba(236, 72, 153, 0.14), transparent 60%),
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(99, 102, 241, 0.28), transparent 65%),
+        radial-gradient(ellipse 55% 38% at 88% 18%, rgba(236, 72, 153, 0.16), transparent 60%),
         var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
@@ -54,7 +53,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 14px 24px;
-      background: rgba(6, 4, 14, 0.86);
+      background: rgba(5, 3, 12, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line-subtle);
     }
@@ -67,69 +66,77 @@
       color: var(--text-primary);
     }
 
-    .v-glow-pulse {
+    /* V Geométrico 3D Neon idêntico ao estilo do vídeo */
+    .v-video-emblem {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      background: var(--grad-v-bright);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter:
-        drop-shadow(0 0 10px rgba(255, 255, 255, 0.6))
-        drop-shadow(0 0 26px rgba(139, 92, 246, 0.98))
-        drop-shadow(0 0 48px rgba(236, 72, 153, 0.9));
-      animation: pulseVGlowSuper 1.3s infinite ease-in-out;
+      position: relative;
       user-select: none;
       will-change: transform, filter;
+      filter:
+        drop-shadow(0 0 12px rgba(56, 189, 248, 0.85))
+        drop-shadow(0 0 28px rgba(139, 92, 246, 0.95))
+        drop-shadow(0 0 52px rgba(236, 72, 153, 0.85));
+      animation: pulseVVideo 1.45s infinite ease-in-out;
       transition: transform 0.04s linear;
     }
 
-    .v-top { font-size: 34px; line-height: 1; width: 38px; height: 38px; }
-    .v-hero-giant { font-size: 132px; line-height: 1; width: 146px; height: 146px; margin: 0 auto 14px; }
-    .v-ai-big { font-size: 54px; line-height: 1; width: 60px; height: 60px; }
-
-    .v-glow-pulse.listening {
-      animation: listenVGlowSuper 0.8s infinite ease-in-out;
-      filter:
-        drop-shadow(0 0 14px rgba(255, 255, 255, 0.72))
-        drop-shadow(0 0 30px rgba(16, 185, 129, 0.98))
-        drop-shadow(0 0 58px rgba(59, 130, 246, 0.96));
+    .v-video-emblem svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
     }
 
-    .v-glow-pulse.speaking {
+    .v-top { width: 38px; height: 38px; }
+    .v-hero-giant { width: 148px; height: 148px; margin: 0 auto 16px; }
+    .v-ai-big { width: 58px; height: 58px; }
+    .v-stage-giant { width: 136px; height: 136px; }
+
+    /* Ouvindo voz do usuário */
+    .v-video-emblem.listening {
+      animation: listenVVideo 0.85s infinite ease-in-out;
+      filter:
+        drop-shadow(0 0 14px rgba(52, 211, 153, 0.95))
+        drop-shadow(0 0 32px rgba(56, 189, 248, 0.98))
+        drop-shadow(0 0 60px rgba(168, 85, 247, 0.95));
+    }
+
+    /* Falando em tempo real: pulsa e brilha conforme o áudio */
+    .v-video-emblem.speaking {
       animation: none;
       transform: scale(var(--v-voice-scale));
       filter:
-        drop-shadow(0 0 16px rgba(255, 255, 255, 0.88))
-        drop-shadow(0 0 var(--v-voice-glow) rgba(96, 165, 250, 1))
-        drop-shadow(0 0 calc(var(--v-voice-glow) * 1.7) rgba(192, 132, 252, 0.98))
-        drop-shadow(0 0 calc(var(--v-voice-glow) * 2.4) rgba(244, 114, 182, 0.96));
+        drop-shadow(0 0 16px rgba(255, 255, 255, 0.9))
+        drop-shadow(0 0 var(--v-voice-glow) rgba(56, 189, 248, 1))
+        drop-shadow(0 0 calc(var(--v-voice-glow) * 1.65) rgba(168, 85, 247, 0.98))
+        drop-shadow(0 0 calc(var(--v-voice-glow) * 2.35) rgba(236, 72, 153, 0.98));
     }
 
-    @keyframes pulseVGlowSuper {
+    @keyframes pulseVVideo {
       0%, 100% {
         transform: scale(0.97);
         filter:
-          drop-shadow(0 0 8px rgba(255, 255, 255, 0.45))
-          drop-shadow(0 0 22px rgba(139, 92, 246, 0.9))
-          drop-shadow(0 0 40px rgba(236, 72, 153, 0.75));
+          drop-shadow(0 0 10px rgba(56, 189, 248, 0.72))
+          drop-shadow(0 0 24px rgba(139, 92, 246, 0.88))
+          drop-shadow(0 0 42px rgba(236, 72, 153, 0.74));
       }
       50% {
-        transform: scale(1.2);
+        transform: scale(1.16);
         filter:
-          drop-shadow(0 0 18px rgba(255, 255, 255, 0.9))
-          drop-shadow(0 0 36px rgba(96, 165, 250, 1))
+          drop-shadow(0 0 18px rgba(255, 255, 255, 0.82))
+          drop-shadow(0 0 36px rgba(56, 189, 248, 1))
           drop-shadow(0 0 68px rgba(236, 72, 153, 0.98));
       }
     }
 
-    @keyframes listenVGlowSuper {
+    @keyframes listenVVideo {
       0%, 100% { transform: scale(1.03); }
-      50% { transform: scale(1.22); }
+      50% { transform: scale(1.2); }
     }
 
-    .brand-title { font-weight: 800; letter-spacing: 0.07em; font-size: 16px; line-height: 1.15; }
+    .brand-title { font-weight: 800; letter-spacing: 0.08em; font-size: 16px; line-height: 1.15; }
     .brand-sub { font-size: 10px; letter-spacing: 0.14em; color: var(--text-muted); font-weight: 600; }
 
     .nav-links {
@@ -235,7 +242,7 @@
     }
 
     .stat-item {
-      background: rgba(18, 14, 36, 0.88);
+      background: rgba(16, 12, 32, 0.9);
       border: 1px solid var(--line-subtle);
       border-radius: 14px;
       padding: 14px 16px;
@@ -250,7 +257,7 @@
       border: 1px solid var(--line-accent);
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
       margin-bottom: 48px;
     }
 
@@ -277,23 +284,18 @@
     }
 
     .live-stage {
-      background: radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.25), rgba(18, 14, 36, 0.96) 72%);
+      background:
+        radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.24), rgba(16, 12, 32, 0.97) 74%);
       border: 1px solid var(--line-accent);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 22px 16px;
       margin-bottom: 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-    }
-
-    .v-stage-giant {
-      font-size: 116px;
-      line-height: 1;
-      width: 130px;
-      height: 130px;
     }
 
     .live-caption {
@@ -528,9 +530,36 @@
   </style>
 </head>
 <body>
+  <!-- Definições globais de gradiente neon 3D do V do vídeo -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="vezqoraVLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7dd3fc" />
+        <stop offset="45%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#8b5cf6" />
+      </linearGradient>
+      <linearGradient id="vezqoraVRight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c084fc" />
+        <stop offset="52%" stop-color="#e879f9" />
+        <stop offset="100%" stop-color="#f43f5e" />
+      </linearGradient>
+      <linearGradient id="vezqoraVStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e0f2fe" />
+        <stop offset="50%" stop-color="#d8b4fe" />
+        <stop offset="100%" stop-color="#fbcfe8" />
+      </linearGradient>
+    </defs>
+  </svg>
+
   <header class="topbar">
     <a class="brand" href="#">
-      <span class="v-glow-pulse v-top" aria-hidden="true">V</span>
+      <span class="v-video-emblem v-top" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <polygon points="14,18 42,18 60,78 60,106" fill="url(#vezqoraVLeft)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="106,18 78,18 60,78 60,106" fill="url(#vezqoraVRight)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="42,18 60,78 78,18 60,54" fill="rgba(255,255,255,0.22)" />
+        </svg>
+      </span>
       <div>
         <div class="brand-title">VEZQORA</div>
         <div class="brand-sub">AI ENGINEERING &amp; SYSTEMS</div>
@@ -547,7 +576,13 @@
   <main class="container">
     <section class="hero">
       <div class="badge-top">⚡ Engenharia de IA, Sites, Apps e Sistemas</div>
-      <div class="v-glow-pulse v-hero-giant" id="v-hero" aria-hidden="true">V</div>
+      <div class="v-video-emblem v-hero-giant" id="v-hero" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <polygon points="14,18 42,18 60,78 60,106" fill="url(#vezqoraVLeft)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="106,18 78,18 60,78 60,106" fill="url(#vezqoraVRight)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="42,18 60,78 78,18 60,54" fill="rgba(255,255,255,0.26)" />
+        </svg>
+      </div>
       <h1>Engenharia de IA e sistemas sob medida para <span>escalar seu negócio</span></h1>
       <p>
         Criamos sites, aplicativos interativos, sistemas e agentes de IA que atendem clientes, organizam fluxos e captam oportunidades reais — com proposta e orçamento personalizados.
@@ -575,14 +610,26 @@
     <section class="assistant-card" id="assistente-vezqora">
       <div class="assistant-header">
         <div class="assistant-left">
-          <span class="v-glow-pulse v-ai-big" id="v-live" aria-hidden="true">V</span>
+          <span class="v-video-emblem v-ai-big" id="v-live" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <polygon points="14,18 42,18 60,78 60,106" fill="url(#vezqoraVLeft)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+              <polygon points="106,18 78,18 60,78 60,106" fill="url(#vezqoraVRight)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+              <polygon points="42,18 60,78 78,18 60,54" fill="rgba(255,255,255,0.26)" />
+            </svg>
+          </span>
           <div class="assistant-title">VEZQORA IA Live</div>
         </div>
-        <div class="assistant-pill" id="live-state-pill">Tempo Real • Gemini</div>
+        <div class="assistant-pill" id="live-state-pill">Voz Oficial • Tempo Real</div>
       </div>
 
       <div class="live-stage">
-        <div class="v-glow-pulse v-stage-giant" id="v-stage" aria-hidden="true">V</div>
+        <div class="v-video-emblem v-stage-giant" id="v-stage" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <polygon points="14,18 42,18 60,78 60,106" fill="url(#vezqoraVLeft)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="106,18 78,18 60,78 60,106" fill="url(#vezqoraVRight)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="42,18 60,78 78,18 60,54" fill="rgba(255,255,255,0.28)" />
+          </svg>
+        </div>
         <div class="live-caption" id="live-caption">Toque no botão verde para conversar em tempo real</div>
 
         <div class="mic-only-bar">
@@ -597,7 +644,7 @@
               id="btn-voz-feminina"
               onclick="selecionarVozGemini('Aoede')"
             >
-              👩 Voz Feminina
+              👩 Voz Oficial (Feminina)
             </button>
             <button
               type="button"
@@ -824,7 +871,8 @@
     const SILENT_WAV_DATA_URI =
       "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
-    let vozGeminiAtual = "Aoede"; // Aoede = Feminina | Charon = Masculina
+    // Aoede = Voz Oficial Feminina igual à narração do vídeo | Charon = Voz Masculina
+    let vozGeminiAtual = "Aoede";
     let enviandoTexto = false;
     let conversaLiveAtiva = false;
     let ouvindoAgora = false;
@@ -890,14 +938,14 @@
       btnVozFeminina.classList.toggle("active", vozGeminiAtual === "Aoede");
       btnVozMasculina.classList.toggle("active", vozGeminiAtual === "Charon");
       statusNote.textContent =
-        vozGeminiAtual === "Aoede" ? "Voz Feminina ativa" : "Voz Masculina ativa";
+        vozGeminiAtual === "Aoede" ? "Voz Oficial Feminina ativa" : "Voz Masculina ativa";
     }
 
     function getVozSelecionada() {
       return vozGeminiAtual;
     }
 
-    function atualizarPulsoRealV(scale = 1, glowPx = 34) {
+    function atualizarPulsoRealV(scale = 1, glowPx = 36) {
       document.documentElement.style.setProperty("--v-voice-scale", scale.toFixed(3));
       document.documentElement.style.setProperty("--v-voice-glow", `${Math.round(glowPx)}px`);
     }
@@ -911,7 +959,7 @@
       });
 
       if (modo === "listening") {
-        atualizarPulsoRealV(1, 34);
+        atualizarPulsoRealV(1, 36);
         liveStatePill.textContent = "Ouvindo você...";
         liveCaption.textContent = legenda || "Pode falar... respondo assim que você parar";
       } else if (modo === "speaking") {
@@ -922,8 +970,8 @@
         liveStatePill.textContent = "Respondendo...";
         liveCaption.textContent = legenda || "Gerando resposta em tempo real...";
       } else {
-        atualizarPulsoRealV(1, 34);
-        liveStatePill.textContent = conversaLiveAtiva ? "Tempo Real Ativo" : "Tempo Real • Gemini";
+        atualizarPulsoRealV(1, 36);
+        liveStatePill.textContent = conversaLiveAtiva ? "Tempo Real Ativo" : "Voz Oficial • Tempo Real";
         liveCaption.textContent =
           legenda ||
           (conversaLiveAtiva
@@ -949,7 +997,7 @@
         cancelAnimationFrame(animFrameVoz);
         animFrameVoz = null;
       }
-      atualizarPulsoRealV(1, 34);
+      atualizarPulsoRealV(1, 36);
     }
 
     function iniciarAnimacaoReativaVoz() {
@@ -979,7 +1027,7 @@
               const media = soma / dataArray.length;
               const intensidade = Math.min(1, media / 72);
               const scale = 1.07 + intensidade * 0.46;
-              const glow = 32 + intensidade * 64;
+              const glow = 34 + intensidade * 64;
               atualizarPulsoRealV(scale, glow);
               animFrameVoz = requestAnimationFrame(loop);
             };
@@ -994,7 +1042,7 @@
         if (!falandoAgora) return;
         t += 0.3;
         const onda = (Math.sin(t) + 1) / 2;
-        atualizarPulsoRealV(1.08 + onda * 0.32, 32 + onda * 46);
+        atualizarPulsoRealV(1.08 + onda * 0.32, 34 + onda * 46);
         animFrameVoz = requestAnimationFrame(loopFallback);
       };
       animFrameVoz = requestAnimationFrame(loopFallback);
@@ -1106,7 +1154,6 @@
         falandoAgora = true;
         definirModoVisualV("speaking");
         iniciarAnimacaoReativaVoz();
-        // Reabre escuta leve para permitir interromper a IA falando (barge-in)
         if (conversaLiveAtiva) {
           iniciarEscutaBargeIn();
         }
@@ -1136,7 +1183,7 @@
       }
 
       const voiceName = getVozSelecionada();
-      const rotuloVoz = voiceName === "Aoede" ? "Feminina" : "Masculina";
+      const rotuloVoz = voiceName === "Aoede" ? "Oficial Feminina" : "Masculina";
       const textoOriginalBtn = botaoEl ? botaoEl.textContent : "";
 
       try {
@@ -1347,10 +1394,9 @@
 
       const botMsg = criarMensagemBotStreaming();
       const voiceName = getVozSelecionada();
-      const rotuloVoz = voiceName === "Aoede" ? "Feminina" : "Masculina";
+      const rotuloVoz = voiceName === "Aoede" ? "Oficial Feminina" : "Masculina";
 
       try {
-        // Uma única chamada traz resposta + áudio Gemini juntos para máxima velocidade
         const res = await fetch(`${WORKER_URL}/api/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1429,7 +1475,6 @@
       definirModoVisualV("idle", "Conversa encerrada. Toque para falar novamente.");
     }
 
-    // Permite interromper a IA falando se o usuário falar por cima (igual ao Gemini Live)
     function iniciarEscutaBargeIn() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition || !conversaLiveAtiva || !falandoAgora) return;
@@ -1447,7 +1492,6 @@
           textoDetectado += event.results[i][0]?.transcript || "";
         }
         const limpo = textoDetectado.trim();
-        // Só interrompe se captar uma palavra real (evita eco curto)
         if (limpo.length >= 4 && falandoAgora) {
           pararAudioAtual(true);
           transcricaoAcumulada = limpo;
@@ -1516,7 +1560,6 @@
           pararEscutaTemporaria();
           enviarMensagem(frasePronta);
         } else if (atual) {
-          // 750ms de pausa já dispara resposta imediata
           silencioTimer = setTimeout(() => {
             if (transcricaoAcumulada && conversaLiveAtiva && !enviandoTexto) {
               const frase = transcricaoAcumulada;
@@ -1588,7 +1631,7 @@
     }
 
     const mensagemInicial =
-      "Olá! Sou a consultora da VEZQORA. Toque no botão verde acima e fale naturalmente comigo: Site, Aplicativo, Agente de IA ou Sistema.";
+      "Olá! Bem-vindo à VEZQORA. Toque no botão verde acima e fale comigo em tempo real sobre Sites, Aplicativos, Agentes de IA ou Sistemas sob medida.";
     historico.push({ role: "assistant", content: mensagemInicial });
     const msgInicialView = criarMensagemBotStreaming();
     msgInicialView.atualizar(mensagemInicial);
