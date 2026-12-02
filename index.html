@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VEZQORA — AI Engineering, Sites, Apps &amp; Sistemas</title>
+  <title>VEZQORA — Engenharia de IA, Sites, Apps &amp; Sistemas sob Medida</title>
   <style>
     :root {
       --bg-base: #05030c;
@@ -16,6 +16,7 @@
       --text-secondary: #b5aed8;
       --text-muted: #7f78a2;
       --accent-green: #10b981;
+      --accent-red: #f43f5e;
       --grad-brand: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 52%, #ec4899 100%);
       --v-voice-scale: 1;
       --v-voice-glow: 36px;
@@ -39,7 +40,7 @@
         var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
-      padding-bottom: 64px;
+      padding-bottom: 96px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
@@ -66,7 +67,7 @@
       color: var(--text-primary);
     }
 
-    /* V Geométrico 3D Neon idêntico ao estilo do vídeo */
+    /* V Geométrico 3D Neon idêntico ao vídeo */
     .v-video-emblem {
       display: inline-flex;
       align-items: center;
@@ -94,7 +95,6 @@
     .v-ai-big { width: 58px; height: 58px; }
     .v-stage-giant { width: 136px; height: 136px; }
 
-    /* Ouvindo voz do usuário */
     .v-video-emblem.listening {
       animation: listenVVideo 0.85s infinite ease-in-out;
       filter:
@@ -103,7 +103,6 @@
         drop-shadow(0 0 60px rgba(168, 85, 247, 0.95));
     }
 
-    /* Falando em tempo real: pulsa e brilha conforme o áudio */
     .v-video-emblem.speaking {
       animation: none;
       transform: scale(var(--v-voice-scale));
@@ -142,7 +141,7 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -151,7 +150,7 @@
     .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--text-primary); }
 
-    @media (min-width: 720px) {
+    @media (min-width: 780px) {
       .nav-links { display: flex; }
     }
 
@@ -167,8 +166,8 @@
       box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
     }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 36px 20px 0; }
-    .hero { text-align: center; padding: 12px 10px 36px; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 34px 20px 0; }
+    .hero { text-align: center; padding: 10px 8px 34px; }
 
     .badge-top {
       display: inline-flex;
@@ -185,11 +184,11 @@
     }
 
     .hero h1 {
-      font-size: clamp(28px, 5.4vw, 46px);
+      font-size: clamp(27px, 5.2vw, 45px);
       font-weight: 800;
       line-height: 1.14;
       letter-spacing: -0.02em;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto 14px;
     }
 
@@ -199,7 +198,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p { color: var(--text-secondary); max-width: 650px; margin: 0 auto 24px; font-size: 15.5px; }
+    .hero p { color: var(--text-secondary); max-width: 680px; margin: 0 auto 24px; font-size: 15.5px; }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }
 
     .btn-primary {
@@ -216,6 +215,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
     }
 
     .btn-secondary {
@@ -231,27 +231,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
     }
 
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
     .stat-item {
-      background: rgba(16, 12, 32, 0.9);
+      background: rgba(16, 12, 32, 0.92);
       border: 1px solid var(--line-subtle);
       border-radius: 14px;
       padding: 14px 16px;
       text-align: left;
     }
 
-    .stat-value { font-size: 15px; font-weight: 800; color: var(--text-primary); margin-bottom: 2px; }
+    .stat-value { font-size: 15px; font-weight: 800; color: var(--text-primary); margin-bottom: 3px; }
     .stat-label { font-size: 12px; color: var(--text-muted); }
 
+    /* Consultor IA Live */
     .assistant-card {
       background: var(--bg-card);
       border: 1px solid var(--line-accent);
@@ -432,10 +434,104 @@
     .btn-send:disabled { opacity: 0.6; cursor: wait; }
     .status-note { margin-top: 8px; font-size: 11.5px; color: var(--text-muted); min-height: 16px; }
 
-    .section-block { margin-bottom: 48px; }
+    /* Seções Gerais */
+    .section-block { margin-bottom: 52px; }
     .section-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #c4b5fd; margin-bottom: 6px; }
     .section-title { font-size: 24px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 6px; }
-    .section-sub { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; max-width: 700px; }
+    .section-sub { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; max-width: 720px; }
+
+    /* Antes vs Depois */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .compare-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid var(--line-subtle);
+    }
+
+    .compare-card.bad {
+      border-color: rgba(244, 63, 94, 0.35);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.08), var(--bg-card));
+    }
+
+    .compare-card.good {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--bg-card));
+    }
+
+    .compare-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .compare-card.bad .compare-badge { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .compare-card.good .compare-badge { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .compare-list li { display: flex; align-items: flex-start; gap: 9px; }
+
+    /* Simulador de Perda de Leads / Diagnóstico Rápido */
+    .calc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line-accent);
+      border-radius: 22px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+      align-items: center;
+    }
+
+    .calc-controls { display: flex; flex-direction: column; gap: 16px; }
+    .calc-label-row { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .calc-label-row span { color: #38bdf8; }
+
+    .calc-range {
+      width: 100%;
+      accent-color: #8b5cf6;
+      cursor: pointer;
+    }
+
+    .calc-result {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .calc-result-kicker { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+    .calc-result-money {
+      font-size: clamp(28px, 4.5vw, 38px);
+      font-weight: 900;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .calc-result-note { font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; }
+
+    /* Cards de Soluções e Portfólio */
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
 
     button.info-card {
@@ -459,7 +555,7 @@
 
     .card-thumb {
       width: 100%;
-      height: 154px;
+      height: 158px;
       object-fit: cover;
       display: block;
       background: #0d091c;
@@ -483,8 +579,46 @@
       border-radius: 999px;
     }
 
+    .tag-real {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
     .card-action-label { font-size: 12px; font-weight: 700; color: #c4b5fd; }
 
+    /* Processo em 3 Passos */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-subtle);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--grad-brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--text-secondary); }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -501,7 +635,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       background: var(--bg-card);
       border: 1px solid var(--line-accent);
       border-radius: 22px;
@@ -509,7 +643,7 @@
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
     }
 
-    .modal-img { width: 100%; height: 176px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--line-subtle); }
+    .modal-img { width: 100%; height: 180px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--line-subtle); }
     .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
     .modal-title { font-size: 19px; font-weight: 800; }
 
@@ -526,11 +660,59 @@
 
     .modal-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .footer-box { text-align: center; padding: 26px 14px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--line-subtle); }
+
+    /* Barra Fixa Inferior Mobile (Tráfego TikTok) */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 10px 14px;
+      background: rgba(5, 3, 12, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line-accent);
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .mobile-sticky-bar button {
+      flex: 1;
+      max-width: 440px;
+      background: var(--grad-brand);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.45);
+    }
+
+    @media (min-width: 780px) {
+      .mobile-sticky-bar { display: none; }
+      body { padding-bottom: 48px; }
+    }
+
+    .footer-box {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .footer-infra {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #6b648e;
+    }
   </style>
 </head>
 <body>
-  <!-- Definições globais de gradiente neon 3D do V do vídeo -->
+  <!-- Gradientes neon 3D do V do vídeo -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
       <linearGradient id="vezqoraVLeft" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -566,16 +748,18 @@
       </div>
     </a>
     <nav class="nav-links">
-      <a href="#assistente-vezqora">IA Consultor</a>
-      <a href="#solucoes">Soluções</a>
-      <a href="#projetos">Portfólio</a>
+      <a href="#assistente-vezqora">Consultor IA</a>
+      <a href="#antes-depois">Por que IA?</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#projetos">Portfólio Real</a>
+      <a href="#como-funciona">Processo</a>
     </nav>
     <button class="btn-top" type="button" onclick="iniciarOuAlternarLive()">Falar com IA</button>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="badge-top">⚡ Engenharia de IA, Sites, Apps e Sistemas</div>
+      <div class="badge-top">⚡ Pare de perder clientes por demora no atendimento</div>
       <div class="v-video-emblem v-hero-giant" id="v-hero" aria-hidden="true">
         <svg viewBox="0 0 120 120">
           <polygon points="14,18 42,18 60,78 60,106" fill="url(#vezqoraVLeft)" stroke="url(#vezqoraVStroke)" stroke-width="2.5" stroke-linejoin="round" />
@@ -583,30 +767,31 @@
           <polygon points="42,18 60,78 78,18 60,54" fill="rgba(255,255,255,0.26)" />
         </svg>
       </div>
-      <h1>Engenharia de IA e sistemas sob medida para <span>escalar seu negócio</span></h1>
+      <h1>Seu negócio vendendo e agendando <span>24 horas por dia com IA</span></h1>
       <p>
-        Criamos sites, aplicativos interativos, sistemas e agentes de IA que atendem clientes, organizam fluxos e captam oportunidades reais — com proposta e orçamento personalizados.
+        Criamos sites, aplicativos, sistemas e agentes de IA que atendem seus clientes na hora, tiram dúvidas, fecham agendamentos e enviam o resumo pronto — com implantação rápida e proposta sob orçamento.
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" type="button" onclick="iniciarOuAlternarLive()">🎙️ Conversar ao Vivo com IA</button>
-        <a class="btn-secondary" href="#projetos">Explorar Demonstrações</a>
+        <button class="btn-primary" type="button" onclick="iniciarOuAlternarLive()">🎙️ Falar ao Vivo com a IA</button>
+        <a class="btn-secondary" href="#projetos">Ver Case Real &amp; Demos</a>
       </div>
       <div class="stats-strip">
         <div class="stat-item">
-          <div class="stat-value">Sob Orçamento</div>
-          <div class="stat-label">Escopo ajustado ao seu fluxo</div>
+          <div class="stat-value">Resposta em 3 seg</div>
+          <div class="stat-label">Nenhum cliente fica esperando</div>
         </div>
         <div class="stat-item">
-          <div class="stat-value">Tempo Real</div>
-          <div class="stat-label">Fala contínua igual ao Gemini</div>
+          <div class="stat-value">Entrega em até 7 dias</div>
+          <div class="stat-label">Protótipo rápido validado com você</div>
         </div>
         <div class="stat-item">
-          <div class="stat-value">Briefing Automático</div>
-          <div class="stat-label">Encaminhamento direto do lead</div>
+          <div class="stat-value">100% Sob Orçamento</div>
+          <div class="stat-label">Escopo ajustado ao tamanho da empresa</div>
         </div>
       </div>
     </section>
 
+    <!-- Consultor IA em Tempo Real -->
     <section class="assistant-card" id="assistente-vezqora">
       <div class="assistant-header">
         <div class="assistant-left">
@@ -630,7 +815,7 @@
             <polygon points="42,18 60,78 78,18 60,54" fill="rgba(255,255,255,0.28)" />
           </svg>
         </div>
-        <div class="live-caption" id="live-caption">Toque no botão verde para conversar em tempo real</div>
+        <div class="live-caption" id="live-caption">Toque no botão verde para conversar e pedir seu orçamento por voz</div>
 
         <div class="mic-only-bar">
           <button class="btn-mic-only" id="btn-mic" type="button" onclick="alternarConversaLive()">
@@ -656,17 +841,17 @@
             </button>
           </div>
 
-          <div class="mic-hint">Fale normalmente: parou de falar, a IA responde na hora; se você falar por cima, ela te escuta</div>
+          <div class="mic-hint">Diga o ramo da sua empresa e o que deseja automatizar — a IA monta o briefing na hora</div>
         </div>
       </div>
 
       <div class="chat-box" id="chat-box"></div>
 
       <div class="chips">
-        <button class="chip" type="button" onclick="enviarRapido('Site + IA')">Site + IA</button>
-        <button class="chip" type="button" onclick="enviarRapido('Aplicativo')">Aplicativo</button>
-        <button class="chip" type="button" onclick="enviarRapido('Agente de IA')">Agente de IA</button>
-        <button class="chip" type="button" onclick="enviarRapido('Sistema')">Sistema</button>
+        <button class="chip" type="button" onclick="enviarRapido('Quero orçamento de Site + IA')">Site + IA</button>
+        <button class="chip" type="button" onclick="enviarRapido('Quero um Agente de IA para atender clientes')">Agente de IA</button>
+        <button class="chip" type="button" onclick="enviarRapido('Quero orçamento de Aplicativo')">Aplicativo</button>
+        <button class="chip" type="button" onclick="enviarRapido('Quero automatizar meu atendimento')">Sistema / Automação</button>
       </div>
 
       <form class="input-row" id="chat-form" onsubmit="enviarFormulario(event)">
@@ -674,7 +859,7 @@
           class="chat-input"
           id="chat-input"
           type="text"
-          placeholder="Ou digite sua mensagem aqui..."
+          placeholder="Ou digite o ramo da sua empresa aqui..."
           autocomplete="off"
         />
         <button class="btn-send" id="btn-send" type="submit">Enviar</button>
@@ -683,29 +868,91 @@
       <div class="status-note" id="status-note"></div>
     </section>
 
+    <!-- Antes vs Depois para Empresários -->
+    <section class="section-block" id="antes-depois">
+      <div class="section-kicker">Impacto no Faturamento</div>
+      <h2 class="section-title">Por que empresários estão migrando para a VEZQORA?</h2>
+      <p class="section-sub">A diferença entre depender de resposta manual e ter uma operação inteligente funcionando o dia inteiro.</p>
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <span class="compare-badge">❌ Atendimento Tradicional</span>
+          <ul class="compare-list">
+            <li><span>•</span><span>Cliente manda mensagem à noite ou no fim de semana e fica sem resposta.</span></li>
+            <li><span>•</span><span>Equipe perde horas respondendo as mesmas perguntas sobre preços e horários.</span></li>
+            <li><span>•</span><span>Orçamentos esfriam porque demoram horas para serem enviados.</span></li>
+            <li><span>•</span><span>Falta controle organizado de quem chamou e o que cada cliente pediu.</span></li>
+          </ul>
+        </div>
+        <div class="compare-card good">
+          <span class="compare-badge">✅ Operação com VEZQORA IA</span>
+          <ul class="compare-list">
+            <li><span>•</span><span>Atendimento imediato 24h por dia com linguagem natural e personalizada.</span></li>
+            <li><span>•</span><span>A IA apresenta serviços, tira dúvidas e conduz o cliente até o agendamento ou pedido.</span></li>
+            <li><span>•</span><span>Você recebe um alerta estruturado com o resumo completo do cliente pronto.</span></li>
+            <li><span>•</span><span>Visual moderno que passa autoridade e diferencia sua empresa da concorrência.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulador de Faturamento Deixado na Mesa -->
+    <section class="section-block" id="simulador">
+      <div class="section-kicker">Diagnóstico Rápido</div>
+      <h2 class="section-title">Quanto sua empresa deixa de faturar por demora no atendimento?</h2>
+      <p class="section-sub">Ajuste os números abaixo para estimar o impacto mensal de clientes que não recebem resposta imediata.</p>
+      <div class="calc-box">
+        <div class="calc-controls">
+          <div>
+            <div class="calc-label-row">
+              <label for="range-leads">Clientes perdidos por semana:</label>
+              <span id="val-leads">5 clientes/sem</span>
+            </div>
+            <input class="calc-range" id="range-leads" type="range" min="1" max="40" value="5" oninput="atualizarSimulador()" />
+          </div>
+          <div>
+            <div class="calc-label-row">
+              <label for="range-ticket">Ticket médio do seu serviço/produto:</label>
+              <span id="val-ticket">R$ 150</span>
+            </div>
+            <input class="calc-range" id="range-ticket" type="range" min="30" max="1500" step="10" value="150" oninput="atualizarSimulador()" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-result-kicker">Receita estimada deixada na mesa por mês:</div>
+          <div class="calc-result-money" id="calc-total">R$ 3.000/mês</div>
+          <div class="calc-result-note">Com um agente de IA 24h, você recupera grande parte desses contatos automaticamente.</div>
+          <button type="button" class="btn-primary" style="width:100%;" onclick="enviarSimuladorParaIa()">
+            Gerar Proposta para Recuperar Esse Valor →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soluções Sob Orçamento -->
     <section class="section-block" id="solucoes">
       <div class="section-kicker">Arquitetura &amp; Entrega</div>
       <h2 class="section-title">Soluções Sob Orçamento</h2>
-      <p class="section-sub">Toque em qualquer solução para abrir os detalhes e iniciar o briefing com a IA.</p>
+      <p class="section-sub">Toque em qualquer solução para ver os detalhes e pedir uma proposta personalizada.</p>
       <div class="grid-cards">
         <button
           type="button"
           class="info-card"
           data-titulo="Agentes de IA"
-          data-descricao="Atendimento consultivo, qualificação de leads, agendamentos e envio estruturado de briefings e alertas automáticos."
-          data-prompt="Quero orçamento para um Agente de IA personalizado"
+          data-descricao="Atendimento consultivo 24h, qualificação de leads, agendamentos automáticos e envio estruturado de resumos para sua equipe."
+          data-prompt="Quero orçamento para um Agente de IA personalizado para minha empresa"
           data-imagem="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80"
           data-site=""
+          data-site-label=""
         >
-          <img class="card-thumb" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="Ilustração Agentes de IA" />
+          <img class="card-thumb" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="Agentes de IA" />
           <div class="card-body">
             <div>
               <h3>Agentes de IA</h3>
-              <p>Atendimento consultivo, qualificação de leads, agendamentos e envio estruturado de briefings e alertas.</p>
+              <p>Atendimento consultivo 24h, qualificação de leads, agendamentos e envio estruturado de alertas.</p>
             </div>
             <div class="card-footer-row">
               <span class="tag-orcamento">Sob orçamento</span>
-              <span class="card-action-label">Abrir opção →</span>
+              <span class="card-action-label">Detalhes →</span>
             </div>
           </div>
         </button>
@@ -714,20 +961,21 @@
           type="button"
           class="info-card"
           data-titulo="Sites & Aplicativos"
-          data-descricao="Interfaces rápidas, responsivas e orientadas a conversão para negócios locais, marcas e serviços digitais."
-          data-prompt="Quero orçamento para Site ou Aplicativo"
+          data-descricao="Páginas de alta conversão, catálogos interativos e aplicativos web rápidos com visual profissional e IA integrada."
+          data-prompt="Quero orçamento para Site ou Aplicativo para meu negócio"
           data-imagem="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80"
           data-site=""
+          data-site-label=""
         >
-          <img class="card-thumb" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80" alt="Ilustração Sites e Aplicativos" />
+          <img class="card-thumb" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80" alt="Sites e Aplicativos" />
           <div class="card-body">
             <div>
               <h3>Sites &amp; Aplicativos</h3>
-              <p>Interfaces rápidas, responsivas e orientadas a resultado para negócios locais, marcas e serviços digitais.</p>
+              <p>Interfaces rápidas, responsivas e orientadas a fechamento para negócios locais, marcas e serviços.</p>
             </div>
             <div class="card-footer-row">
               <span class="tag-orcamento">Sob orçamento</span>
-              <span class="card-action-label">Abrir opção →</span>
+              <span class="card-action-label">Detalhes →</span>
             </div>
           </div>
         </button>
@@ -736,39 +984,42 @@
           type="button"
           class="info-card"
           data-titulo="Sistemas & Automações"
-          data-descricao="Integrações inteligentes para conectar atendimento, planilhas, notificações e rotinas operacionais."
-          data-prompt="Quero orçamento para um Sistema ou Automação"
+          data-descricao="Integrações inteligentes para conectar atendimento, planilhas, notificações automáticas e rotinas operacionais."
+          data-prompt="Quero orçamento para um Sistema ou Automação sob medida"
           data-imagem="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
           data-site=""
+          data-site-label=""
         >
-          <img class="card-thumb" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Ilustração Sistemas e Automações" />
+          <img class="card-thumb" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Sistemas e Automações" />
           <div class="card-body">
             <div>
               <h3>Sistemas &amp; Automações</h3>
-              <p>Integrações inteligentes para conectar atendimento, planilhas, notificações e rotinas operacionais.</p>
+              <p>Integrações inteligentes para conectar atendimento, planilhas, notificações e rotinas internas.</p>
             </div>
             <div class="card-footer-row">
               <span class="tag-orcamento">Sob orçamento</span>
-              <span class="card-action-label">Abrir opção →</span>
+              <span class="card-action-label">Detalhes →</span>
             </div>
           </div>
         </button>
       </div>
     </section>
 
+    <!-- Portfólio Real & Demonstrações ao Vivo -->
     <section class="section-block" id="projetos">
-      <div class="section-kicker">Cases &amp; Protótipos</div>
-      <h2 class="section-title">Portfólio &amp; Demonstrações</h2>
-      <p class="section-sub">DIVAS com foto real do projeto e demonstrações com imagem ilustrativa.</p>
+      <div class="section-kicker">Prova Real &amp; Protótipos</div>
+      <h2 class="section-title">Portfólio &amp; Demonstrações ao Vivo</h2>
+      <p class="section-sub">Veja nosso case real publicado e teste nossas demonstrações interativas por segmento.</p>
       <div class="grid-cards">
         <button
           type="button"
           class="info-card"
-          data-titulo="DIVAS Salão de Beleza"
-          data-descricao="Recepção inteligente com apresentação de serviços, consulta de horários e alerta automático do agendamento."
-          data-prompt="Quero saber mais sobre o projeto DIVAS Salão de Beleza"
+          data-titulo="DIVAS Salão de Beleza (Case Real)"
+          data-descricao="Site completo e recepcionista com IA que apresenta serviços, verifica horários disponíveis e envia alerta automático do agendamento."
+          data-prompt="Vi o projeto real do DIVAS Salão de Beleza e quero algo parecido para o meu negócio"
           data-imagem="https://leledesouzas96-creator.github.io/Divas/fotos/salao.jpg"
           data-site="https://leledesouzas96-creator.github.io/Divas/"
+          data-site-label="Abrir Site Real DIVAS"
         >
           <img
             class="card-thumb"
@@ -779,11 +1030,11 @@
           <div class="card-body">
             <div>
               <h3>DIVAS Salão de Beleza</h3>
-              <p>Atendimento automatizado com apresentação de serviços, consulta de horários e alerta direto de agendamento.</p>
+              <p>Case real em operação: catálogo de serviços, IA recepcionista e alerta instantâneo de agendamento.</p>
             </div>
             <div class="card-footer-row">
-              <span class="tag-orcamento">Foto Real • Case</span>
-              <span class="card-action-label">Abrir projeto →</span>
+              <span class="tag-orcamento tag-real">Case Real no Ar</span>
+              <span class="card-action-label">Ver &amp; Testar →</span>
             </div>
           </div>
         </button>
@@ -792,20 +1043,21 @@
           type="button"
           class="info-card"
           data-titulo="Hamburgueria / Burger IA"
-          data-descricao="Fluxo interativo de pedidos, opções do cardápio e coleta ágil de informações para entrega ou retirada."
-          data-prompt="Quero ver como funciona o Agente de IA para Hamburgueria"
+          data-descricao="Atendente virtual que guia o cliente pelo cardápio, monta combos, calcula entrega/retirada e envia o pedido estruturado."
+          data-prompt="Quero orçamento de um Agente de IA para Hamburgueria ou Delivery"
           data-imagem="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
-          data-site=""
+          data-site="https://leledesouzas96-creator.github.io/demos-ia/"
+          data-site-label="Testar Demo ao Vivo"
         >
-          <img class="card-thumb" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Foto ilustrativa Hamburgueria Burger IA" />
+          <img class="card-thumb" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Hamburgueria Burger IA" />
           <div class="card-body">
             <div>
               <h3>Hamburgueria / Burger IA</h3>
-              <p>Fluxo interativo de pedidos, opções do cardápio e coleta ágil de informações para entrega ou retirada.</p>
+              <p>Fluxo interativo de pedidos, sugestões do cardápio e coleta rápida de endereço para entrega.</p>
             </div>
             <div class="card-footer-row">
-              <span class="tag-orcamento">Demonstração IA</span>
-              <span class="card-action-label">Abrir demo →</span>
+              <span class="tag-orcamento">Demo Interativa</span>
+              <span class="card-action-label">Testar Demo →</span>
             </div>
           </div>
         </button>
@@ -814,30 +1066,61 @@
           type="button"
           class="info-card"
           data-titulo="Varejo & Loja de Roupas"
-          data-descricao="Assistente virtual para orientar clientes sobre catálogo, tamanhos, condições e encaminhamento de compra."
-          data-prompt="Quero ver como funciona o Agente de IA para Loja de Roupas"
+          data-descricao="Consultor virtual para orientar clientes sobre catálogo, tamanhos, disponibilidade e encaminhamento rápido para compra."
+          data-prompt="Quero orçamento de um Agente de IA para Loja de Roupas ou Varejo"
           data-imagem="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80"
-          data-site=""
+          data-site="https://leledesouzas96-creator.github.io/demos-ia/"
+          data-site-label="Testar Demo ao Vivo"
         >
-          <img class="card-thumb" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Foto ilustrativa Varejo e Loja de Roupas" />
+          <img class="card-thumb" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Varejo e Loja de Roupas" />
           <div class="card-body">
             <div>
               <h3>Varejo &amp; Loja de Roupas</h3>
-              <p>Assistente virtual para orientar clientes sobre catálogo, tamanhos, condições e encaminhamento de compra.</p>
+              <p>Assistente virtual para orientar clientes sobre peças, tamanhos e fechar pedidos sem fila de espera.</p>
             </div>
             <div class="card-footer-row">
-              <span class="tag-orcamento">Demonstração IA</span>
-              <span class="card-action-label">Abrir demo →</span>
+              <span class="tag-orcamento">Demo Interativa</span>
+              <span class="card-action-label">Testar Demo →</span>
             </div>
           </div>
         </button>
       </div>
     </section>
 
+    <!-- Como Funciona em 3 Passos -->
+    <section class="section-block" id="como-funciona">
+      <div class="section-kicker">Sem Burocracia</div>
+      <h2 class="section-title">Como colocamos sua solução no ar em 3 passos</h2>
+      <p class="section-sub">Processo direto ao ponto para você validar tudo antes da entrega final.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Diagnóstico em 2 minutos</h3>
+          <p>Converse por voz ou texto com nossa IA acima e conte qual é o seu negócio e o que você precisa automatizar.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Protótipo Funcional</h3>
+          <p>Montamos uma versão navegável e personalizada do seu site, sistema ou agente de IA para você testar na prática.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Publicação &amp; Suporte</h3>
+          <p>Entregamos tudo publicado, conectado às suas notificações e pronto para atender seus clientes reais 24h.</p>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer-box">
-      VEZQORA — AI Engineering &amp; Systems • Atendimento Consultivo com IA
+      <div>VEZQORA — AI Engineering &amp; Systems • Soluções Sob Orçamento</div>
+      <div class="footer-infra">Infraestrutura em nuvem de alta disponibilidade • Atendimento Consultivo com IA</div>
     </footer>
   </main>
+
+  <!-- Barra fixa mobile para visitantes vindos do TikTok -->
+  <div class="mobile-sticky-bar">
+    <button type="button" onclick="iniciarOuAlternarLive()">🎙️ Falar com IA &amp; Pedir Orçamento</button>
+  </div>
 
   <div class="modal-backdrop" id="opcao-modal">
     <div class="modal-box" id="modal-box">
@@ -848,7 +1131,7 @@
       </div>
       <p class="modal-desc" id="modal-descricao"></p>
       <div class="modal-actions">
-        <button type="button" class="btn-primary" id="modal-btn-ia">Conversar com a IA sobre isso</button>
+        <button type="button" class="btn-primary" id="modal-btn-ia">Pedir Orçamento com a IA</button>
         <a
           class="btn-secondary"
           id="modal-btn-site"
@@ -857,7 +1140,7 @@
           rel="noopener noreferrer"
           style="display:none;"
         >
-          Abrir Site do Projeto
+          Testar Demo ao Vivo
         </a>
       </div>
     </div>
@@ -871,7 +1154,7 @@
     const SILENT_WAV_DATA_URI =
       "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
-    // Aoede = Voz Oficial Feminina igual à narração do vídeo | Charon = Voz Masculina
+    // Aoede = Voz Oficial Feminina igual ao vídeo | Charon = Voz Masculina
     let vozGeminiAtual = "Aoede";
     let enviandoTexto = false;
     let conversaLiveAtiva = false;
@@ -913,6 +1196,26 @@
     const btnFecharModal = document.getElementById("btn-fechar-modal");
 
     const todosOsVs = [vHero, vLive, vStage];
+
+    function atualizarSimulador() {
+      const leads = Number(document.getElementById("range-leads").value || 5);
+      const ticket = Number(document.getElementById("range-ticket").value || 150);
+      const perdaMensal = leads * 4 * ticket;
+      document.getElementById("val-leads").textContent = `${leads} ${leads === 1 ? "cliente/sem" : "clientes/sem"}`;
+      document.getElementById("val-ticket").textContent = `R$ ${ticket.toLocaleString("pt-BR")}`;
+      document.getElementById("calc-total").textContent = `R$ ${perdaMensal.toLocaleString("pt-BR")}/mês`;
+    }
+
+    function enviarSimuladorParaIa() {
+      desbloquearAudioMobile();
+      const leads = document.getElementById("range-leads").value;
+      const ticket = document.getElementById("range-ticket").value;
+      const total = document.getElementById("calc-total").textContent;
+      irParaChat();
+      enviarMensagem(
+        `Fiz a simulação no site: perco cerca de ${leads} clientes por semana com ticket médio de R$ ${ticket} (${total}). Quero um orçamento para automatizar meu atendimento com IA.`
+      );
+    }
 
     function desbloquearAudioMobile() {
       try {
@@ -976,7 +1279,7 @@
           legenda ||
           (conversaLiveAtiva
             ? "Ouvindo você..."
-            : "Toque no botão verde para conversar em tempo real");
+            : "Toque no botão verde para conversar e pedir seu orçamento por voz");
       }
     }
 
@@ -1220,7 +1523,7 @@
       }
     }
 
-    function abrirOpcao(titulo, descricao, mensagemIa, imagemUrl = "", siteUrl = "") {
+    function abrirOpcao(titulo, descricao, mensagemIa, imagemUrl = "", siteUrl = "", siteLabel = "") {
       promptOpcaoSelecionada = mensagemIa;
       modalTitulo.textContent = titulo;
       modalDescricao.textContent = descricao;
@@ -1235,6 +1538,7 @@
 
       if (siteUrl) {
         modalBtnSite.href = siteUrl;
+        modalBtnSite.textContent = siteLabel || "Testar Demo ao Vivo";
         modalBtnSite.style.display = "inline-flex";
       } else {
         modalBtnSite.href = "#";
@@ -1257,7 +1561,8 @@
           card.dataset.descricao || "",
           card.dataset.prompt || "",
           card.dataset.imagem || "",
-          card.dataset.site || ""
+          card.dataset.site || "",
+          card.dataset.siteLabel || ""
         );
       });
     });
@@ -1630,8 +1935,10 @@
       iniciarEscutaContinua();
     }
 
+    atualizarSimulador();
+
     const mensagemInicial =
-      "Olá! Bem-vindo à VEZQORA. Toque no botão verde acima e fale comigo em tempo real sobre Sites, Aplicativos, Agentes de IA ou Sistemas sob medida.";
+      "Olá! Bem-vindo à VEZQORA. Toque no botão verde acima e me diga qual é o ramo da sua empresa — eu monto seu diagnóstico e orçamento sob medida na hora.";
     historico.push({ role: "assistant", content: mensagemInicial });
     const msgInicialView = criarMensagemBotStreaming();
     msgInicialView.atualizar(mensagemInicial);
