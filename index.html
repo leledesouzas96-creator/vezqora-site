@@ -119,7 +119,6 @@
       text-align: center;
     }
 
-    /* V Grande Brilhante e Pulsante com Sombra Roxa */
     .vezqora-v-stage {
       position: relative;
       display: inline-flex;
@@ -173,7 +172,6 @@
       will-change: transform, filter;
     }
 
-    /* V Grande dentro do Modal da IA Live */
     .live-v-stage {
       width: 144px;
       height: 144px;
@@ -767,6 +765,7 @@
     let outAudioCtx = null;
     let micStream = null;
     let nextPlayTime = 0;
+    let setupDone = false;
 
     function obterSaudacaoLocal() {
       const h = new Date().getHours();
@@ -861,6 +860,7 @@
     }
 
     function encerrarSessaoVoz() {
+      setupDone = false;
       const vStage = document.getElementById("liveVStage");
       if (vStage) vStage.classList.remove("speaking");
       if (liveWs) {
@@ -940,6 +940,35 @@
       nextPlayTime += audioBuffer.duration;
     }
 
+    function iniciarCapturaMicrofone() {
+      if (!micAudioCtx || !micStream) return;
+      const source = micAudioCtx.createMediaStreamSource(micStream);
+      const processor = micAudioCtx.createScriptProcessor(4096, 1, 1);
+      source.connect(processor);
+      processor.connect(micAudioCtx.destination);
+
+      processor.onaudioprocess = (e) => {
+        if (!liveWs || liveWs.readyState !== WebSocket.OPEN || !setupDone) return;
+        const rawFloat = e.inputBuffer.getChannelData(0);
+        const resampled = downsampleTo16k(rawFloat, micAudioCtx.sampleRate);
+        const pcm16 = new Int16Array(resampled.length);
+        for (let i = 0; i < resampled.length; i++) {
+          const s = Math.max(-1, Math.min(1, resampled[i]));
+          pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+        }
+        const bytes = new Uint8Array(pcm16.buffer);
+        let binary = "";
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        liveWs.send(JSON.stringify({
+          realtimeInput: {
+            mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: btoa(binary) }]
+          }
+        }));
+      };
+    }
+
     async function iniciarSessaoVoz() {
       const statusEl = document.getElementById("liveStatus");
       const vStage = document.getElementById("liveVStage");
@@ -979,50 +1008,38 @@
         liveWs = new WebSocket(wsUrl);
 
         liveWs.onopen = () => {
-          statusEl.textContent = "Conectado! Aguarde a saudação da IA...";
-          if (vStage) vStage.classList.add("speaking");
-
+          statusEl.textContent = "Sincronizando voz da IA...";
+          // 1ª mensagem OBRIGATÓRIA da API Live: setup
           liveWs.send(JSON.stringify({
-            clientContent: {
-              turns: [{
-                role: "user",
-                parts: [{ text: `${obterSaudacaoLocal()}! Cumprimente o cliente em português e pergunte o nome e o que ele precisa criar.` }]
-              }],
-              turnComplete: true
+            setup: {
+              model: data.model || "models/gemini-2.5-flash-native-audio-preview-12-2025"
             }
           }));
-
-          const source = micAudioCtx.createMediaStreamSource(micStream);
-          const processor = micAudioCtx.createScriptProcessor(4096, 1, 1);
-          source.connect(processor);
-          processor.connect(micAudioCtx.destination);
-
-          processor.onaudioprocess = (e) => {
-            if (!liveWs || liveWs.readyState !== WebSocket.OPEN) return;
-            const rawFloat = e.inputBuffer.getChannelData(0);
-            const resampled = downsampleTo16k(rawFloat, micAudioCtx.sampleRate);
-            const pcm16 = new Int16Array(resampled.length);
-            for (let i = 0; i < resampled.length; i++) {
-              const s = Math.max(-1, Math.min(1, resampled[i]));
-              pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
-            }
-            const bytes = new Uint8Array(pcm16.buffer);
-            let binary = "";
-            for (let i = 0; i < bytes.byteLength; i++) {
-              binary += String.fromCharCode(bytes[i]);
-            }
-            liveWs.send(JSON.stringify({
-              realtimeInput: {
-                mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: btoa(binary) }]
-              }
-            }));
-          };
         };
 
         liveWs.onmessage = async (event) => {
           try {
             const raw = event.data instanceof Blob ? await event.data.text() : event.data;
             const msg = JSON.parse(raw);
+
+            // Aguarda setupComplete para iniciar microfone e saudação
+            if (msg?.setupComplete && !setupDone) {
+              setupDone = true;
+              statusEl.textContent = "Conectado! Aguarde a saudação da IA...";
+              if (vStage) vStage.classList.add("speaking");
+              iniciarCapturaMicrofone();
+
+              liveWs.send(JSON.stringify({
+                clientContent: {
+                  turns: [{
+                    role: "user",
+                    parts: [{ text: `${obterSaudacaoLocal()}! Cumprimente o cliente em português e pergunte o nome e o que ele precisa criar.` }]
+                  }],
+                  turnComplete: true
+                }
+              }));
+              return;
+            }
 
             if (msg?.serverContent?.interrupted) {
               nextPlayTime = outAudioCtx ? outAudioCtx.currentTime : 0;
@@ -1065,6 +1082,7 @@
         };
 
         liveWs.onclose = (ev) => {
+          setupDone = false;
           if (vStage) vStage.classList.remove("speaking");
           const motivo = ev?.reason ? ` (${ev.reason})` : "";
           statusEl.textContent = `Conversa encerrada${motivo}. Toque em Iniciar Conversa por Voz para falar novamente.`;
