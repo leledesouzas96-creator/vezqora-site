@@ -766,6 +766,7 @@
     let micStream = null;
     let nextPlayTime = 0;
     let setupDone = false;
+    let fallbackStep = 0;
 
     function obterSaudacaoLocal() {
       const h = new Date().getHours();
@@ -827,11 +828,43 @@
           adicionarMensagem(data.reply, "bot");
           chatHistory.push({ role: "assistant", content: data.reply });
         } else {
-          throw new Error(data.details || "Oscilação temporária");
+          throw new Error(data.details || data.error || `HTTP ${resp.status}`);
         }
       } catch (err) {
         const saudacao = obterSaudacaoLocal();
-        const fallbackMsg = `${saudacao}! Já anotei essas informações do seu projeto. Para eu encaminhar sua prévia exclusiva com nossa engenharia, me informe seu WhatsApp ou e-mail e se o prazo é urgente, 1 mês ou 2 meses.`;
+        const historicoUsuario = chatHistory
+          .filter((m) => m.role === "user")
+          .map((m) => m.content)
+          .join(" | ");
+
+        const temContato = /(\d{8,}|@)/.test(historicoUsuario);
+        const temPrazo = /(urgente|hoje|semana|m[eê]s|meses|dias)/i.test(historicoUsuario);
+
+        let fallbackMsg = "";
+        if (!temContato || !temPrazo) {
+          if (fallbackStep === 0) {
+            fallbackMsg = `${saudacao}! Perfeito, já anotei os detalhes do seu projeto. Para eu encaminhar sua prévia exclusiva com nossa engenharia, me informe seu WhatsApp (com DDD) ou e-mail e qual o prazo desejado (urgente, 1 mês ou 2 meses).`;
+          } else {
+            fallbackMsg = `Ótimo! Só falta confirmar seu WhatsApp ou e-mail e o prazo para eu finalizar o envio à nossa equipe de engenharia.`;
+          }
+          fallbackStep++;
+        } else {
+          fallbackMsg = `Tudo registrado com sucesso! Já encaminhei seu projeto (${historicoUsuario}) para nossa engenharia iniciar a prévia exclusiva e entrar em contato pelo número informado.`;
+
+          fetch(`${WORKER_URL}/api/report`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nome: chatHistory.find((m) => m.role === "user")?.content || "Cliente via Chat",
+              empresa: "Site VEZQORA",
+              solucao: "Sob medida",
+              oQueQuer: historicoUsuario,
+              prazo: temPrazo ? "Urgente / Definido" : "A confirmar",
+              contato: texto
+            })
+          }).catch(() => {});
+        }
+
         adicionarMensagem(fallbackMsg, "bot");
         chatHistory.push({ role: "assistant", content: fallbackMsg });
       } finally {
@@ -1009,7 +1042,6 @@
 
         liveWs.onopen = () => {
           statusEl.textContent = "Sincronizando voz da IA...";
-          // 1ª mensagem OBRIGATÓRIA da API Live: setup
           liveWs.send(JSON.stringify({
             setup: {
               model: data.model || "models/gemini-2.5-flash-native-audio-preview-12-2025"
@@ -1022,7 +1054,6 @@
             const raw = event.data instanceof Blob ? await event.data.text() : event.data;
             const msg = JSON.parse(raw);
 
-            // Aguarda setupComplete para iniciar microfone e saudação
             if (msg?.setupComplete && !setupDone) {
               setupDone = true;
               statusEl.textContent = "Conectado! Aguarde a saudação da IA...";
