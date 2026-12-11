@@ -966,6 +966,7 @@
     let audioCtx = null;
     let mediaStream = null;
     let scriptNode = null;
+    let setupConcluido = false;
 
     (function ajustarSaudacaoInicial() {
       const hora = new Date().getHours();
@@ -1058,6 +1059,7 @@
     }
 
     function encerrarChamadaVoz() {
+      setupConcluido = false;
       if (scriptNode) {
         try { scriptNode.disconnect(); } catch (_) {}
         scriptNode = null;
@@ -1122,10 +1124,10 @@
       }
 
       try {
+        setupConcluido = false;
         statusEl.textContent = "Ativando microfone e áudio...";
         btn.textContent = "Encerrar Chamada";
 
-        // Desbloqueia AudioContext nativo no clique do usuário (crucial no Android/iOS)
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         await audioCtx.resume();
 
@@ -1153,22 +1155,11 @@
 
         let nextPlayTime = 0;
 
-        liveWs.onopen = () => {
-          statusEl.textContent = "🎙️ Conectado! Pode falar agora...";
-          if (bars) bars.style.visibility = "visible";
-
-          // Envia saudação inicial para a IA começar falando imediatamente
-          liveWs.send(JSON.stringify({
-            clientContent: {
-              turns: [{ role: "user", parts: [{ text: "Olá! Acabei de iniciar a chamada de voz no site da VEZQORA. Pode me cumprimentar e começar." }] }],
-              turnComplete: true
-            }
-          }));
-
+        const iniciarCapturaMicrofone = () => {
+          if (!audioCtx || !mediaStream || scriptNode) return;
           const source = audioCtx.createMediaStreamSource(mediaStream);
           scriptNode = audioCtx.createScriptProcessor(4096, 1, 1);
 
-          // Nó silencioso para manter o processamento ativo no Android sem dar microfonia
           const zeroGain = audioCtx.createGain();
           zeroGain.gain.value = 0;
 
@@ -1177,7 +1168,7 @@
           zeroGain.connect(audioCtx.destination);
 
           scriptNode.onaudioprocess = (e) => {
-            if (!liveWs || liveWs.readyState !== WebSocket.OPEN) return;
+            if (!liveWs || liveWs.readyState !== WebSocket.OPEN || !setupConcluido) return;
             const inputData = e.inputBuffer.getChannelData(0);
             const pcm16 = downsampleTo16k(inputData, audioCtx.sampleRate);
             const bytes = new Uint8Array(pcm16.buffer);
@@ -1196,17 +1187,41 @@
           };
         };
 
+        liveWs.onopen = () => {
+          statusEl.textContent = "Sincronizando canal de voz...";
+          // 1. A PRIMEIRA mensagem enviada DEVE ser obrigatoriamente { setup: {} }
+          liveWs.send(JSON.stringify({ setup: {} }));
+        };
+
         liveWs.onmessage = async (event) => {
           try {
             const raw = event.data instanceof Blob ? await event.data.text() : event.data;
             const msg = JSON.parse(raw);
 
-            // Se a IA interromper fala anterior
+            // 2. Quando o servidor confirmar setupComplete, liberamos microfone e iniciamos a conversa
+            if (msg.setupComplete !== undefined && !setupConcluido) {
+              setupConcluido = true;
+              statusEl.textContent = "🎙️ Conectado! Pode falar agora...";
+              if (bars) bars.style.visibility = "visible";
+
+              iniciarCapturaMicrofone();
+
+              liveWs.send(JSON.stringify({
+                clientContent: {
+                  turns: [{
+                    role: "user",
+                    parts: [{ text: "Olá! Acabei de iniciar a chamada de voz no site da VEZQORA. Pode me cumprimentar e começar." }]
+                  }],
+                  turnComplete: true
+                }
+              }));
+              return;
+            }
+
             if (msg?.serverContent?.interrupted) {
               nextPlayTime = audioCtx ? audioCtx.currentTime : 0;
             }
 
-            // Reproduz o áudio PCM 24kHz da IA
             const parts = msg?.serverContent?.modelTurn?.parts || [];
             for (const p of parts) {
               if (p.inlineData && p.inlineData.data) {
@@ -1239,7 +1254,6 @@
               statusEl.textContent = "🎙️ Sua vez — pode falar...";
             }
 
-            // Trata chamada de ferramenta (geração da prévia e envio no WhatsApp) durante a voz
             if (msg?.toolCall?.functionCalls) {
               for (const fc of msg.toolCall.functionCalls) {
                 if (fc.name === "registrar_relatorio_cliente") {
@@ -1276,9 +1290,10 @@
         };
 
         liveWs.onclose = (ev) => {
+          const motivo = ev && ev.reason ? ev.reason : "";
           encerrarChamadaVoz();
-          if (ev && ev.reason) {
-            statusEl.textContent = "Chamada encerrada: " + ev.reason;
+          if (motivo) {
+            statusEl.textContent = "Chamada encerrada: " + motivo;
           }
         };
       } catch (err) {
