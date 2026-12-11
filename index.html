@@ -42,7 +42,7 @@
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
-      padding-bottom: 84px;
+      padding-bottom: 40px;
     }
 
     header {
@@ -50,14 +50,14 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(7, 5, 18, 0.82);
+      background: rgba(7, 5, 18, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-wrap {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -97,7 +97,7 @@
       background: linear-gradient(135deg, #8b5cf6, #ec4899);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 13px;
@@ -105,6 +105,9 @@
       text-decoration: none;
       box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-pill:hover {
@@ -115,7 +118,7 @@
     .hero {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 38px 20px 26px;
+      padding: 36px 20px 24px;
       text-align: center;
     }
 
@@ -124,8 +127,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 190px;
-      height: 190px;
+      width: 186px;
+      height: 186px;
       margin: 0 auto 10px;
       cursor: pointer;
     }
@@ -149,8 +152,8 @@
 
     .vezqora-v-ring {
       position: absolute;
-      width: 150px;
-      height: 150px;
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
       border: 1px solid rgba(192, 132, 252, 0.36);
       box-shadow: 0 0 40px rgba(139, 92, 246, 0.38), inset 0 0 24px rgba(168, 85, 247, 0.25);
@@ -162,8 +165,8 @@
     .vezqora-v-logo {
       position: relative;
       z-index: 1;
-      width: 140px;
-      height: 140px;
+      width: 138px;
+      height: 138px;
       filter:
         drop-shadow(0 0 18px rgba(245, 208, 254, 0.95))
         drop-shadow(0 0 42px rgba(168, 85, 247, 0.9))
@@ -178,15 +181,8 @@
       margin: 0 auto 8px;
     }
 
-    .live-v-stage .vezqora-v-ring {
-      width: 118px;
-      height: 118px;
-    }
-
-    .live-v-stage .vezqora-v-logo {
-      width: 110px;
-      height: 110px;
-    }
+    .live-v-stage .vezqora-v-ring { width: 118px; height: 118px; }
+    .live-v-stage .vezqora-v-logo { width: 110px; height: 110px; }
 
     .live-v-stage.speaking .vezqora-v-aura,
     .live-v-stage.speaking .vezqora-v-logo,
@@ -235,7 +231,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(28px, 5.4vw, 52px);
+      font-size: clamp(27px, 5.2vw, 50px);
       font-weight: 800;
       line-height: 1.15;
       max-width: 820px;
@@ -257,11 +253,11 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
     .btn-secondary {
-      background: rgba(24, 17, 51, 0.9);
+      background: rgba(24, 17, 51, 0.92);
       color: #e9d5ff;
       border: 1px solid var(--border);
       padding: 11px 20px;
@@ -270,20 +266,24 @@
       font-size: 13px;
       text-decoration: none;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    /* Chat Consultivo */
     .chat-section {
       max-width: 780px;
-      margin: 0 auto 54px;
+      margin: 0 auto 42px;
       padding: 0 20px;
     }
 
     .chat-card {
       background: linear-gradient(180deg, rgba(24, 17, 51, 0.96), rgba(13, 9, 30, 0.98));
-      border: 1px solid rgba(168, 85, 247, 0.42);
+      border: 1px solid rgba(168, 85, 247, 0.45);
       border-radius: 24px;
       padding: 20px;
-      box-shadow: 0 24px 60px rgba(76, 29, 149, 0.35);
+      box-shadow: 0 24px 60px rgba(76, 29, 149, 0.38);
     }
 
     .chat-header {
@@ -348,6 +348,16 @@
       font-weight: 500;
     }
 
+    .msg-confirmed {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
     .quick-chips {
       display: flex;
       flex-wrap: wrap;
@@ -391,6 +401,37 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+    }
+
+    /* Faixa de Métricas */
+    .metrics-strip {
+      max-width: 1140px;
+      margin: 0 auto 56px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .metric-box {
+      background: rgba(17, 12, 36, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: #e9d5ff;
+      margin-bottom: 4px;
+    }
+
+    .metric-box span {
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .section {
@@ -444,49 +485,99 @@
       border-radius: 999px;
       background: rgba(139, 92, 246, 0.2);
       color: #d8b4fe;
+      margin-bottom: 10px;
     }
 
-    .project-preview {
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .project-media {
       width: 100%;
-      height: 165px;
-      border-radius: 12px;
+      height: 175px;
+      border-radius: 14px;
       margin-bottom: 14px;
-      object-fit: cover;
+      overflow: hidden;
       background: linear-gradient(135deg, #2e1065, #1e1b4b);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-fallback {
+      padding: 16px;
+      text-align: center;
       color: #e9d5ff;
       font-weight: 700;
       font-size: 14px;
-      border: 1px solid rgba(168, 85, 247, 0.25);
     }
 
-    .live-dock {
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 15px;
+      color: #f3e8ff;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Botão Flutuante Compacto de Voz */
+    .live-fab {
       position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 18px;
+      right: 18px;
       z-index: 50;
-      width: calc(100% - 28px);
-      max-width: 520px;
-    }
-
-    .live-btn-main {
-      width: 100%;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
       color: #070512;
       border: none;
-      padding: 15px 20px;
-      border-radius: 18px;
+      padding: 13px 18px;
+      border-radius: 999px;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 13.5px;
       cursor: pointer;
-      box-shadow: 0 12px 34px rgba(139, 92, 246, 0.55);
+      box-shadow: 0 12px 32px rgba(139, 92, 246, 0.6);
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .modal-backdrop {
@@ -555,7 +646,7 @@
 
     footer {
       text-align: center;
-      padding: 28px 20px;
+      padding: 28px 20px 64px;
       border-top: 1px solid rgba(168, 85, 247, 0.16);
       color: var(--muted);
       font-size: 13px;
@@ -582,7 +673,7 @@
           <span>AI Engineering &amp; Systems</span>
         </div>
       </a>
-      <button class="btn-pill" onclick="abrirLiveModal()">Falar com IA</button>
+      <button class="btn-pill" onclick="abrirLiveModal()">🎙️ Falar com IA</button>
     </div>
   </header>
 
@@ -615,7 +706,7 @@
       <p>Criamos sites inteligentes, aplicativos, sistemas de gestão e agentes de IA que atendem, agendam e vendem 24 horas por dia — com prévia exclusiva antes de você fechar.</p>
 
       <div class="hero-actions">
-        <a href="#consultor-ia" class="btn-pill">Solicitar Orçamento com IA</a>
+        <a href="#consultor-ia" class="btn-pill">Solicitar Prévia &amp; Orçamento</a>
         <a href="https://leledesouzas96-creator.github.io/demos-ia/" target="_blank" class="btn-secondary">Testar Demonstrações ao Vivo →</a>
       </div>
     </section>
@@ -625,13 +716,13 @@
         <div class="chat-header">
           <div class="chat-status">
             <span class="dot-online"></span>
-            <span>Arquiteto de Soluções VEZQORA • Online</span>
+            <span>Consultora de Soluções VEZQORA • Online</span>
           </div>
-          <span style="font-size:12px;color:#c4b5fd;font-weight:600;">Orçamento Sob Medida</span>
+          <span style="font-size:12px;color:#c4b5fd;font-weight:600;">Prévia Sob Medida</span>
         </div>
 
         <div class="chat-messages" id="chatMessages">
-          <div class="msg bot" id="welcomeMsg">Olá! Qual é o seu nome e o ramo da sua empresa? Me conte o que você precisa automatizar ou criar que já te mostro a melhor solução.</div>
+          <div class="msg bot" id="welcomeMsg">Olá! ✨ Qual é o seu nome e o ramo da sua empresa? Me conte o que você precisa automatizar ou criar que já preparamos uma prévia exclusiva para você!</div>
         </div>
 
         <div class="quick-chips">
@@ -648,6 +739,48 @@
       </div>
     </section>
 
+    <!-- Faixa de Métricas -->
+    <section class="metrics-strip">
+      <div class="metric-box">
+        <strong>&lt; 3 seg</strong>
+        <span>Tempo médio de resposta dos nossos Agentes de IA 24/7</span>
+      </div>
+      <div class="metric-box">
+        <strong>Prévia Real</strong>
+        <span>Você testa o protótipo interativo antes de aprovar o projeto</span>
+      </div>
+      <div class="metric-box">
+        <strong>100% Sob Medida</strong>
+        <span>Projetos personalizados para o fluxo do seu negócio, sem planos engessados</span>
+      </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section class="section">
+      <div class="section-kicker">Processo Ágil</div>
+      <h2>Como funciona do pedido até a entrega</h2>
+      <p class="section-sub">Sem reuniões intermináveis ou burocracia. Em três passos simples você já vê sua ideia funcionando na prática.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Briefing Rápido com a IA</h3>
+          <p>Você conta por texto ou voz o que sua empresa precisa automatizar, o prazo desejado e seu contato.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Prévia Exclusiva em Minutos</h3>
+          <p>Nossa fábrica de engenharia monta um protótipo interativo do seu projeto e envia o link para você testar.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Aprovação &amp; Implantação</h3>
+          <p>Com tudo aprovado por você, finalizamos as integrações e colocamos seu sistema no ar pronto para vender.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impacto -->
     <section class="section">
       <div class="section-kicker">Impacto no Faturamento</div>
       <h2>Por que empresas estão substituindo processos manuais por IA</h2>
@@ -662,16 +795,17 @@
         <div class="card">
           <span class="tag">Sistemas Sob Medida</span>
           <h3>Gestão simples e centralizada</h3>
-          <p>Painéis web e aplicativos feitos exatamente para o fluxo da sua equipe, sem mensalidades caras de ferramentas engessadas.</p>
+          <p>Painéis web e aplicativos feitos exatamente para o fluxo da sua equipe, sem ferramentas complicadas.</p>
         </div>
         <div class="card">
-          <span class="tag">Prévia Antes de Fechar</span>
-          <h3>Veja funcionando antes de decidir</h3>
-          <p>Nossa fábrica de engenharia monta uma prévia interativa exclusiva do seu projeto para você testar na prática antes de aprovar.</p>
+          <span class="tag">Automação Inteligente</span>
+          <h3>Agenda e alertas no piloto automático</h3>
+          <p>Integração direta com calendários, notificações instantâneas e relatórios organizados para você focar no crescimento.</p>
         </div>
       </div>
     </section>
 
+    <!-- Portfólio -->
     <section class="section">
       <div class="section-kicker">Projetos &amp; Demonstrações</div>
       <h2>Soluções reais desenvolvidas pela VEZQORA</h2>
@@ -679,26 +813,55 @@
 
       <div class="grid-3">
         <div class="card">
-          <img src="divas-projeto.png" alt="DIVAS Salão de Beleza — Sistema e Recepcionista IA" class="project-preview" onerror="this.style.display='none'" />
+          <div class="project-media">
+            <img src="divas-projeto.png" alt="DIVAS Salão de Beleza — Sistema e Recepcionista IA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="project-fallback" style="display:none;">💅 DIVAS Salão de Beleza • Recepcionista IA &amp; Agenda</div>
+          </div>
           <span class="tag">Projeto Real em Operação</span>
           <h3>DIVAS Salão de Beleza</h3>
-          <p>Site completo com catálogo de serviços, recepcionista inteligente com IA, checagem de horários e confirmação automática.</p>
+          <p>Site completo com catálogo de serviços, recepcionista inteligente com IA, checagem de horários e agendamento automático na agenda.</p>
         </div>
 
         <div class="card">
-          <div class="project-preview">🍔 Atendimento &amp; Pedidos com IA</div>
+          <div class="project-media">
+            <img src="hamburgueria-projeto.png" alt="Hamburgueria & Delivery IA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="project-fallback" style="display:none;">🍔 Hamburgueria &amp; Delivery • Pedidos Automatizados</div>
+          </div>
           <span class="tag">Automação Comercial</span>
           <h3>Hamburgueria &amp; Delivery IA</h3>
           <p>Fluxo inteligente de atendimento, cardápio interativo e automação de pedidos para reduzir filas e aumentar o ticket médio.</p>
         </div>
 
         <div class="card">
-          <div class="project-preview">⚡ Central de Agentes VEZQORA</div>
+          <div class="project-media">
+            <img src="demos-projeto.png" alt="Central de 4 Agentes VEZQORA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="project-fallback" style="display:none;">⚡ Central Interativa • 4 Agentes Especializados</div>
+          </div>
           <span class="tag">Demonstração Interativa</span>
           <h3>4 Agentes de IA por Segmento</h3>
           <p>Teste na prática nossos agentes especializados para clínicas, comércio, serviços e atendimento empresarial.</p>
-          <a href="https://leledesouzas96-creator.github.io/demos-ia/" target="_blank" class="btn-secondary" style="display:inline-block;">Abrir Demos →</a>
+          <a href="https://leledesouzas96-creator.github.io/demos-ia/" target="_blank" class="btn-secondary">Abrir Demos ao Vivo →</a>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="section-kicker">Dúvidas Frequentes</div>
+      <h2>Perguntas comuns antes de começar</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Como funciona a prévia exclusiva antes de eu fechar?</summary>
+          <p>Depois que você informa o que deseja criar no chat ou na conversa por voz, nossa engenharia monta uma demonstração interativa personalizada para o seu negócio e envia o link para você testar no celular antes de tomar qualquer decisão.</p>
+        </details>
+        <details>
+          <summary>Vocês trabalham com pacotes prontos ou projetos sob medida?</summary>
+          <p>Cada operação tem suas próprias regras. Por isso trabalhamos exclusivamente com projetos e orçamentos sob medida, dimensionados exatamente para o tamanho e a urgência da sua empresa.</p>
+        </details>
+        <details>
+          <summary>Em quanto tempo meu projeto fica pronto?</summary>
+          <p>Projetos urgentes de agentes de IA e páginas inteligentes são priorizados pela nossa engenharia e podem entrar em operação em poucos dias, conforme o escopo aprovado na prévia.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -707,14 +870,13 @@
     <strong>VEZQORA</strong> — Engenharia de Inteligência Artificial, Sites, Aplicativos &amp; Sistemas Sob Medida.
   </footer>
 
-  <div class="live-dock">
-    <button class="live-btn-main" onclick="abrirLiveModal()">
-      <span>🎙️</span>
-      <span>Falar com VEZQORA IA Live</span>
-    </button>
-  </div>
+  <!-- Botão Flutuante Compacto de Voz -->
+  <button class="live-fab" onclick="abrirLiveModal()">
+    <span>🎙️</span>
+    <span>VEZQORA IA Live</span>
+  </button>
 
-  <!-- Modal VEZQORA IA Live com V Grande Pulsante Brilhante -->
+  <!-- Modal VEZQORA IA Live -->
   <div class="modal-backdrop" id="liveModal">
     <div class="live-modal">
       <div class="vezqora-v-stage live-v-stage" id="liveVStage">
@@ -740,7 +902,7 @@
       </div>
 
       <h3 style="font-size:20px;margin-bottom:4px;">VEZQORA IA Live</h3>
-      <p style="font-size:13px;color:var(--muted);">Converse por voz em tempo real com nosso Arquiteto de Soluções.</p>
+      <p style="font-size:13px;color:var(--muted);">Converse por voz em tempo real com nossa Consultora de Soluções.</p>
 
       <div class="voice-switch">
         <button type="button" class="voice-opt active" id="optAoede" onclick="selecionarVoz('Aoede')">Voz Feminina</button>
@@ -779,7 +941,7 @@
       const saudacao = obterSaudacaoLocal();
       const welcome = document.getElementById("welcomeMsg");
       if (welcome) {
-        welcome.textContent = `${saudacao}! Sou o Arquiteto de Soluções da VEZQORA. Qual é o seu nome e o ramo da sua empresa? Me conte o que precisa criar que já te mostro a melhor solução.`;
+        welcome.textContent = `${saudacao}! ✨ Sou a Consultora de Soluções da VEZQORA. Qual é o seu nome e o ramo da sua empresa? Me conte o que precisa criar que já preparamos uma prévia exclusiva para você!`;
       }
     });
 
@@ -789,6 +951,16 @@
       const div = document.createElement("div");
       div.className = `msg ${autor}`;
       div.textContent = texto;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function adicionarSeloConfirmacao() {
+      const box = document.getElementById("chatMessages");
+      if (!box) return;
+      const div = document.createElement("div");
+      div.className = "msg-confirmed";
+      div.textContent = "✅ Solicitação enviada para a Engenharia VEZQORA! Sua prévia interativa já está em produção.";
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
@@ -827,6 +999,9 @@
         if (resp.ok && data.reply) {
           adicionarMensagem(data.reply, "bot");
           chatHistory.push({ role: "assistant", content: data.reply });
+          if (data.leadRegistrado) {
+            adicionarSeloConfirmacao();
+          }
         } else {
           throw new Error(data.details || data.error || `HTTP ${resp.status}`);
         }
@@ -843,13 +1018,18 @@
         let fallbackMsg = "";
         if (!temContato || !temPrazo) {
           if (fallbackStep === 0) {
-            fallbackMsg = `${saudacao}! Perfeito, já anotei os detalhes do seu projeto. Para eu encaminhar sua prévia exclusiva com nossa engenharia, me informe seu WhatsApp (com DDD) ou e-mail e qual o prazo desejado (urgente, 1 mês ou 2 meses).`;
+            fallbackMsg = `${saudacao}! ✨ Que ideia sensacional! Para eu encaminhar sua prévia exclusiva com nossa engenharia, me informe seu WhatsApp (com DDD) ou e-mail e qual o prazo desejado (urgente, 1 mês ou 2 meses).`;
           } else {
-            fallbackMsg = `Ótimo! Só falta confirmar seu WhatsApp ou e-mail e o prazo para eu finalizar o envio à nossa equipe de engenharia.`;
+            fallbackMsg = `Perfeito! Só falta confirmar seu WhatsApp ou e-mail e o prazo para eu finalizar o envio à nossa engenharia.`;
           }
           fallbackStep++;
+          adicionarMensagem(fallbackMsg, "bot");
+          chatHistory.push({ role: "assistant", content: fallbackMsg });
         } else {
-          fallbackMsg = `Tudo registrado com sucesso! Já encaminhei seu projeto (${historicoUsuario}) para nossa engenharia iniciar a prévia exclusiva e entrar em contato pelo número informado.`;
+          fallbackMsg = `Maravilha! ✨ Já encaminhei seu projeto (${historicoUsuario}) para nossa engenharia montar sua prévia exclusiva e entrar em contato pelo número informado!`;
+          adicionarMensagem(fallbackMsg, "bot");
+          chatHistory.push({ role: "assistant", content: fallbackMsg });
+          adicionarSeloConfirmacao();
 
           fetch(`${WORKER_URL}/api/report`, {
             method: "POST",
@@ -859,14 +1039,11 @@
               empresa: "Site VEZQORA",
               solucao: "Sob medida",
               oQueQuer: historicoUsuario,
-              prazo: temPrazo ? "Urgente / Definido" : "A confirmar",
+              prazo: "Urgente / Definido",
               contato: texto
             })
           }).catch(() => {});
         }
-
-        adicionarMensagem(fallbackMsg, "bot");
-        chatHistory.push({ role: "assistant", content: fallbackMsg });
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -996,7 +1173,10 @@
         }
         liveWs.send(JSON.stringify({
           realtimeInput: {
-            mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: btoa(binary) }]
+            audio: {
+              mimeType: "audio/pcm;rate=16000",
+              data: btoa(binary)
+            }
           }
         }));
       };
@@ -1064,7 +1244,7 @@
                 clientContent: {
                   turns: [{
                     role: "user",
-                    parts: [{ text: `${obterSaudacaoLocal()}! Cumprimente o cliente em português e pergunte o nome e o que ele precisa criar.` }]
+                    parts: [{ text: `${obterSaudacaoLocal()}! Cumprimente o cliente em português com muita animação e pergunte o nome e o que ele precisa criar.` }]
                   }],
                   turnComplete: true
                 }
