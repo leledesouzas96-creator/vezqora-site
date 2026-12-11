@@ -60,7 +60,6 @@
       z-index: -1;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -152,7 +151,6 @@
       padding: 24px 16px 104px;
     }
 
-    /* Hero */
     .hero {
       text-align: center;
       padding: 16px 8px 30px;
@@ -263,7 +261,6 @@
       text-decoration: none;
     }
 
-    /* Terminal Consultivo VEZQORA */
     .studio-card {
       background: linear-gradient(180deg, #130b29, #0b061a);
       border: 1px solid var(--border-strong);
@@ -394,7 +391,6 @@
       white-space: nowrap;
     }
 
-    /* Calculadora de Lucro Perdido & ROI */
     .roi-card {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.12));
       border: 1px solid var(--border-strong);
@@ -458,7 +454,6 @@
       margin: 4px 0 8px;
     }
 
-    /* Vitrine Interativa ao Vivo */
     .showcase-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -517,7 +512,6 @@
       border-left: 3px solid var(--p2);
     }
 
-    /* Como Funciona em 3 Passos */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -555,7 +549,6 @@
       color: var(--muted);
     }
 
-    /* Soluções */
     .section-head {
       text-align: center;
       margin-bottom: 20px;
@@ -634,7 +627,6 @@
       border-color: transparent;
     }
 
-    /* Botão Flutuante VEZQORA IA Live */
     .live-fab {
       position: fixed;
       right: 16px;
@@ -770,7 +762,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-v-orb"><span>V</span></div>
       <div class="pill-tag">Referência em Engenharia de IA &amp; Ferramentas Sob Medida</div>
@@ -784,7 +775,6 @@
       </div>
     </section>
 
-    <!-- Consultoria Interativa -->
     <section id="consultoria" class="studio-card">
       <div class="studio-top">
         <div class="studio-status">
@@ -813,7 +803,6 @@
       </form>
     </section>
 
-    <!-- Calculadora de Lucro Perdido & ROI -->
     <section class="roi-card">
       <div class="section-head" style="margin-bottom:6px;">
         <h2>Quanto Lucro Fica na Mesa Sem Automação?</h2>
@@ -841,7 +830,6 @@
       </div>
     </section>
 
-    <!-- Vitrine Interativa ao Vivo -->
     <section class="showcase-box">
       <div class="section-head" style="margin-bottom:8px;">
         <h2>Experimente ao Vivo o Poder da VEZQORA</h2>
@@ -878,7 +866,6 @@
       </div>
     </section>
 
-    <!-- Como Funciona -->
     <section>
       <div class="section-head">
         <h2>Por Que Empresas Escolhem a VEZQORA</h2>
@@ -903,7 +890,6 @@
       </div>
     </section>
 
-    <!-- Soluções Executivas -->
     <section>
       <div class="section-head">
         <h2>Engenharia Feita Para Gerar Lucro &amp; Produção</h2>
@@ -945,12 +931,10 @@
     <strong>VEZQORA</strong> — Referência em Engenharia de Inteligência Artificial, Super Agentes 24/7 &amp; Sistemas Sob Medida.
   </footer>
 
-  <!-- Botão Flutuante Voz -->
   <button type="button" class="live-fab" onclick="abrirModalVoz()">
     🎙️ VEZQORA IA Live
   </button>
 
-  <!-- Modal Voz ao Vivo -->
   <div class="modal-backdrop" id="modalVoz">
     <div class="live-modal">
       <h3 style="font-size:18px;font-weight:900;">VEZQORA IA Live • Voz em Tempo Real</h3>
@@ -981,6 +965,7 @@
     let liveWs = null;
     let audioCtx = null;
     let mediaStream = null;
+    let scriptNode = null;
 
     (function ajustarSaudacaoInicial() {
       const hora = new Date().getHours();
@@ -1073,6 +1058,10 @@
     }
 
     function encerrarChamadaVoz() {
+      if (scriptNode) {
+        try { scriptNode.disconnect(); } catch (_) {}
+        scriptNode = null;
+      }
       if (liveWs) {
         try { liveWs.close(); } catch (_) {}
         liveWs = null;
@@ -1093,6 +1082,35 @@
       if (st) st.textContent = "Chamada encerrada. Pronto para falar novamente.";
     }
 
+    function downsampleTo16k(buffer, inputRate) {
+      if (inputRate === 16000) {
+        const out = new Int16Array(buffer.length);
+        for (let i = 0; i < buffer.length; i++) {
+          const s = Math.max(-1, Math.min(1, buffer[i]));
+          out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+        return out;
+      }
+      const ratio = inputRate / 16000;
+      const newLength = Math.round(buffer.length / ratio);
+      const result = new Int16Array(newLength);
+      let offsetResult = 0;
+      let offsetBuffer = 0;
+      while (offsetResult < result.length) {
+        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+        let accum = 0, count = 0;
+        for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+          accum += buffer[i];
+          count++;
+        }
+        const s = Math.max(-1, Math.min(1, count ? accum / count : 0));
+        result[offsetResult] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        offsetResult++;
+        offsetBuffer = nextOffsetBuffer;
+      }
+      return result;
+    }
+
     async function iniciarChamadaVoz() {
       const statusEl = document.getElementById("statusVoz");
       const btn = document.getElementById("btnIniciarChamada");
@@ -1104,10 +1122,22 @@
       }
 
       try {
-        statusEl.textContent = "Conectando microfone e VEZQORA IA Live...";
+        statusEl.textContent = "Ativando microfone e áudio...";
         btn.textContent = "Encerrar Chamada";
 
-        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Desbloqueia AudioContext nativo no clique do usuário (crucial no Android/iOS)
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        await audioCtx.resume();
+
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+
+        statusEl.textContent = "Conectando com Arquiteta VEZQORA...";
         const tokenResp = await fetch(`${WORKER_URL}/api/live-token`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1121,51 +1151,66 @@
         const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(tokenData.token)}`;
         liveWs = new WebSocket(wsUrl);
 
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
-        await audioCtx.resume();
+        let nextPlayTime = 0;
 
         liveWs.onopen = () => {
-          statusEl.textContent = "🎙️ Conectado! Pode falar com a Arquiteta VEZQORA...";
+          statusEl.textContent = "🎙️ Conectado! Pode falar agora...";
           if (bars) bars.style.visibility = "visible";
+
+          // Envia saudação inicial para a IA começar falando imediatamente
           liveWs.send(JSON.stringify({
             clientContent: {
-              turns: [{ role: "user", parts: [{ text: "Olá! Acabei de entrar na chamada de voz da VEZQORA." }] }],
+              turns: [{ role: "user", parts: [{ text: "Olá! Acabei de iniciar a chamada de voz no site da VEZQORA. Pode me cumprimentar e começar." }] }],
               turnComplete: true
             }
           }));
 
           const source = audioCtx.createMediaStreamSource(mediaStream);
-          const processor = audioCtx.createScriptProcessor(4096, 1, 1);
-          source.connect(processor);
-          processor.connect(audioCtx.destination);
+          scriptNode = audioCtx.createScriptProcessor(4096, 1, 1);
 
-          processor.onaudioprocess = (e) => {
+          // Nó silencioso para manter o processamento ativo no Android sem dar microfonia
+          const zeroGain = audioCtx.createGain();
+          zeroGain.gain.value = 0;
+
+          source.connect(scriptNode);
+          scriptNode.connect(zeroGain);
+          zeroGain.connect(audioCtx.destination);
+
+          scriptNode.onaudioprocess = (e) => {
             if (!liveWs || liveWs.readyState !== WebSocket.OPEN) return;
             const inputData = e.inputBuffer.getChannelData(0);
-            const pcm16 = new Int16Array(inputData.length);
-            for (let i = 0; i < inputData.length; i++) {
-              const s = Math.max(-1, Math.min(1, inputData[i]));
-              pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
-            }
+            const pcm16 = downsampleTo16k(inputData, audioCtx.sampleRate);
             const bytes = new Uint8Array(pcm16.buffer);
             let bin = "";
-            for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+            for (let i = 0; i < bytes.byteLength; i++) {
+              bin += String.fromCharCode(bytes[i]);
+            }
             liveWs.send(JSON.stringify({
               realtimeInput: {
-                mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: btoa(bin) }]
+                mediaChunks: [{
+                  mimeType: "audio/pcm;rate=16000",
+                  data: btoa(bin)
+                }]
               }
             }));
           };
         };
 
-        let nextPlayTime = 0;
         liveWs.onmessage = async (event) => {
           try {
             const raw = event.data instanceof Blob ? await event.data.text() : event.data;
             const msg = JSON.parse(raw);
+
+            // Se a IA interromper fala anterior
+            if (msg?.serverContent?.interrupted) {
+              nextPlayTime = audioCtx ? audioCtx.currentTime : 0;
+            }
+
+            // Reproduz o áudio PCM 24kHz da IA
             const parts = msg?.serverContent?.modelTurn?.parts || [];
             for (const p of parts) {
               if (p.inlineData && p.inlineData.data) {
+                statusEl.textContent = "🔊 Arquiteta VEZQORA falando...";
                 const bin = atob(p.inlineData.data);
                 const bytes = new Uint8Array(bin.length);
                 for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -1173,29 +1218,71 @@
                 const float32 = new Float32Array(int16.length);
                 for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768;
 
+                if (audioCtx && audioCtx.state === "suspended") {
+                  await audioCtx.resume();
+                }
+
                 const buf = audioCtx.createBuffer(1, float32.length, 24000);
                 buf.getChannelData(0).set(float32);
                 const src = audioCtx.createBufferSource();
                 src.buffer = buf;
                 src.connect(audioCtx.destination);
+
                 const now = audioCtx.currentTime;
                 if (nextPlayTime < now) nextPlayTime = now;
                 src.start(nextPlayTime);
                 nextPlayTime += buf.duration;
               }
             }
+
+            if (msg?.serverContent?.turnComplete) {
+              statusEl.textContent = "🎙️ Sua vez — pode falar...";
+            }
+
+            // Trata chamada de ferramenta (geração da prévia e envio no WhatsApp) durante a voz
+            if (msg?.toolCall?.functionCalls) {
+              for (const fc of msg.toolCall.functionCalls) {
+                if (fc.name === "registrar_relatorio_cliente") {
+                  statusEl.textContent = "🚀 Gerando sua prévia exclusiva...";
+                  const repResp = await fetch(`${WORKER_URL}/api/report`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(fc.args || {})
+                  });
+                  const repData = await repResp.json();
+                  liveWs.send(JSON.stringify({
+                    toolResponse: {
+                      functionResponses: [{
+                        id: fc.id,
+                        name: fc.name,
+                        response: {
+                          result: {
+                            ok: true,
+                            mensagem: "Prévia exclusiva gerada e enviada ao WhatsApp do cliente com sucesso!",
+                            previewUrl: repData.previewUrl || ""
+                          }
+                        }
+                      }]
+                    }
+                  }));
+                }
+              }
+            }
           } catch (_) {}
         };
 
         liveWs.onerror = () => {
-          statusEl.textContent = "Erro na conexão de voz. Tente novamente.";
+          statusEl.textContent = "Oscilação na conexão de voz. Toque em Iniciar novamente.";
         };
 
-        liveWs.onclose = () => {
+        liveWs.onclose = (ev) => {
           encerrarChamadaVoz();
+          if (ev && ev.reason) {
+            statusEl.textContent = "Chamada encerrada: " + ev.reason;
+          }
         };
       } catch (err) {
-        statusEl.textContent = "Não foi possível iniciar o áudio: " + err.message;
+        statusEl.textContent = "Erro no áudio: " + err.message;
         btn.textContent = "Iniciar Chamada";
       }
     }
