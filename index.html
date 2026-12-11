@@ -358,6 +358,34 @@
       font-weight: 600;
     }
 
+    .typing-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1c1538;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      padding: 12px 16px;
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c084fc;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
     .quick-chips {
       display: flex;
       flex-wrap: wrap;
@@ -374,6 +402,11 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .chat-input-row {
@@ -401,6 +434,11 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+    }
+
+    .chat-input-row button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     /* Faixa de Métricas */
@@ -722,14 +760,14 @@
         </div>
 
         <div class="chat-messages" id="chatMessages">
-          <div class="msg bot" id="welcomeMsg">Olá! ✨ Qual é o seu nome e o ramo da sua empresa? Me conte o que você precisa automatizar ou criar que já preparamos uma prévia exclusiva para você!</div>
+          <div class="msg bot" id="welcomeMsg">Olá! ✨ Sou a Consultora de Soluções da VEZQORA. Qual é o seu nome e o ramo da sua empresa? Me conte o que precisa criar que já preparamos uma prévia exclusiva para você!</div>
         </div>
 
         <div class="quick-chips">
-          <button class="chip" onclick="enviarChip('Site + IA')">Site + IA</button>
-          <button class="chip" onclick="enviarChip('Agente de IA')">Agente de IA</button>
-          <button class="chip" onclick="enviarChip('Aplicativo')">Aplicativo</button>
-          <button class="chip" onclick="enviarChip('Sistema / Automação')">Sistema / Automação</button>
+          <button type="button" class="chip" onclick="enviarChip('Site + IA')">Site + IA</button>
+          <button type="button" class="chip" onclick="enviarChip('Agente de IA')">Agente de IA</button>
+          <button type="button" class="chip" onclick="enviarChip('Aplicativo')">Aplicativo</button>
+          <button type="button" class="chip" onclick="enviarChip('Sistema / Automação')">Sistema / Automação</button>
         </div>
 
         <form class="chat-input-row" onsubmit="event.preventDefault(); enviarMensagem();">
@@ -929,6 +967,7 @@
     let nextPlayTime = 0;
     let setupDone = false;
     let fallbackStep = 0;
+    let enviandoChat = false;
 
     function obterSaudacaoLocal() {
       const h = new Date().getHours();
@@ -965,7 +1004,38 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    function alternarEstadoChat(bloqueado) {
+      enviandoChat = bloqueado;
+      const btn = document.getElementById("sendBtn");
+      const input = document.getElementById("chatInput");
+      if (btn) {
+        btn.disabled = bloqueado;
+        btn.textContent = bloqueado ? "..." : "Enviar";
+      }
+      if (input) input.disabled = bloqueado;
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.disabled = bloqueado;
+      });
+    }
+
+    function mostrarDigitando() {
+      const box = document.getElementById("chatMessages");
+      if (!box || document.getElementById("typingIndicator")) return;
+      const div = document.createElement("div");
+      div.id = "typingIndicator";
+      div.className = "typing-bubble";
+      div.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function removerDigitando() {
+      const el = document.getElementById("typingIndicator");
+      if (el) el.remove();
+    }
+
     function enviarChip(valor) {
+      if (enviandoChat) return;
       const inp = document.getElementById("chatInput");
       if (inp) {
         inp.value = valor;
@@ -974,8 +1044,8 @@
     }
 
     async function enviarMensagem() {
+      if (enviandoChat) return;
       const input = document.getElementById("chatInput");
-      const btn = document.getElementById("sendBtn");
       if (!input) return;
       const texto = input.value.trim();
       if (!texto) return;
@@ -983,19 +1053,24 @@
       input.value = "";
       adicionarMensagem(texto, "user");
       chatHistory.push({ role: "user", content: texto });
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "...";
-      }
+      alternarEstadoChat(true);
+      mostrarDigitando();
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 14000);
+
         const resp = await fetch(`${WORKER_URL}/api/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: texto, history: chatHistory })
+          body: JSON.stringify({ message: texto, history: chatHistory }),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
 
         const data = await resp.json().catch(() => ({}));
+        removerDigitando();
+
         if (resp.ok && data.reply) {
           adicionarMensagem(data.reply, "bot");
           chatHistory.push({ role: "assistant", content: data.reply });
@@ -1006,6 +1081,7 @@
           throw new Error(data.details || data.error || `HTTP ${resp.status}`);
         }
       } catch (err) {
+        removerDigitando();
         const saudacao = obterSaudacaoLocal();
         const historicoUsuario = chatHistory
           .filter((m) => m.role === "user")
@@ -1045,10 +1121,9 @@
           }).catch(() => {});
         }
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Enviar";
-        }
+        removerDigitando();
+        alternarEstadoChat(false);
+        if (input) input.focus();
       }
     }
 
