@@ -1178,10 +1178,10 @@
             }
             liveWs.send(JSON.stringify({
               realtimeInput: {
-                mediaChunks: [{
+                audio: {
                   mimeType: "audio/pcm;rate=16000",
                   data: btoa(bin)
-                }]
+                }
               }
             }));
           };
@@ -1189,7 +1189,6 @@
 
         liveWs.onopen = () => {
           statusEl.textContent = "Sincronizando canal de voz...";
-          // 1. A PRIMEIRA mensagem enviada DEVE ser obrigatoriamente { setup: {} }
           liveWs.send(JSON.stringify({ setup: {} }));
         };
 
@@ -1198,7 +1197,6 @@
             const raw = event.data instanceof Blob ? await event.data.text() : event.data;
             const msg = JSON.parse(raw);
 
-            // 2. Quando o servidor confirmar setupComplete, liberamos microfone e iniciamos a conversa
             if (msg.setupComplete !== undefined && !setupConcluido) {
               setupConcluido = true;
               statusEl.textContent = "🎙️ Conectado! Pode falar agora...";
