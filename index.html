@@ -972,9 +972,10 @@
     <section class="studio-card" id="pedir-previa" aria-labelledby="lead-titulo">
       <div class="section-head" style="margin-bottom:8px;">
         <h2 id="lead-titulo">Peça sua prévia gratuita em menos de 1 minuto</h2>
-        <p>Preencha só o essencial. Ao enviar, suas informações entram na conversa com a Arquiteta IA para ela montar o próximo passo da sua prévia.</p>
+        <p>Preencha só o essencial. Ao enviar, recebemos seus dados por e-mail e a Arquiteta IA já começa a montar o próximo passo da sua prévia.</p>
       </div>
       <form id="leadForm">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
         <div class="lead-grid">
           <label class="lead-field">Seu nome
             <input name="nome" type="text" autocomplete="name" required placeholder="Ex.: Maria Silva">
@@ -1184,17 +1185,43 @@
     }
 
 
-    document.getElementById("leadForm")?.addEventListener("submit", function (event) {
+    document.getElementById("leadForm")?.addEventListener("submit", async function (event) {
       event.preventDefault();
-      const dados = new FormData(event.currentTarget);
+      const form = event.currentTarget;
+      const dados = new FormData(form);
       const nome = String(dados.get("nome") || "").trim();
       const empresa = String(dados.get("empresa") || "").trim();
       const ramo = String(dados.get("ramo") || "").trim();
       const contato = String(dados.get("contato") || "").trim();
       const problema = String(dados.get("problema") || "").trim();
       const status = document.getElementById("leadStatus");
-      if (status) status.textContent = "Recebido! Abrindo a conversa com a Arquiteta IA...";
-      iniciarPorDor(`Quero pedir minha prévia gratuita VEZQORA. Nome: ${nome}. Empresa: ${empresa}. Ramo: ${ramo}. Melhor contato: ${contato}. Problema que quero resolver primeiro: ${problema}. Pode montar o próximo passo da minha prévia?`);
+      const botao = form.querySelector('button[type="submit"]');
+      if (botao) { botao.disabled = true; botao.textContent = "Enviando..."; }
+      if (status) status.textContent = "Enviando seus dados para a VEZQORA...";
+      let emailOk = false;
+      try {
+        const resp = await fetch("https://formsubmit.co/ajax/vezqoratecnologiaemia2026@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            nome, empresa, ramo, contato, problema,
+            _subject: `Novo interessado VEZQORA: ${empresa} (${ramo})`,
+            _template: "table",
+            _captcha: "false",
+            _honey: String(dados.get("_honey") || "")
+          })
+        });
+        const data = await resp.json().catch(() => ({}));
+        emailOk = String(data.success) === "true";
+        if (!emailOk && status) {
+          status.textContent = "Recebemos seu pedido e estamos confirmando o canal de e-mail. A Arquiteta IA vai continuar com você agora.";
+        }
+      } catch (err) {
+        if (status) status.textContent = "Não consegui confirmar o e-mail agora, mas a Arquiteta IA vai continuar com você na conversa.";
+      }
+      if (emailOk && status) status.textContent = "Pedido enviado para a VEZQORA! Abrindo a conversa com a Arquiteta IA...";
+      if (botao) { botao.disabled = false; botao.textContent = "Enviar e começar minha prévia"; }
+      iniciarPorDor(`Quero pedir minha prévia gratuita VEZQORA. Nome: ${nome}. Empresa: ${empresa}. Ramo: ${ramo}. Problema que quero resolver primeiro: ${problema}. Já deixei meu contato no formulário. Pode montar o próximo passo da minha prévia?`);
     });
 
     function abrirModalVoz() {
