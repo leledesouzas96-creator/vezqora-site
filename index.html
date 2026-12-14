@@ -745,6 +745,25 @@
       color: var(--dim);
       font-size: 12.5px;
     }
+
+    .lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+    .lead-field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#e9d5ff}
+    .lead-field input,.lead-field select,.lead-field textarea{width:100%;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.05);color:#fff;padding:12px;font:inherit;font-weight:500}
+    .lead-field select option{color:#111}
+    .lead-field textarea{min-height:84px;resize:vertical}
+    .segment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
+    .segment-card{display:block;border:1px solid var(--border);border-radius:14px;padding:14px;background:rgba(255,255,255,.03);color:#fff;text-decoration:none}
+    .segment-card strong{display:block;margin-bottom:4px}
+    .segment-card span{color:#cbd5e1;font-size:13px}
+    .sticky-cta{display:none}
+    @media (max-width:720px){
+      body{padding-bottom:76px}
+      .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}
+      .sticky-cta a{flex:1;text-align:center;text-decoration:none;border-radius:999px;padding:14px 10px;font-weight:900}
+      .sticky-cta .primary{background:linear-gradient(90deg,var(--p1),var(--p2));color:#fff}
+      .sticky-cta .secondary{background:rgba(14,7,31,.95);color:#fff;border:1px solid var(--border-strong)}
+      .live-fab{bottom:92px}
+    }
   </style>
 </head>
 <body>
@@ -949,6 +968,51 @@
 
 
 
+
+    <section class="studio-card" id="pedir-previa" aria-labelledby="lead-titulo">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2 id="lead-titulo">Peça sua prévia gratuita em menos de 1 minuto</h2>
+        <p>Preencha só o essencial. Ao enviar, suas informações entram na conversa com a Arquiteta IA para ela montar o próximo passo da sua prévia.</p>
+      </div>
+      <form id="leadForm">
+        <div class="lead-grid">
+          <label class="lead-field">Seu nome
+            <input name="nome" type="text" autocomplete="name" required placeholder="Ex.: Maria Silva">
+          </label>
+          <label class="lead-field">Empresa
+            <input name="empresa" type="text" autocomplete="organization" required placeholder="Ex.: Academia Exemplo">
+          </label>
+          <label class="lead-field">Ramo
+            <select name="ramo" required>
+              <option value="">Selecione</option>
+              <option>Academia / studio</option>
+              <option>Loja / varejo</option>
+              <option>Clínica / barbearia / estética</option>
+              <option>Oficina / estética automotiva</option>
+              <option>Restaurante / delivery</option>
+              <option>Prestador de serviço</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label class="lead-field">Melhor contato
+            <input name="contato" type="text" autocomplete="email" required placeholder="E-mail ou telefone com DDD">
+          </label>
+        </div>
+        <label class="lead-field">Qual problema você quer resolver primeiro?
+          <textarea name="problema" required placeholder="Ex.: demoro para responder interessados e perco matrículas à noite"></textarea>
+        </label>
+        <p style="color:#94a3b8;font-size:12.5px;margin:12px 0;">Use apenas informações que você quer compartilhar para a prévia. Não envie senhas, dados bancários ou documentos.</p>
+        <button type="submit" class="btn-primary" style="border:0;cursor:pointer;">Enviar e começar minha prévia</button>
+        <p id="leadStatus" role="status" aria-live="polite" style="color:#d8b4fe;font-size:13px;margin-top:10px;"></p>
+      </form>
+      <div class="segment-grid" aria-label="Demonstrações por segmento">
+        <a class="segment-card" href="https://leledesouzas96-creator.github.io/demos-ia/"><strong>🏋️ Academia</strong><span>Planos e aula experimental</span></a>
+        <a class="segment-card" href="https://leledesouzas96-creator.github.io/demos-ia/"><strong>🛍️ Loja</strong><span>Catálogo, tamanhos e reserva</span></a>
+        <a class="segment-card" href="https://leledesouzas96-creator.github.io/demos-ia/"><strong>💈 Clínica / barbearia</strong><span>Triagem e agendamento</span></a>
+        <a class="segment-card" href="https://leledesouzas96-creator.github.io/demos-ia/"><strong>🔄 Reativação</strong><span>Clientes que sumiram</span></a>
+      </div>
+    </section>
+
     <section class="studio-card" aria-labelledby="previa-titulo">
       <div class="section-head" style="margin-bottom:8px;">
         <h2 id="previa-titulo">Como funciona a prévia gratuita</h2>
@@ -1001,6 +1065,11 @@
   <footer>
     <strong>VEZQORA</strong> — Agentes de IA e sistemas sob medida para empresas. <a href="#consultoria" style="color:#d8b4fe;font-weight:700;">Pedir prévia gratuita</a> · <a href="https://leledesouzas96-creator.github.io/demos-ia/" style="color:#d8b4fe;font-weight:700;">Ver demonstrações</a>
   </footer>
+
+  <nav class="sticky-cta" aria-label="Ações rápidas">
+    <a class="primary" href="#pedir-previa">Pedir prévia grátis</a>
+    <a class="secondary" href="https://leledesouzas96-creator.github.io/demos-ia/">Ver demos</a>
+  </nav>
 
   <button type="button" class="live-fab" onclick="abrirModalVoz()">
     🎙️ VEZQORA IA Live
@@ -1113,6 +1182,20 @@
         bolhaLoad.textContent = "Tive uma pequena oscilação de rede aqui! Pode repetir sua mensagem para continuarmos? ✨";
       }
     }
+
+
+    document.getElementById("leadForm")?.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const dados = new FormData(event.currentTarget);
+      const nome = String(dados.get("nome") || "").trim();
+      const empresa = String(dados.get("empresa") || "").trim();
+      const ramo = String(dados.get("ramo") || "").trim();
+      const contato = String(dados.get("contato") || "").trim();
+      const problema = String(dados.get("problema") || "").trim();
+      const status = document.getElementById("leadStatus");
+      if (status) status.textContent = "Recebido! Abrindo a conversa com a Arquiteta IA...";
+      iniciarPorDor(`Quero pedir minha prévia gratuita VEZQORA. Nome: ${nome}. Empresa: ${empresa}. Ramo: ${ramo}. Melhor contato: ${contato}. Problema que quero resolver primeiro: ${problema}. Pode montar o próximo passo da minha prévia?`);
+    });
 
     function abrirModalVoz() {
       document.getElementById("modalVoz").classList.add("open");
