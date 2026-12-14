@@ -1244,7 +1244,8 @@
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            nome, empresa, ramo, contato, problema,
+            name: nome, email: contato.includes("@") ? contato : "", nome, empresa, ramo, contato, problema,
+            _url: "https://leledesouzas96-creator.github.io/vezqora-site/",
             _subject: `Novo interessado VEZQORA: ${empresa} (${ramo})`,
             _template: "table",
             _captcha: "false",
