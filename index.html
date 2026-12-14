@@ -1256,7 +1256,7 @@
         clearTimeout(timer);
         const data = await resp.json();
         const bruta = String(data.reply || "").trim();
-        const cortada = bruta.length < 140 || !/[.!?…]$/.test(bruta); const resposta = (!bruta || cortada || /tente novamente|erro|indisponível|indisponivel/i.test(bruta)) ? respostaReserva(msg) : bruta;
+        const generica = /qual é o ramo da sua empresa e o que mais toma tempo/i.test(bruta) && chatHistory.length > 1; const cortada = bruta.length < 140 || !/[.!?…]$/.test(bruta); const resposta = (!bruta || cortada || generica || /tente novamente|erro|indisponível|indisponivel/i.test(bruta)) ? respostaReserva(msg) : bruta;
         bolhaLoad.textContent = resposta;
         chatHistory.push({ role: "assistant", content: resposta });
       } catch (err) {
