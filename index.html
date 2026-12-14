@@ -1214,6 +1214,11 @@
 
     function respostaReserva(msg) {
       const t = msg.toLowerCase();
+      const hist = chatHistory.map(x=>x.content).join(" ").toLowerCase();
+      if (/garant/.test(t)) return "Não prometemos milagre nem garantimos venda, porque isso depende do seu mercado, preço e operação. O que fazemos é reduzir perda por demora e falta de follow-up, com uma prévia gratuita para você testar antes de investir e decidir com clareza. Quer que eu monte essa prévia para o seu negócio?";
+      if (/já tenho|ja tenho|sistema|whatsapp/.test(t)) return "Ótimo, a ideia não é trocar o que já funciona. A VEZQORA entra para responder rápido, qualificar, organizar pedidos/receitas e fazer follow-up, conectando com seu processo atual quando possível. Na prévia gratuita você vê se isso economiza tempo e recupera clientes sem bagunçar sua operação.";
+      if (/site simples|só um site|so um site/.test(t)) return "Fazemos sim. Um site simples e bem feito pode apresentar sua empresa, passar confiança e levar o visitante para pedir contato ou prévia. Se depois fizer sentido, ele pode ganhar IA, agendamento ou catálogo. Qual é o ramo da empresa e o que o site precisa mostrar?";
+      if (/farmácia|farmacia/.test(hist) && /custa|preço|preco|funciona/.test(t)) return "Para sua farmácia, funciona assim: cliente manda foto da receita, a IA encaminha direto para vocês conferirem/orçarem, consulta estoque/preço só com permissão e fonte autorizada, e organiza entrega/retirada. Cliente Fundador: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses, depois de testar a prévia gratuita.";
       if (/academia|plano|aluno/.test(t)) return "Para academia, o caminho mais forte costuma ser um agente de IA que atende interessados 24h, apresenta os planos, trata objeções e agenda aula experimental. Assim você não perde quem chama à noite nem depende só de vendedor. Quer que eu monte uma prévia gratuita com os planos reais da sua academia?";
       if (/farmácia|farmacia|receita|remédio|remedio|estoque/.test(t)) return "Para farmácia, o fluxo é: cliente manda foto da receita, a IA encaminha direto para a farmácia conferir/orçar e só consulta estoque/preço com permissão e fonte autorizada de vocês, sem inventar disponibilidade. Também organiza entrega ou retirada. Quer uma prévia gratuita adaptada à sua farmácia?";
       if (/preço|preco|custa|valor|investimento|fundador/.test(t)) return "Temos condição de Cliente Fundador para os primeiros 3 clientes: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Depois, os planos começam em R$ 497/mês, conforme escopo. Antes de contratar, você testa uma prévia gratuita personalizada. Qual é o ramo da sua empresa?";
@@ -1235,7 +1240,7 @@
 
       try {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 12000);
+        const timer = setTimeout(() => ctrl.abort(), 8000);
         const resp = await fetch(`${WORKER_URL}/api/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1248,7 +1253,7 @@
         clearTimeout(timer);
         const data = await resp.json();
         const bruta = String(data.reply || "").trim();
-        const resposta = (!bruta || /tente novamente|erro|indisponível|indisponivel/i.test(bruta)) ? respostaReserva(msg) : bruta;
+        const cortada = bruta.length < 140 || !/[.!?…]$/.test(bruta); const resposta = (!bruta || cortada || /tente novamente|erro|indisponível|indisponivel/i.test(bruta)) ? respostaReserva(msg) : bruta;
         bolhaLoad.textContent = resposta;
         chatHistory.push({ role: "assistant", content: resposta });
       } catch (err) {
