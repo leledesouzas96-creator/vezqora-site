@@ -808,7 +808,7 @@
 
       <div class="chat-window" id="chatWindow">
         <div class="bubble ai" id="boasVindasIa">
-          Olá! ✨ Sou a Arquiteta de Soluções da VEZQORA. Aqui criamos qualquer ferramenta sob medida para aumentar o lucro e a produção do seu negócio — e montamos uma <strong>prévia interativa exclusiva</strong> para você testar antes de investir! Me conta: <strong>qual é o seu nome, o nome da sua empresa e o ramo em que você atua?</strong>
+          Olá! ✨ Sou a Arquiteta de Soluções da VEZQORA. Aqui criamos qualquer ferramenta sob medida para aumentar o lucro e a produção do seu negócio — e montamos uma <strong>prévia interativa exclusiva</strong> para você testar antes de investir! Para eu pensar junto com você: <strong>qual é o ramo da sua empresa e o que mais toma seu tempo hoje?</strong>
         </div>
       </div>
 
@@ -969,6 +969,20 @@
 
 
 
+
+    <section class="studio-card" aria-labelledby="inteligencia-titulo">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2 id="inteligencia-titulo">Inteligente como uma boa consultora, rápida como uma IA</h2>
+        <p>A IA da VEZQORA não responde como um robô de menu. Ela entende o contexto, lembra da conversa e conduz o cliente com naturalidade — sem fingir ser humana e sem inventar informações.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px;">
+        <div><strong>Entende antes de vender</strong><p style="color:#cbd5e1;font-size:13px;margin-top:4px;">Pergunta o objetivo, percebe objeções e adapta a conversa ao ramo e ao momento do cliente.</p></div>
+        <div><strong>Lembra do contexto</strong><p style="color:#cbd5e1;font-size:13px;margin-top:4px;">Não faz a pessoa repetir nome, empresa, preferência ou problema a cada mensagem.</p></div>
+        <div><strong>Sabe o limite</strong><p style="color:#cbd5e1;font-size:13px;margin-top:4px;">Não inventa preço ou prazo. Quando precisa, confirma ou chama uma pessoa da equipe.</p></div>
+        <div><strong>Conduz para a ação</strong><p style="color:#cbd5e1;font-size:13px;margin-top:4px;">Resume o que entendeu e propõe o próximo passo: prévia, visita, agendamento ou orçamento.</p></div>
+      </div>
+    </section>
+
     <section class="studio-card" id="pedir-previa" aria-labelledby="lead-titulo">
       <div class="section-head" style="margin-bottom:8px;">
         <h2 id="lead-titulo">Peça sua prévia gratuita em menos de 1 minuto</h2>
@@ -1114,7 +1128,9 @@
       const saudacao = hora >= 5 && hora < 12 ? "Bom dia" : hora >= 12 && hora < 18 ? "Boa tarde" : "Boa noite";
       const el = document.getElementById("boasVindasIa");
       if (el) {
-        el.innerHTML = `${saudacao}! ✨ Sou a Arquiteta de Soluções da VEZQORA. Aqui criamos qualquer ferramenta sob medida para aumentar o lucro e a produção do seu negócio — e montamos uma <strong>prévia interativa exclusiva</strong> para você testar antes de investir! Me conta: <strong>qual é o seu nome, o nome da sua empresa e o ramo em que você atua?</strong>`;
+        el.innerHTML = `${saudacao}! ✨ Sou a Arquiteta de Soluções da VEZQORA. Aqui criamos qualquer ferramenta sob medida para aumentar o lucro e a produção do seu negócio — e montamos uma <strong>prévia interativa exclusiva</strong> para você testar antes de investir! Para eu pensar junto com você: <strong>qual é o ramo da sua empresa e o que mais toma seu tempo hoje?</strong>`;
+        chatHistory.push({ role: "user", content: "[INSTRUÇÃO INTERNA VEZQORA] Aja como uma consultora humana experiente, sem fingir ser humana: converse de forma natural, calorosa e inteligente; lembre tudo que a pessoa já disse e não repita perguntas; faça uma pergunta por vez; entenda o contexto antes de vender; responda com clareza e exemplos do ramo da pessoa; reconheça emoções e objeções sem pressionar; nunca invente preço, prazo, resultado ou regra; quando não souber, diga e proponha confirmar; conduza para a prévia gratuita somente quando fizer sentido; resuma o que entendeu antes de propor o próximo passo." });
+        chatHistory.push({ role: "assistant", content: "Entendido. Vou conversar de forma consultiva, lembrar do contexto e conduzir para a prévia sem pressionar." });
         chatHistory.push({ role: "assistant", content: el.textContent.trim() });
       }
     })();
