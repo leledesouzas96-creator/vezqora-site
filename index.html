@@ -1195,6 +1195,16 @@
       enviarMensagem(textoDor);
     }
 
+
+    function respostaReserva(msg) {
+      const t = msg.toLowerCase();
+      if (/academia|plano|aluno/.test(t)) return "Para academia, o caminho mais forte costuma ser um agente de IA que atende interessados 24h, apresenta os planos, trata objeções e agenda aula experimental. Assim você não perde quem chama à noite nem depende só de vendedor. Quer que eu monte uma prévia gratuita com os planos reais da sua academia?";
+      if (/preço|preco|custa|valor|investimento/.test(t)) return "O investimento depende do formato certo para o seu problema: site, aplicativo, agente de IA ou sistema com IA. Por isso começamos pela prévia gratuita: você testa a solução antes e só depois recebe escopo e valor com clareza. Qual é o ramo da sua empresa?";
+      if (/site|loja|vender online/.test(t)) return "Entendi. Um site inteligente pode apresentar sua empresa, responder dúvidas e transformar visitantes em pedidos de contato. Para eu indicar o formato certo, qual é o ramo da empresa e o que você quer vender mais?";
+      if (/aplicativo|app|sistema|agenda|estoque/.test(t)) return "Isso pode pedir um aplicativo ou sistema com IA, dependendo de quem vai usar e quais tarefas precisam ser automatizadas. Me conta: quem usaria no dia a dia, você, sua equipe ou seus clientes?";
+      return "Entendi. Para eu te indicar a melhor solução sem chute, me conta duas coisas: qual é o ramo da sua empresa e o que mais toma tempo ou faz você perder clientes hoje?";
+    }
+
     async function enviarMensagem(textoForcado) {
       const input = document.getElementById("chatInput");
       const msg = (textoForcado || input.value).trim();
@@ -1216,11 +1226,11 @@
           })
         });
         const data = await resp.json();
-        const resposta = data.reply || "Me conta o nome da sua empresa, seu ramo e qual o maior gargalo que você quer resolver hoje! ✨";
+        const resposta = data.reply || respostaReserva(msg);
         bolhaLoad.textContent = resposta;
         chatHistory.push({ role: "assistant", content: resposta });
       } catch (err) {
-        bolhaLoad.textContent = "Tive uma pequena oscilação de rede aqui! Pode repetir sua mensagem para continuarmos? ✨";
+        const resposta = respostaReserva(msg); bolhaLoad.textContent = resposta; chatHistory.push({ role: "assistant", content: resposta });
       }
     }
 
