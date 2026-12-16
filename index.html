@@ -775,6 +775,30 @@
     section[id]{scroll-margin-top:84px}
     :focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
     @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+    /* Prévia ao vivo em minutos */
+    .live-preview{border:1px solid var(--border-strong);box-shadow:0 0 44px rgba(236,72,153,.18)}
+    .live-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:#a7f3d0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.4px}
+    .live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+    .live-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+    .live-agent{background:linear-gradient(165deg,#1B1436,#111122);border:1.5px solid var(--border);border-radius:16px;padding:14px;transition:.25s}
+    .live-agent strong{display:block;font-size:14px}
+    .live-agent span{font-size:12px;color:var(--muted)}
+    .live-agent.working{border-color:#facc15;box-shadow:0 0 22px rgba(250,204,21,.28);transform:translateY(-2px)}
+    .live-agent.done{border-color:rgba(16,185,129,.65)}
+    .live-progress{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0}
+    .live-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--p1),var(--p2));transition:width .6s ease}
+    .live-feed{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+    .live-msg{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px}
+    .live-msg b{color:#f0abfc}
+    .live-result{display:none;margin-top:18px;border:1px solid rgba(16,185,129,.5);border-radius:18px;padding:18px;background:linear-gradient(165deg,rgba(16,185,129,.10),rgba(139,92,246,.10))}
+    .live-result.show{display:block}
+    .live-result h3{font-size:20px;margin-bottom:6px}
+    .live-result ul{margin:10px 0 10px 18px;color:var(--muted);font-size:14px}
+    .live-chat{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+    .live-chat .bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px}
+    .live-chat .cliente{align-self:flex-end;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}
+    .live-chat .agente{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--border)}
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"VEZQORA","url":"https://leledesouzas96-creator.github.io/vezqora-site/","email":"vezqoratecnologiaemia2026@gmail.com","description":"Sites, aplicativos, agentes de IA e sistemas com IA sob medida para empresas, com prévia gratuita personalizada."}
@@ -836,6 +860,45 @@
         <input id="chatInput" type="text" placeholder="Conte sobre sua empresa ou o problema que quer resolver..." autocomplete="off" />
         <button type="submit">Enviar</button>
       </form>
+    </section>
+
+
+    <section class="studio-card live-preview" id="previa-ao-vivo" aria-labelledby="live-titulo">
+      <span class="live-badge"><span class="dot-live"></span> NOVO • PRÉVIA AO VIVO EM MINUTOS</span>
+      <div class="section-head" style="margin:12px 0 8px;">
+        <h2 id="live-titulo">Veja sua equipe de agentes nascer agora</h2>
+        <p>Outras empresas pedem reunião e mandam proposta dias depois. Na VEZQORA é o contrário: conte o problema, a equipe monta uma prévia personalizada na sua frente e você testa antes de decidir.</p>
+      </div>
+      <form id="liveForm">
+        <div class="live-grid">
+          <label class="lead-field">Nome da sua empresa
+            <input id="liveEmpresa" type="text" required maxlength="60" placeholder="Ex.: Academia Exemplo">
+          </label>
+          <label class="lead-field">Ramo
+            <select id="liveRamo" required>
+              <option value="">Selecione</option>
+              <option value="academia">Academia / studio</option>
+              <option value="farmacia">Farmácia</option>
+              <option value="clinica">Clínica / estética / barbearia</option>
+              <option value="loja">Loja / varejo</option>
+              <option value="oficina">Oficina / estética automotiva</option>
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+        </div>
+        <label class="lead-field">Qual problema você quer resolver primeiro?
+          <textarea id="liveProblema" required maxlength="240" placeholder="Ex.: demoro para responder interessados e perco clientes à noite"></textarea>
+        </label>
+        <p style="color:#94a3b8;font-size:12.5px;margin:12px 0;">Demonstração instantânea com os dados que você informar aqui. Nada é enviado nesta etapa e nenhum resultado é prometido.</p>
+        <button type="submit" class="btn-primary" id="liveBtn" style="border:0;cursor:pointer;">▶ Montar minha prévia ao vivo</button>
+      </form>
+      <div id="liveStage" hidden>
+        <div class="live-progress" aria-hidden="true"><div class="live-progress-bar" id="liveBar"></div></div>
+        <p id="liveStatus" role="status" aria-live="polite" style="color:#e9d5ff;font-weight:700;font-size:14px;"></p>
+        <div class="live-team" id="liveTeam"></div>
+        <div class="live-feed" id="liveFeed"></div>
+      </div>
+      <div class="live-result" id="liveResult" aria-live="polite"></div>
     </section>
 
     <section class="roi-card">
@@ -1629,6 +1692,80 @@
         btn.textContent = "Iniciar Chamada";
       }
     }
+  </script>
+
+  <script>
+    (function () {
+      var form = document.getElementById('liveForm');
+      if (!form) return;
+      var RAMOS = {
+        academia: { agente: 'Agente de Vendas de Planos', cliente: 'Oi! Quero emagrecer e treinar à noite. Quanto custa?', resposta: function (e) { return 'Oi! Aqui é o atendimento da ' + e + ' 😊 Para emagrecer treinando à noite, posso te mostrar os planos, indicar o melhor para sua rotina e já reservar uma aula experimental. Qual horário funciona melhor para você?'; }, tarefas: ['Atendimento responde interessados 24h e pergunta objetivo e rotina', 'Vendas recomenda o plano certo e trata objeções sem inventar desconto', 'Agenda reserva aula experimental e confirma com a recepção', 'Follow-up chama quem pediu preço e sumiu, só com permissão'] },
+        farmacia: { agente: 'Agente de Atendimento e Pedidos', cliente: 'Oi, vocês têm meu remédio? Posso mandar a foto da receita?', resposta: function (e) { return 'Oi! Aqui é o atendimento da ' + e + ' 😊 Pode mandar a foto da receita que encaminho direto para a farmácia conferir. Preço e estoque eu confirmo só na fonte autorizada pela farmácia, sem inventar disponibilidade.'; }, tarefas: ['Atendimento recebe pedidos e dúvidas 24h', 'Receita encaminha a foto direto para o farmacêutico conferir', 'Estoque consulta preço e disponibilidade só com permissão da farmácia', 'Entrega organiza pedido, bairro e retirada; caso clínico vai para humano'] },
+        clinica: { agente: 'Agente de Agendamento', cliente: 'Oi, quero marcar uma avaliação. Tem horário essa semana?', resposta: function (e) { return 'Oi! Aqui é o atendimento da ' + e + ' 😊 Posso te mostrar os horários de avaliação, tirar as dúvidas iniciais e já deixar seu agendamento organizado. Prefere manhã ou tarde?'; }, tarefas: ['Atendimento tira dúvidas frequentes 24h', 'Agenda marca, confirma e lembra o paciente', 'Follow-up retorna quem pediu orçamento e não respondeu', 'Caso clínico ou sensível é encaminhado para a equipe humana'] },
+        loja: { agente: 'Agente de Vendas e Catálogo', cliente: 'Oi, tem esse produto no meu tamanho? Quanto fica?', resposta: function (e) { return 'Oi! Aqui é o atendimento da ' + e + ' 😊 Posso conferir as opções do catálogo aprovado pela loja, separar o que você procura e organizar sua reserva. Qual tamanho você usa?'; }, tarefas: ['Atendimento responde sobre produtos 24h', 'Vendas apresenta opções do catálogo e ajuda a escolher', 'Reserva organiza retirada ou entrega com a equipe', 'Reativação chama clientes antigos com permissão, sem spam'] },
+        oficina: { agente: 'Agente de Orçamentos e Agenda', cliente: 'Oi, meu carro está fazendo um barulho. Quanto fica para olhar?', resposta: function (e) { return 'Oi! Aqui é o atendimento da ' + e + ' 😊 Me conta o modelo do carro e o que está acontecendo que organizo seu pedido de orçamento e um horário para avaliação. O valor final quem confirma é a equipe da oficina.'; }, tarefas: ['Atendimento coleta dados do carro e do serviço 24h', 'Orçamento organiza o pedido para a equipe precificar', 'Agenda marca revisão e confirma com o cliente', 'Follow-up retorna quem pediu orçamento e sumiu'] },
+        outro: { agente: 'Agente de Atendimento Sob Medida', cliente: 'Oi, quero saber como vocês podem me ajudar.', resposta: function (e) { return 'Oi! Aqui é o atendimento da ' + e + ' 😊 Me conta o que você procura que eu te atendo agora, organizo seu pedido e já deixo o próximo passo pronto com a equipe.'; }, tarefas: ['Atendimento responde clientes 24h com as regras da empresa', 'Qualificação entende o problema antes de vender', 'Agenda ou orçamento organizado para a equipe humana', 'Follow-up com permissão e relatório para o dono'] }
+      };
+      function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      var timers = [];
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        timers.forEach(clearTimeout); timers = [];
+        var empresa = document.getElementById('liveEmpresa').value.trim() || 'Sua empresa';
+        var ramo = document.getElementById('liveRamo').value || 'outro';
+        var problema = document.getElementById('liveProblema').value.trim();
+        var cfg = RAMOS[ramo] || RAMOS.outro;
+        var stage = document.getElementById('liveStage');
+        var team = document.getElementById('liveTeam');
+        var feed = document.getElementById('liveFeed');
+        var bar = document.getElementById('liveBar');
+        var status = document.getElementById('liveStatus');
+        var result = document.getElementById('liveResult');
+        var btn = document.getElementById('liveBtn');
+        stage.hidden = false; result.className = 'live-result'; result.innerHTML = ''; feed.innerHTML = '';
+        btn.disabled = true; btn.textContent = '⏳ Equipe montando sua prévia...';
+        var agentes = [
+          { nome: '🧭 Gestor', tarefa: 'Analisa o problema e distribui as tarefas', msg: 'Entendi o gargalo da <b>' + esc(empresa) + '</b>' + (problema ? ': “' + esc(problema) + '”' : '') + '. Vou montar a equipe certa para isso.' },
+          { nome: '💬 Atendimento', tarefa: 'Monta a conversa com o cliente', msg: 'Conversa de atendimento criada com o nome e o tom da <b>' + esc(empresa) + '</b>, sem inventar preço ou prazo.' },
+          { nome: '🎯 Vendas / Agenda', tarefa: 'Prepara o próximo passo do cliente', msg: 'Fluxo pronto para transformar interesse em agendamento, pedido ou orçamento organizado para a equipe.' },
+          { nome: '📊 Analista', tarefa: 'Resume para o dono', msg: 'Resumo pronto: o que a equipe faz, onde o humano entra e o que medir no começo.' }
+        ];
+        team.innerHTML = agentes.map(function (a, i) { return '<div class="live-agent" id="liveAgent' + i + '"><strong>' + a.nome + '</strong><span>○ Aguardando tarefa</span></div>'; }).join('');
+        agentes.forEach(function (a, i) {
+          timers.push(setTimeout(function () {
+            var card = document.getElementById('liveAgent' + i);
+            card.className = 'live-agent working';
+            card.querySelector('span').textContent = '● Trabalhando agora... ' + a.tarefa;
+            status.textContent = a.nome + ' trabalhando: ' + a.tarefa + '...';
+            bar.style.width = ((i + 0.5) / agentes.length * 100) + '%';
+          }, i * 2200));
+          timers.push(setTimeout(function () {
+            var card = document.getElementById('liveAgent' + i);
+            card.className = 'live-agent done';
+            card.querySelector('span').textContent = '✓ Tarefa concluída';
+            var div = document.createElement('div');
+            div.className = 'live-msg';
+            div.innerHTML = '<b>' + a.nome + ':</b> ' + a.msg;
+            feed.appendChild(div);
+            bar.style.width = ((i + 1) / agentes.length * 100) + '%';
+          }, i * 2200 + 1800));
+        });
+        timers.push(setTimeout(function () {
+          status.textContent = '✅ Prévia instantânea pronta. Veja como ficaria na sua empresa:';
+          btn.disabled = false; btn.textContent = '↻ Montar outra prévia ao vivo';
+          result.innerHTML =
+            '<h3>Prévia da ' + esc(empresa) + '</h3>' +
+            '<p style="color:#cbd5e1;font-size:14px;">Agente recomendado: <strong style="color:#fff;">' + esc(cfg.agente) + '</strong>' + (problema ? ' — focado em resolver: “' + esc(problema) + '”.' : '.') + '</p>' +
+            '<div class="live-chat"><div class="bubble cliente">' + esc(cfg.cliente) + '</div><div class="bubble agente">' + esc(cfg.resposta(empresa)) + '</div></div>' +
+            '<strong>O que sua equipe faria todos os dias:</strong><ul>' + cfg.tarefas.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+            '<p style="color:#cbd5e1;font-size:14px;">Isso é uma demonstração instantânea. Na <strong style="color:#fff;">prévia completa gratuita</strong>, montamos com seus serviços, preços e regras reais para você testar como cliente. Para os primeiros 3 clientes, Cliente Fundador: <strong style="color:#fff;">R$ 497 + R$ 297/mês nos 3 primeiros meses</strong>.</p>' +
+            '<div class="hero-actions" style="margin-top:14px;"><a href="#pedir-previa" class="btn-primary">Quero minha prévia completa gratuita</a></div>';
+          result.className = 'live-result show';
+          result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, agentes.length * 2200 + 600));
+        stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
   </script>
 </body>
 </html>
