@@ -896,7 +896,7 @@ main,header,footer{position:relative;z-index:1}
 @media(max-width:720px){.ramo-grid,.proof-grid{grid-template-columns:1fr}.hv-screen{padding:18px;min-height:220px}}
 @media(prefers-reduced-motion:reduce){.hv-agents span,.hv-screen:before{animation:none}}
 </style></head>
-<body data-version="so-leandro-ceo-2026-12-19">
+<body data-version="chat-contexto-refrigeracao-2026-12-19">
 
   <header>
     <div class="nav-wrap">
@@ -1502,21 +1502,76 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
     }
 
 
+    function normalizarChat(texto) {
+      return String(texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function contextoChat() {
+      const falas = chatHistory.filter(x => x.role === "user" && !/^\[INSTRU/i.test(x.content)).map(x => x.content);
+      const tudo = normalizarChat(falas.join(" "));
+      const ramos = [
+        ["refrigeracao", /refrigeracao|climatizacao|ar[- ]condicionado|geladeira|freezer|camara fria|manutencao de ar/],
+        ["academia", /academia|studio fitness|personal trainer|alunos|planos de treino/],
+        ["farmacia", /farmacia|drogaria|receita|remedio/],
+        ["assistencia de celular", /assistencia.*celular|conserto.*celular|tela quebrada|tecnico de celular/],
+        ["salao de beleza", /salao|barbearia|beleza|cabelo|manicure|estetica|sobrancelha|cilios/],
+        ["oficina mecanica", /oficina|mecanica|auto center|funilaria|pneus/],
+        ["restaurante ou alimentacao", /restaurante|lancheria|pizzaria|padaria|confeitaria|salgados|delivery de comida/],
+        ["clinica", /clinica|odonto|dentista|consultorio|fisioterapia|psicologia/],
+        ["pet shop ou veterinaria", /pet shop|veterinaria|clinica vet|banho e tosa/],
+        ["loja", /loja|roupas|calcados|varejo|e-commerce|ecommerce/],
+        ["imobiliaria", /imobiliaria|corretor|imoveis|aluguel de imovel/],
+        ["servicos tecnicos", /eletricista|encanador|instalacao|manutencao|tecnico|assistencia tecnica/]
+      ];
+      let ramo = "";
+      for (const [nome, re] of ramos) { if (re.test(tudo)) { ramo = nome; break; } }
+      const problema = /sem tempo|nao tenho tempo|nao consigo responder|demora|demoro|perco cliente|perdendo cliente|perco venda|atendimento/.test(tudo) ? "falta de tempo para responder clientes"
+        : /agenda|agendamento|horario|reuniao/.test(tudo) ? "agenda e agendamentos"
+        : /orcamento|preco para cliente|cotacao/.test(tudo) ? "orçamentos"
+        : /pedido|encomenda/.test(tudo) ? "pedidos e encomendas"
+        : /estoque|peca|insumo/.test(tudo) ? "estoque"
+        : /vender|venda|cliente novo|captar/.test(tudo) ? "vender mais" : "";
+      return { ramo, problema, falas, tudo };
+    }
+
+    function solucaoPorRamo(ctx) {
+      const mapa = {
+        "refrigeracao": "Para refrigeração, eu indicaria uma central de atendimento e serviços 24h: ela responde na hora quando você estiver em atendimento, faz a triagem do equipamento e do sintoma sem prometer diagnóstico definitivo, coleta fotos, endereço e urgência, organiza o orçamento somente com valores autorizados por você ou deixa a visita técnica agendada, avisa o status e faz follow-up de orçamento e manutenção preventiva. Você atende mais residencial, comercial ou os dois?",
+        "academia": "Para sua academia, eu indicaria um agente de vendas 24h: ele responde interessados, pergunta objetivo e rotina, recomenda um plano real, trata objeções sem inventar desconto e agenda aula experimental. Quer que eu monte a prévia com os planos reais da sua academia?",
+        "farmacia": "Para sua farmácia, eu indicaria um agente de pedidos 24h: a foto da receita vai direto para a farmácia conferir, estoque e preço só são consultados com permissão e fonte autorizada, e a IA organiza entrega ou retirada sem diagnosticar nem indicar remédio. Quer uma prévia gratuita adaptada à sua farmácia?",
+        "assistencia de celular": "Para assistência de celular, eu indicaria uma central de reparos 24h: triagem do defeito sem diagnóstico definitivo, orçamento só com tabela autorizada, status por código da ordem de serviço e aviso quando ficar pronto, sem nunca pedir a senha do aparelho. Quer testar uma prévia gratuita desse fluxo?",
+        "salao de beleza": "Para salão de beleza, eu indicaria agendamento inteligente 24h: a cliente escolhe o que deseja, o sistema organiza dia e horário, confirma e lembra para reduzir faltas, e chama você quando precisar de decisão humana. Quer uma prévia gratuita com os horários do seu salão?",
+        "oficina mecanica": "Para oficina, eu indicaria uma central de atendimento 24h: triagem do veículo e do sintoma, agendamento de avaliação, orçamento só com valores autorizados, status do serviço e aviso de pronto. Quer que eu monte uma prévia gratuita para sua oficina?",
+        "restaurante ou alimentacao": "Para alimentação, eu indicaria uma central de pedidos 24h: cardápio e preços só autorizados, encomenda completa fora do horário, confirmação pela equipe e reativação de clientes com permissão. Quer uma prévia gratuita com seu cardápio?",
+        "clinica": "Para clínica, eu indicaria atendimento e agendamento 24h: responde dúvidas gerais, organiza horários, confirma e lembra o paciente, sem diagnosticar e chamando a equipe em qualquer dúvida clínica. Quer uma prévia gratuita para sua clínica?",
+        "pet shop ou veterinaria": "Para pet, eu indicaria atendimento e agenda 24h: organiza banho, tosa e consultas, confirma horários e lembra retornos, sem diagnosticar e chamando a equipe quando for caso clínico. Quer uma prévia gratuita?",
+        "loja": "Para loja, eu indicaria um agente de vendas com catálogo autorizado: responde dúvidas, ajuda a escolher, organiza reserva ou pedido e faz follow-up com permissão. Quer uma prévia gratuita com seus produtos?",
+        "imobiliaria": "Para imobiliária, eu indicaria um agente de qualificação 24h: entende o que a pessoa procura, apresenta só imóveis autorizados, agenda visita e faz follow-up sem pressionar. Quer uma prévia gratuita?",
+        "servicos tecnicos": "Para serviços técnicos, eu indicaria uma central de atendimento 24h: triagem do problema, coleta de fotos e endereço, orçamento só com valores autorizados, agenda da visita, status e follow-up. Você atende mais residencial, comercial ou os dois?"
+      };
+      return mapa[ctx.ramo] || "";
+    }
+
     function respostaReserva(msg) {
-      const t = msg.toLowerCase();
-      const hist = chatHistory.map(x=>x.content).join(" ").toLowerCase();
+      const t = normalizarChat(msg);
+      const ctx = contextoChat();
+      const ramoNome = (ctx.ramo || "").replace("refrigeracao", "refrigeração").replace("assistencia", "assistência").replace("salao", "salão").replace("mecanica", "mecânica").replace("alimentacao", "alimentação").replace("clinica", "clínica").replace("veterinaria", "veterinária").replace("imobiliaria", "imobiliária").replace("servicos tecnicos", "serviços técnicos");
+      const ramoTxt = ctx.ramo ? " de " + ramoNome : "";
       if (/golpe|humano|atendente|pessoa de verdade|desconf/.test(t)) return "Entendo sua desconfiança, e você não precisa pagar nada para conhecer: primeiro montamos uma prévia gratuita para você testar e só depois decide. Se preferir falar com uma pessoa da VEZQORA, deixe seu nome e contato no formulário de prévia ou escreva para vezqoratecnologiaemia2026@gmail.com que retornamos. Quer que eu já deixe o pedido da prévia encaminhado?";
-      if (/caro|desconto|barato|reduz/.test(t)) return /academia/.test(hist) ? "Entendo. Não vou inventar desconto, mas para os primeiros 3 clientes temos o Cliente Fundador: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses, justamente para sua academia testar o agente que vende planos sem depender de vendedor. Antes disso, a prévia é gratuita. Faz sentido testar primeiro?" : "Entendo. Não vou inventar desconto, mas para os primeiros 3 clientes temos o Cliente Fundador: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Antes disso, a prévia é gratuita para você decidir sem risco. Faz sentido testar primeiro?";
-      if (/quantos dias|prazo|quando fica|demora quanto|tempo leva/.test(t)) return "O prazo depende do formato e do escopo: site simples, agente de IA ou sistema têm tempos diferentes. Por isso começamos pela prévia gratuita e, antes de qualquer contrato, confirmamos escopo, prazo e investimento por escrito, sem chute. Quer que eu monte a prévia para estimarmos certo?";
-      if (/garant/.test(t)) return "Não prometemos milagre nem garantimos venda, porque isso depende do seu mercado, preço e operação. O que fazemos é reduzir perda por demora e falta de follow-up, com uma prévia gratuita para você testar antes de investir e decidir com clareza. Quer que eu monte essa prévia para o seu negócio?";
-      if (/já tenho|ja tenho|sistema|whatsapp/.test(t)) return "Ótimo, a ideia não é trocar o que já funciona. A VEZQORA entra para responder rápido, qualificar, organizar pedidos/receitas e fazer follow-up, conectando com seu processo atual quando possível. Na prévia gratuita você vê se isso economiza tempo e recupera clientes sem bagunçar sua operação.";
-      if (/site simples|só um site|so um site/.test(t)) return /farmácia|farmacia/.test(hist) ? "Fazemos sim, inclusive para sua farmácia: um site simples com serviços, horários, localização e botão para pedir orçamento/atendimento. Se depois fizer sentido, ele pode ganhar IA para receita e pedidos. O que você quer destacar primeiro: tele-entrega, manipulação ou atendimento?" : "Fazemos sim. Um site simples e bem feito pode apresentar sua empresa, passar confiança e levar o visitante para pedir contato. Qual é o ramo da empresa e o que o site precisa mostrar?";
-      if (/farmácia|farmacia/.test(hist) && /custa|preço|preco|funciona/.test(t)) return "Para sua farmácia, funciona assim: cliente manda foto da receita, a IA encaminha direto para vocês conferirem/orçarem, consulta estoque/preço só com permissão e fonte autorizada, e organiza entrega/retirada. Cliente Fundador, para os primeiros 3 clientes: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses; depois, o plano é confirmado conforme o escopo, a partir de R$ 497/mês. Antes, você testa a prévia gratuita.";
-      if (/academia|plano|aluno/.test(t)) return "Para academia, o caminho mais forte costuma ser um agente de IA que atende interessados 24h, apresenta os planos, trata objeções e agenda aula experimental. Assim você não perde quem chama à noite nem depende só de vendedor. Quer que eu monte uma prévia gratuita com os planos reais da sua academia?";
-      if (/farmácia|farmacia|receita|remédio|remedio|estoque/.test(t)) return "Para farmácia, o fluxo é: cliente manda foto da receita, a IA encaminha direto para a farmácia conferir/orçar e só consulta estoque/preço com permissão e fonte autorizada de vocês, sem inventar disponibilidade. Também organiza entrega ou retirada. Quer uma prévia gratuita adaptada à sua farmácia?";
-      if (/preço|preco|custa|valor|investimento|fundador/.test(t)) return "Temos condição de Cliente Fundador para os primeiros 3 clientes: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Depois, os planos começam em R$ 497/mês, conforme escopo. Antes de contratar, você testa uma prévia gratuita personalizada. Qual é o ramo da sua empresa?";
-      if (/site|loja|vender online/.test(t)) return "Entendi. Um site inteligente pode apresentar sua empresa, responder dúvidas e transformar visitantes em pedidos de contato. Para eu indicar o formato certo, qual é o ramo da empresa e o que você quer vender mais?";
-      if (/aplicativo|app|sistema|agenda|estoque/.test(t)) return "Isso pode pedir um aplicativo ou sistema com IA, dependendo de quem vai usar e quais tarefas precisam ser automatizadas. Me conta: quem usaria no dia a dia, você, sua equipe ou seus clientes?";
+      if (/caro|desconto|barato|reduz/.test(t)) return "Entendo. Não vou inventar desconto, mas para os primeiros 3 clientes temos o Cliente Fundador: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Antes disso, a prévia" + ramoTxt + " é gratuita para você decidir sem risco. Faz sentido testar primeiro?";
+      if (/quantos dias|prazo|quando fica|demora quanto|tempo leva/.test(t)) return "O prazo depende do formato e do escopo: site simples, agente de IA ou sistema têm tempos diferentes. Por isso começamos pela prévia gratuita" + ramoTxt + " e, antes de qualquer contrato, confirmamos escopo, prazo e investimento por escrito, sem chute. Quer que eu monte a prévia para estimarmos certo?";
+      if (/garant/.test(t)) return "Não prometemos milagre nem garantimos venda, porque isso depende do seu mercado, preço e operação. O que fazemos é reduzir perda por demora e falta de follow-up, com uma prévia gratuita para você testar antes de investir e decidir com clareza. Quer que eu monte essa prévia" + ramoTxt + "?";
+      if (/ja tenho|tenho sistema|tenho whatsapp|uso whatsapp/.test(t)) return "Ótimo, a ideia não é trocar o que já funciona. A VEZQORA entra para responder rápido, qualificar, organizar pedidos e fazer follow-up, conectando com seu processo atual quando possível. Na prévia gratuita" + ramoTxt + " você vê se isso economiza tempo sem bagunçar sua operação.";
+      if (/preco|custa|valor|investimento|fundador/.test(t)) return "Temos condição de Cliente Fundador para os primeiros 3 clientes: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Depois, os planos começam em R$ 497/mês, conforme escopo. Antes de contratar, você testa uma prévia gratuita personalizada" + ramoTxt + ". Quer que eu monte essa prévia?";
+      if (/site simples|so um site|quero um site|preciso de site/.test(t)) return ctx.ramo ? "Fazemos sim: um site simples e profissional para " + ramoNome + ", com serviços, horários, localização e caminho direto para pedir atendimento ou prévia. Se depois fizer sentido, ele pode ganhar IA para responder 24h. O que você quer destacar primeiro no site?" : "Fazemos sim. Um site simples e bem feito pode apresentar sua empresa, passar confiança e levar o visitante para pedir contato. Qual é o ramo da empresa?";
+      if (/aplicativo|app|sistema/.test(t) && !ctx.ramo) return "Isso pode pedir um aplicativo ou sistema com IA, dependendo de quem vai usar e quais tarefas precisam ser automatizadas. Me conta: quem usaria no dia a dia, você, sua equipe ou seus clientes?";
+      const solucao = solucaoPorRamo(ctx);
+      if (solucao) {
+        const abertura = ctx.problema ? "Entendi: é " + ramoNome + " e o problema é " + ctx.problema + ". " : "Entendi, é " + ramoNome + ". ";
+        return abertura + solucao;
+      }
+      if (ctx.problema && !ctx.ramo) return "Entendi o problema: " + ctx.problema + ". Isso costuma se resolver com um agente de atendimento 24h que responde na hora, qualifica o cliente e organiza o próximo passo para você. Só me falta uma coisa para adaptar ao seu caso: qual é o ramo da sua empresa?";
+      if (ctx.falas.join(" ").trim().length >= 12) return "Entendi o que você contou e não vou te fazer repetir. Com isso, o melhor próximo passo é eu montar uma prévia gratuita já pensando no seu caso, para você ver funcionando antes de investir. Quer que eu encaminhe o pedido da prévia pelo formulário aqui da página?";
       return "Entendi. Para eu te indicar a melhor solução sem chute, me conta duas coisas: qual é o ramo da sua empresa e o que mais toma tempo ou faz você perder clientes hoje?";
     }
 
@@ -1546,7 +1601,11 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
         clearTimeout(timer);
         const data = await resp.json();
         const bruta = String(data.reply || "").trim();
-        const generica = /qual é o ramo da sua empresa e o que mais toma tempo/i.test(bruta) && chatHistory.length > 1; const cortada = bruta.length < 140 || !/[.!?…]$/.test(bruta); const resposta = (!bruta || cortada || generica || /tente novamente|erro|indisponível|indisponivel/i.test(bruta)) ? respostaReserva(msg) : bruta;
+        const ctxAtual = contextoChat();
+        const repetePergunta = /qual (é|e) o ramo|o que mais toma (seu )?tempo|me conta duas coisas/i.test(bruta) && (ctxAtual.ramo || ctxAtual.problema);
+        const ignoraRamo = ctxAtual.ramo && ctxAtual.problema && !normalizarChat(bruta).includes(normalizarChat(ctxAtual.ramo.split(" ")[0]));
+        const cortada = bruta.length < 80 || !/[.!?…]$/.test(bruta);
+        const resposta = (!bruta || cortada || repetePergunta || ignoraRamo || /tente novamente|erro|indisponível|indisponivel/i.test(bruta)) ? respostaReserva(msg) : bruta;
         bolhaLoad.textContent = resposta;
         chatHistory.push({ role: "assistant", content: resposta });
       } catch (err) {
