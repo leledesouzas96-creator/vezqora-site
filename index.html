@@ -836,8 +836,20 @@ input,select,textarea{border-radius:14px!important}button,a{-webkit-tap-highligh
 @media(max-width:900px){.solutions-grid{grid-template-columns:repeat(2,1fr)}.team-stage{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.main-nav{display:none}.container{padding:14px 14px 54px}.hero{padding:34px 2px 30px}.hero h1{font-size:38px;letter-spacing:-1.1px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions>*{width:100%;min-height:54px}.hero-dashboard{grid-template-columns:1fr;padding:13px;border-radius:24px;margin-top:28px}.solutions-grid{grid-template-columns:1fr}.team-stage{grid-template-columns:repeat(2,1fr);gap:9px}.studio-card,.roi-card{border-radius:24px;padding:20px 16px}.brand-text span{display:none}}
 </style>
+
+<style id="vezqora-unico">
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(245,196,81,.16) 1px,transparent 1.4px),radial-gradient(rgba(236,72,153,.14) 1px,transparent 1.4px);background-size:72px 72px,110px 110px;background-position:0 0,34px 48px;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+main,header,footer{position:relative;z-index:1}
+.hero::before{content:"V";position:absolute;inset:-70px auto auto 50%;transform:translateX(-50%);font-size:min(62vw,560px);font-weight:950;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(245,196,81,.13);pointer-events:none;z-index:-1}
+.btn-primary{position:relative;overflow:hidden}.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite}@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.hero-dashboard{border:1px solid transparent;background:linear-gradient(#120826,#0b051c) padding-box,linear-gradient(135deg,#f5c451,#ec4899,#7c3aed,#38bdf8) border-box}
+.segment-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);margin:6px 0 24px}.segment-track{display:flex;gap:10px;width:max-content;animation:marquee 28s linear infinite}.segment-track span{white-space:nowrap;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:#e9d5ff;font-size:13px;font-weight:750}@keyframes marquee{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.segment-track,.btn-primary::after{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+<script id="vezqora-unico-js">document.addEventListener('DOMContentLoaded',function(){var els=document.querySelectorAll('.studio-card,.roi-card,.solution-card,.team-person');els.forEach(function(e){e.classList.add('reveal')});if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})});</script>
 </head>
-<body data-version="premium-2026-12-19">
+<body data-version="premium-unico-2026-12-19">
 
   <header>
     <div class="nav-wrap">
@@ -883,6 +895,7 @@ input,select,textarea{border-radius:14px!important}button,a{-webkit-tap-highligh
     </section>
 
 
+<div class="segment-marquee" aria-hidden="true"><div class="segment-track"><span>🏋️ Academias</span><span>💊 Farmácias</span><span>📱 Assistência de celular</span><span>🥖 Padarias e fábricas</span><span>💅 Estética e cílios</span><span>🐾 Pet shops</span><span>🦷 Clínicas</span><span>🛍️ Lojas</span><span>🔧 Oficinas</span><span>✂️ Barbearias</span><span>🏋️ Academias</span><span>💊 Farmácias</span><span>📱 Assistência de celular</span><span>🥖 Padarias e fábricas</span><span>💅 Estética e cílios</span><span>🐾 Pet shops</span><span>🦷 Clínicas</span><span>🛍️ Lojas</span><span>🔧 Oficinas</span><span>✂️ Barbearias</span></div></div>
     <section class="studio-card" id="solucoes" aria-labelledby="solucoes-titulo">
       <span class="live-badge">VEZQORA É INOVAÇÃO E SOLUÇÃO</span>
       <div class="section-head" style="margin:14px 0 6px;"><h2 id="solucoes-titulo">Uma empresa, a solução certa para cada problema</h2>
