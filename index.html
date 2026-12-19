@@ -878,8 +878,25 @@ main,header,footer{position:relative;z-index:1}
 @media(max-width:760px){.office-grid{grid-template-columns:1fr 1fr}.office-live{grid-template-columns:1fr}}
 @media(max-width:430px){.office-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.office-agent,.oa-face,.oa-bar i{animation:none}}
+</style>
+<style id="vezqora-ramos-video">
+.hero-video{max-width:980px;margin:26px auto 0;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(245,196,81,.35);border-radius:28px;padding:18px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hv-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}.hv-screen{margin-top:14px;background:#070313;border-radius:22px;padding:22px;min-height:190px;position:relative;overflow:hidden}
+.hv-screen:before{content:"";position:absolute;inset:-60% -20%;background:radial-gradient(circle at 30% 40%,rgba(236,72,153,.35),transparent 45%),radial-gradient(circle at 75% 60%,rgba(56,189,248,.28),transparent 45%);animation:hvGlow 7s ease-in-out infinite alternate}
+@keyframes hvGlow{to{transform:translate(4%,6%) scale(1.08)}}
+.hv-scene{position:relative;animation:hvIn .6s ease both}.hv-scene h3{font-size:clamp(24px,4vw,42px);line-height:1.08;margin:8px 0}.hv-scene p{color:#dbe4f3;font-size:17px;line-height:1.55;max-width:720px}
+@keyframes hvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hv-agents{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hv-agents span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;font-weight:700;animation:hvBob 2.2s ease-in-out infinite alternate}
+.hv-agents span:nth-child(2n){animation-delay:.5s}.hv-agents span:nth-child(3n){animation-delay:1s}
+@keyframes hvBob{to{transform:translateY(-5px)}}
+.hv-bar{height:6px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:18px;overflow:hidden}.hv-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5c451,#ec4899,#38bdf8);transition:width .4s}
+.ramo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.ramo-card{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;padding:22px;transition:.25s}.ramo-card:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.6)}
+.ramo-card .ico{font-size:34px}.ramo-card h3{margin:10px 0 6px;font-size:22px}.ramo-card p{color:#cbd5e1;line-height:1.55}.ramo-card b{color:#f5c451}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.proof-card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;padding:20px}.proof-card p{color:#cbd5e1;line-height:1.55}
+@media(max-width:720px){.ramo-grid,.proof-grid{grid-template-columns:1fr}.hv-screen{padding:18px;min-height:220px}}
+@media(prefers-reduced-motion:reduce){.hv-agents span,.hv-screen:before{animation:none}}
 </style></head>
-<body data-version="equipe-6-agentes-2026-12-19">
+<body data-version="ramos-video-prova-2026-12-19">
 
   <header>
     <div class="nav-wrap">
@@ -890,7 +907,7 @@ main,header,footer{position:relative;z-index:1}
           <span>AI Engineering &amp; Custom Systems</span>
         </div>
       </a>
-      <nav class="main-nav" aria-label="Principal"><a href="#solucoes">Soluções</a><a href="#previa-ao-vivo">Prévia ao vivo</a><a href="#equipe-3d">Equipe 3D</a><a href="#planos">Planos</a><a href="#lideranca">Quem comanda</a></nav><a class="btn-top-secondary" href="https://leledesouzas96-creator.github.io/demos-ia/">Ver demos</a>
+      <nav class="main-nav" aria-label="Principal"><a href="#solucoes">Soluções</a><a href="#previa-ao-vivo">Prévia ao vivo</a><a href="#equipe-3d">Equipe 3D</a><a href="#ramos">Por ramo</a><a href="#planos">Planos</a><a href="#lideranca">Quem comanda</a></nav><a class="btn-top-secondary" href="https://leledesouzas96-creator.github.io/demos-ia/">Ver demos</a>
     </div>
   </header>
 
@@ -921,7 +938,28 @@ main,header,footer{position:relative;z-index:1}
           <div class="dash-agent"><div class="agent-face">📊</div><div><b>Gestor</b><span>Relatório claro para o dono decidir</span></div></div>
         </div>
       </div>
-      <p style="color:#cbd5e1;font-size:13.5px;margin-top:12px;">Conversa ilustrativa. Na prévia, montamos com os serviços, preços e regras reais da sua empresa.</p>
+      
+      <div class="hero-video" aria-label="Vídeo demonstrativo dos agentes VEZQORA trabalhando">
+        <div class="hv-top"><span>▶ Veja a equipe trabalhando</span><span style="color:#f5c451;">Demonstração animada · dados de exemplo</span></div>
+        <div class="hv-screen"><div class="hv-scene" id="hvScene"></div>
+        <div class="hv-agents"><span>🧭 Gestor</span><span>🎧 SAC 24h</span><span>📊 Analista</span><span>📣 Anúncios</span><span>🎨 Criativo</span><span>🎯 ADS</span></div>
+        <div class="hv-bar"><i id="hvBar"></i></div></div>
+        <div class="hero-actions"><button type="button" class="btn-primary" id="hvPlay">▶ Assistir demonstração</button><a class="btn-secondary" href="#ramos">Ver solução do meu ramo</a></div>
+      </div>
+<script>
+(function(){var scenes=[
+["22h47 · cliente chamando","Sua empresa fechou. Seu atendimento, não.","O SAC 24h responde na hora, entende o que a pessoa procura e não deixa o interessado esfriar."],
+["A equipe entra em ação","Cada agente faz uma tarefa.","Anúncios organiza a oferta autorizada, Criativo prepara a campanha, ADS acompanha o custo e o Analista aponta onde perde venda."],
+["De manhã, tudo organizado","O Gestor entrega o relatório.","Interessados quentes, pedidos e agendamentos separados para você decidir — sem caçar conversa por conversa."],
+["Antes de investir","Teste a prévia gratuita da sua empresa.","App, site, sistema, automação ou agentes de IA: a IA indica a melhor solução para o seu problema."]];
+var i=0,timer=null,el=document.getElementById('hvScene'),bar=document.getElementById('hvBar'),btn=document.getElementById('hvPlay');
+function show(){var c=scenes[i];el.innerHTML='<span style="color:#f5c451;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:12px;">'+c[0]+'</span><h3>'+c[1]+'</h3><p>'+c[2]+'</p>';el.style.animation='none';void el.offsetWidth;el.style.animation='';bar.style.width=((i+1)/scenes.length*100)+'%';}
+function next(){i=(i+1)%scenes.length;show();}
+show();timer=setInterval(next,4200);
+btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=null;btn.textContent='▶ Continuar demonstração';}else{i=0;show();timer=setInterval(next,4200);btn.textContent='⏸ Pausar demonstração';}});
+})();
+</script>
+<p style="color:#cbd5e1;font-size:13.5px;margin-top:12px;">Conversa ilustrativa. Na prévia, montamos com os serviços, preços e regras reais da sua empresa.</p>
     </section>
 
 
@@ -956,7 +994,32 @@ main,header,footer{position:relative;z-index:1}
       <p style="color:#cbd5e1;font-size:13.5px;margin-top:14px;text-align:center;">Demonstração com dados de exemplo. Operação real só com dados, preços e permissões da sua empresa — nada inventado.</p>
     </section>
 
-    <section id="consultoria" class="studio-card">
+    
+    <section class="studio-card" id="ramos" aria-labelledby="ramos-titulo">
+      <span class="live-badge">SOLUÇÃO POR RAMO</span>
+      <div class="section-head" style="margin:14px 0 6px;"><h2 id="ramos-titulo">Veja como fica no seu tipo de empresa</h2>
+      <p>Cada ramo tem uma dor e um fluxo. Abra a página do seu segmento e peça a prévia gratuita já pensando no seu problema real.</p></div>
+      <div class="ramo-grid">
+        <a class="ramo-card" href="academia.html"><span class="ico">🏋️</span><h3>Academia</h3><p>Atendimento 24h que pergunta objetivo e rotina, recomenda o plano autorizado, agenda aula experimental e faz follow-up com permissão.</p><b>Ver solução para academia →</b></a>
+        <a class="ramo-card" href="farmacia.html"><span class="ico">💊</span><h3>Farmácia</h3><p>Pedido organizado sem demora, foto da receita direto para a farmácia conferir e estoque/preço só com fonte autorizada.</p><b>Ver solução para farmácia →</b></a>
+        <a class="ramo-card" href="assistencia-celular.html"><span class="ico">📱</span><h3>Assistência de celular</h3><p>Triagem do defeito, orçamento só com tabela autorizada, status do reparo por código e aviso quando ficar pronto.</p><b>Ver solução para assistência →</b></a>
+        <a class="ramo-card" href="salao.html"><span class="ico">💇</span><h3>Salão de beleza</h3><p>Agendamento pelo site, confirmação e lembrete para a cliente não esquecer, com a agenda organizada para a equipe.</p><b>Ver solução para salão →</b></a>
+      </div>
+    </section>
+
+    <section class="studio-card" id="prova" aria-labelledby="prova-titulo">
+      <span class="live-badge">PROVA SEM INVENTAR</span>
+      <div class="section-head" style="margin:14px 0 6px;"><h2 id="prova-titulo">Primeiros clientes, prova construída com você</h2>
+      <p>A VEZQORA está abrindo os primeiros contratos como Cliente Fundador. Não publicamos depoimento, número ou resultado que ainda não aconteceu. A prova aqui é você testar a prévia com os dados reais da sua empresa antes de investir.</p></div>
+      <div class="proof-grid">
+        <div class="proof-card"><strong>🎁 Prévia antes do contrato</strong><p>Você vê a solução funcionando no seu ramo, testa como cliente e pede ajustes antes de decidir.</p></div>
+        <div class="proof-card"><strong>📏 Medição honesta</strong><p>Atendimentos fora do horário, tempo de resposta e interessados organizados — medidos no uso real, sem promessa milagrosa.</p></div>
+        <div class="proof-card"><strong>🤝 Case só com autorização</strong><p>Depoimento e resultado de cliente só entram nesta página com autorização de quem viveu a experiência.</p></div>
+      </div>
+      <div class="hero-actions"><a class="btn-primary" href="#pedir-previa">Quero ser Cliente Fundador</a></div>
+      <p style="color:#cbd5e1;font-size:13.5px;margin-top:12px;text-align:center;">Cliente Fundador (primeiros 3): implantação R$ 497 + R$ 297/mês nos 3 primeiros meses.</p>
+    </section>
+<section id="consultoria" class="studio-card">
       <div class="studio-top">
         <div class="studio-status">
           <span class="dot-live"></span>
