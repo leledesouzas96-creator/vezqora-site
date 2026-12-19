@@ -848,8 +848,38 @@ main,header,footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.segment-track,.btn-primary::after{animation:none}.reveal{opacity:1;transform:none}}
 </style>
 <script id="vezqora-unico-js">document.addEventListener('DOMContentLoaded',function(){var els=document.querySelectorAll('.studio-card,.roi-card,.solution-card,.team-person');els.forEach(function(e){e.classList.add('reveal')});if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})});</script>
-</head>
-<body data-version="premium-unico-2026-12-19">
+
+<style id="vezqora-equipe-movimento">
+.team-person{animation:teamFloat 3.2s ease-in-out infinite}
+.team-person:nth-child(2){animation-delay:.4s}.team-person:nth-child(3){animation-delay:.8s}.team-person:nth-child(4){animation-delay:1.2s}
+.team-person .agent-face{animation:agentWork 1.8s ease-in-out infinite}
+.team-person:nth-child(2) .agent-face{animation-delay:.3s}.team-person:nth-child(3) .agent-face{animation-delay:.6s}.team-person:nth-child(4) .agent-face{animation-delay:.9s}
+@keyframes teamFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes agentWork{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}50%{transform:translateY(-7px) rotate(3deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.team-person,.team-person .agent-face{animation:none}}
+</style>
+<style id="vezqora-escritorio-6">
+.office-stage{background:linear-gradient(160deg,rgba(124,58,237,.22),rgba(2,6,23,.65));border:1px solid var(--line,rgba(255,255,255,.14));border-radius:24px;padding:18px;margin:16px 0}
+.office-topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;margin-bottom:14px}
+.office-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.office-agent{text-align:left;cursor:pointer;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:5px;animation:teamFloat 3.4s ease-in-out infinite}
+.office-agent:nth-child(2n){animation-delay:.5s}.office-agent:nth-child(3n){animation-delay:1s}
+.office-agent:hover,.office-agent.active{border-color:#f59e0b;background:rgba(245,158,11,.12)}
+.oa-face{font-size:34px;animation:agentWork 1.9s ease-in-out infinite;display:inline-block}
+.oa-role{color:#fbbf24;font-weight:700;font-size:13px}.oa-task{color:#e2e8f0;font-size:13.5px;line-height:1.4}
+.oa-status{color:#4ade80;font-size:12.5px;font-weight:800}.oa-status.done{color:#fbbf24}
+.oa-bar{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.oa-bar i{display:block;height:100%;width:45%;border-radius:99px;background:linear-gradient(90deg,#a855f7,#ec4899,#f59e0b);animation:oaWork 2.6s ease-in-out infinite alternate}
+@keyframes oaWork{from{width:25%}to{width:92%}}
+.office-live{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:14px}
+.office-feed,.office-report{background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+.office-feed h3,.office-report h3{margin:0 0 10px;font-size:16px}
+.office-feed ul,.office-report ul{margin:0;padding-left:18px;color:#e2e8f0;font-size:14px;line-height:1.55}
+.office-detail{color:#e2e8f0;font-size:14.5px;line-height:1.55;background:rgba(255,255,255,.05);border-radius:14px;padding:13px 15px}
+@media(max-width:760px){.office-grid{grid-template-columns:1fr 1fr}.office-live{grid-template-columns:1fr}}
+@media(max-width:430px){.office-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.office-agent,.oa-face,.oa-bar i{animation:none}}
+</style></head>
+<body data-version="equipe-6-agentes-2026-12-19">
 
   <header>
     <div class="nav-wrap">
@@ -881,7 +911,7 @@ main,header,footer{position:relative;z-index:1}
       <div class="hero-dashboard" aria-label="Exemplo ilustrativo de atendimento VEZQORA">
         <div class="dash-chat"><div class="dash-top"><span>Atendimento da sua empresa</span><span class="dash-live">● online 24h</span></div>
         <div class="dash-msg cliente">Oi! Vocês atendem hoje à noite?</div>
-        <div class="dash-msg agente">Oi! Atendemos sim 😊 Posso te mostrar as opções, tirar sua dúvida e já deixar tudo organizado para a equipe confirmar. O que você procura?</div>
+        <div class="dash-msg agente">Oi! Atendemos sim 😊 Posso mostrar as opções, tirar sua dúvida e deixar tudo organizado. O que você procura?</div>
         <div class="dash-msg cliente">Quero saber preço e horário.</div>
         <div class="dash-msg agente">Perfeito. Uso só os preços e horários autorizados pela empresa — nada inventado.</div></div>
         <div class="dash-agents">
@@ -891,7 +921,7 @@ main,header,footer{position:relative;z-index:1}
           <div class="dash-agent"><div class="agent-face">📊</div><div><b>Gestor</b><span>Relatório claro para o dono decidir</span></div></div>
         </div>
       </div>
-      <p style="color:#94a3b8;font-size:12px;margin-top:12px;">Conversa ilustrativa. Na prévia, montamos com os serviços, preços e regras reais da sua empresa.</p>
+      <p style="color:#cbd5e1;font-size:13.5px;margin-top:12px;">Conversa ilustrativa. Na prévia, montamos com os serviços, preços e regras reais da sua empresa.</p>
     </section>
 
 
@@ -910,17 +940,20 @@ main,header,footer{position:relative;z-index:1}
     </section>
 
     <section class="studio-card" id="equipe-3d" aria-labelledby="equipe-titulo">
-      <span class="live-badge"><span class="dot-live"></span> ESCRITÓRIO VIRTUAL VEZQORA</span>
-      <div class="section-head" style="margin:14px 0 6px;"><h2 id="equipe-titulo">Sua equipe de agentes trabalhando, cada um na sua tarefa</h2>
-      <p>Não é um chatbot solto: são especialistas digitais trabalhando juntos, dentro das regras do dono e chamando uma pessoa quando precisa.</p></div>
-      <div class="team-stage" aria-label="Agentes VEZQORA em atividade, demonstração">
-        <div class="team-person"><div class="agent-face">🎧</div><strong>Atendimento</strong><span>Respondendo clientes</span><br><span class="typing"><i></i><i></i><i></i></span></div>
-        <div class="team-person"><div class="agent-face">💼</div><strong>Vendas</strong><span>Apresentando planos</span><br><span class="typing"><i></i><i></i><i></i></span></div>
-        <div class="team-person"><div class="agent-face">📅</div><strong>Agenda</strong><span>Confirmando horários</span><br><span class="typing"><i></i><i></i><i></i></span></div>
-        <div class="team-person"><div class="agent-face">📊</div><strong>Gestor</strong><span>Preparando relatório</span><br><span class="typing"><i></i><i></i><i></i></span></div>
+      <span class="live-badge"><span class="dot-live"></span> 6 AGENTES TRABALHANDO AGORA</span>
+      <div class="section-head" style="margin:14px 0 6px;"><h2 id="equipe-titulo">Escritório virtual VEZQORA: 6 agentes, cada um na sua tarefa</h2>
+      <p>Não é um chatbot solto. É uma equipe digital trabalhando junta pela sua empresa — atendimento, anúncios, criativo, tráfego e análise — com o Gestor coordenando, dentro das regras do dono e chamando uma pessoa quando precisa. Toque num agente e coloque a equipe para trabalhar.</p></div>
+      <div class="office-stage" aria-label="Escritório virtual VEZQORA com 6 agentes em atividade, demonstração">
+        <div class="office-topbar"><span>VEZQORA · Escritório Virtual</span><span class="dash-live">● equipe online 24h</span></div>
+        <div class="office-grid"><button type="button" class="office-agent" data-agent="0"><span class="oa-face">🧭</span><strong>Gestor</strong><span class="oa-role">Coordena a equipe</span><span class="oa-task">Distribuindo tarefas e cuidando das regras do dono</span><span class="oa-status">● Trabalhando agora</span><span class="oa-bar"><i style="animation-delay:0.0s"></i></span></button><button type="button" class="office-agent" data-agent="1"><span class="oa-face">🎧</span><strong>SAC 24h</strong><span class="oa-role">Atende e resolve dúvidas</span><span class="oa-task">Respondendo cliente que chamou fora do horário</span><span class="oa-status">● Trabalhando agora</span><span class="oa-bar"><i style="animation-delay:0.7s"></i></span></button><button type="button" class="office-agent" data-agent="2"><span class="oa-face">📊</span><strong>Analista</strong><span class="oa-role">Lê os números do negócio</span><span class="oa-task">Apontando o que mais procura e onde perde venda</span><span class="oa-status">● Trabalhando agora</span><span class="oa-bar"><i style="animation-delay:1.4s"></i></span></button><button type="button" class="office-agent" data-agent="3"><span class="oa-face">📣</span><strong>Anúncios</strong><span class="oa-role">Cuida das ofertas e catálogo</span><span class="oa-task">Organizando produtos, preços autorizados e promoções aprovadas</span><span class="oa-status">● Trabalhando agora</span><span class="oa-bar"><i style="animation-delay:2.1s"></i></span></button><button type="button" class="office-agent" data-agent="4"><span class="oa-face">🎨</span><strong>Criativo</strong><span class="oa-role">Cria posts e campanhas</span><span class="oa-task">Montando arte e texto para atrair cliente</span><span class="oa-status">● Trabalhando agora</span><span class="oa-bar"><i style="animation-delay:2.8s"></i></span></button><button type="button" class="office-agent" data-agent="5"><span class="oa-face">🎯</span><strong>ADS</strong><span class="oa-role">Cuida do tráfego pago</span><span class="oa-task">Acompanhando campanha e custo por interessado</span><span class="oa-status">● Trabalhando agora</span><span class="oa-bar"><i style="animation-delay:3.5s"></i></span></button></div>
+        <div class="office-live">
+          <div class="office-feed"><h3>🔴 Tarefas ao vivo</h3><ul id="officeFeed" aria-live="polite"></ul></div>
+          <div class="office-report"><h3>📋 Relatório do Gestor</h3><p id="officeReport">Resumo do dia para o dono decidir, sem precisar caçar conversa por conversa.</p><ul id="officeReportList"><li>Atendimentos fora do horário organizados</li><li>Interessados quentes separados para a equipe</li><li>Campanha e criativo acompanhados com custo</li></ul></div>
+        </div>
+        <p id="officeDetail" class="office-detail">🧭 <strong>Gestor:</strong> coordena os outros 5, distribui tarefas, bloqueia promessa não aprovada e entrega o relatório ao dono.</p>
       </div>
-      <div class="hero-actions"><a class="btn-primary" href="https://leledesouzas96-creator.github.io/demos-ia/#equipe">▶ Ver a equipe 3D trabalhando</a><a class="btn-secondary" href="#previa-ao-vivo">Montar minha prévia ao vivo</a></div>
-      <p style="color:#94a3b8;font-size:12.5px;margin-top:14px;text-align:center;">Demonstração com dados de exemplo. Operação real só com dados e permissões da sua empresa.</p>
+      <div class="hero-actions"><button type="button" class="btn-primary" id="officeRun">▶ Colocar equipe para trabalhar</button><a class="btn-secondary" href="#pedir-previa">Pedir prévia gratuita</a><a class="btn-secondary" href="https://leledesouzas96-creator.github.io/demos-ia/#equipe">Ver a equipe 3D na demo</a></div>
+      <p style="color:#cbd5e1;font-size:13.5px;margin-top:14px;text-align:center;">Demonstração com dados de exemplo. Operação real só com dados, preços e permissões da sua empresa — nada inventado.</p>
     </section>
 
     <section id="consultoria" class="studio-card">
@@ -1856,5 +1889,44 @@ main,header,footer{position:relative;z-index:1}
       });
     })();
   </script>
-</body>
+<script id="vezqora-escritorio-6-js">
+(function(){
+ var det=[
+  "🧭 <strong>Gestor:</strong> coordena os outros 5, distribui tarefas, bloqueia promessa não aprovada e entrega o relatório ao dono.",
+  "🎧 <strong>SAC 24h:</strong> atende cliente a qualquer hora, tira dúvida com informação autorizada e chama humano em caso sensível.",
+  "📊 <strong>Analista:</strong> lê procura, horário de pico e motivo de perda, e aponta onde a empresa está deixando venda na mesa.",
+  "📣 <strong>Anúncios:</strong> mantém ofertas e catálogo organizados, só com preço e condição aprovados pelo dono.",
+  "🎨 <strong>Criativo:</strong> cria post, arte e texto de campanha no tom da empresa, para o dono aprovar antes de publicar.",
+  "🎯 <strong>ADS:</strong> acompanha tráfego pago e custo por interessado, sem gastar verba sem limite aprovado."];
+ var feed=[
+  "🧭 Gestor distribuiu as tarefas do turno da noite",
+  "🎧 SAC respondeu um cliente que chamou às 22h47",
+  "📣 Anúncios conferiu preço e oferta autorizados",
+  "🎨 Criativo preparou o post de amanhã para aprovação",
+  "🎯 ADS pausou o anúncio caro e manteve o que traz interessado",
+  "📊 Analista apontou o horário de maior procura",
+  "🧭 Gestor fechou o resumo e deixou pronto para o dono"];
+ var cards=document.querySelectorAll('.office-agent'), detail=document.getElementById('officeDetail'), list=document.getElementById('officeFeed');
+ if(!cards.length||!list)return;
+ cards.forEach(function(c,i){c.addEventListener('click',function(){cards.forEach(function(x){x.classList.remove('active')});c.classList.add('active');detail.innerHTML=det[i];});});
+ cards[0].classList.add('active');
+ var idx=0;
+ function pushFeed(){var li=document.createElement('li');li.textContent=feed[idx%feed.length];list.appendChild(li);while(list.children.length>4)list.removeChild(list.firstChild);idx++;}
+ pushFeed();pushFeed();
+ var timer=setInterval(pushFeed,3400);
+ var run=document.getElementById('officeRun');
+ run.addEventListener('click',function(){
+   run.disabled=true;run.textContent='⏳ Equipe trabalhando...';list.innerHTML='';idx=0;
+   cards.forEach(function(c){var st=c.querySelector('.oa-status');st.className='oa-status';st.textContent='○ Aguardando tarefa';});
+   feed.forEach(function(msg,i){setTimeout(function(){
+     var li=document.createElement('li');li.textContent=msg;list.appendChild(li);
+     var agentIdx=[0,1,3,4,5,2,0][i];var st=cards[agentIdx].querySelector('.oa-status');
+     st.className='oa-status done';st.textContent='✓ Tarefa concluída';
+     cards.forEach(function(x){x.classList.remove('active')});cards[agentIdx].classList.add('active');detail.innerHTML=det[agentIdx];
+     if(i===feed.length-1){run.disabled=false;run.textContent='▶ Colocar equipe para trabalhar de novo';
+       document.getElementById('officeReport').textContent='Equipe terminou o turno simulado: cliente atendido, campanha cuidada e resumo pronto. Quer ver isso com os dados da sua empresa? Peça a prévia gratuita.';}
+   },700*(i+1));});
+ });
+})();
+</script></body>
 </html>
