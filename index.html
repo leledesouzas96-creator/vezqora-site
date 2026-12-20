@@ -896,7 +896,7 @@ main,header,footer{position:relative;z-index:1}
 @media(max-width:720px){.ramo-grid,.proof-grid{grid-template-columns:1fr}.hv-screen{padding:18px;min-height:220px}}
 @media(prefers-reduced-motion:reduce){.hv-agents span,.hv-screen:before{animation:none}}
 </style></head>
-<body data-version="fabrica-inteligente-2026-12-19">
+<body data-version="form-previa-confirmado-2026-12-20">
 
   <header>
     <div class="nav-wrap">
@@ -1634,30 +1634,38 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       const botao = form.querySelector('button[type="submit"]');
       if (botao) { botao.disabled = true; botao.textContent = "Enviando..."; }
       if (status) status.textContent = "Enviando seus dados para a VEZQORA...";
+      const payload = {
+        name: nome, email: contato.includes("@") ? contato : "", nome, empresa, ramo, contato, problema,
+        _url: "https://leledesouzas96-creator.github.io/vezqora-site/",
+        _subject: `Novo interessado VEZQORA: ${empresa} (${ramo})`,
+        _template: "table",
+        _captcha: "false",
+        _honey: String(dados.get("_honey") || "")
+      };
       let emailOk = false;
-      try {
-        const resp = await fetch("https://formsubmit.co/ajax/vezqoratecnologiaemia2026@gmail.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            name: nome, email: contato.includes("@") ? contato : "", nome, empresa, ramo, contato, problema,
-            _url: "https://leledesouzas96-creator.github.io/vezqora-site/",
-            _subject: `Novo interessado VEZQORA: ${empresa} (${ramo})`,
-            _template: "table",
-            _captcha: "false",
-            _honey: String(dados.get("_honey") || "")
-          })
-        });
-        const data = await resp.json().catch(() => ({}));
-        emailOk = String(data.success) === "true";
-        if (!emailOk && status) {
-          status.textContent = "Recebemos seu pedido e estamos confirmando o canal de e-mail. A Arquiteta IA vai continuar com você agora.";
-        }
-      } catch (err) {
-        if (status) status.textContent = "Não consegui confirmar o e-mail agora, mas a Arquiteta IA vai continuar com você na conversa.";
+      for (let tentativa = 0; tentativa < 2 && !emailOk; tentativa++) {
+        try {
+          const resp = await fetch("https://formsubmit.co/ajax/vezqoratecnologiaemia2026@gmail.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json().catch(() => ({}));
+          emailOk = resp.ok && String(data.success) === "true";
+        } catch (err) { emailOk = false; }
+        if (!emailOk && tentativa === 0) await new Promise(r => setTimeout(r, 1200));
       }
-      if (emailOk && status) status.textContent = "Pedido enviado para a VEZQORA! Abrindo a conversa com a Arquiteta IA...";
-      if (botao) { botao.disabled = false; botao.textContent = "Enviar e começar minha prévia"; }
+      if (botao) { botao.disabled = false; botao.textContent = emailOk ? "Enviar e começar minha prévia" : "Tentar enviar de novo"; }
+      if (!emailOk) {
+        // Nunca dizer que recebemos sem confirmação: o pedido NÃO chegou à VEZQORA.
+        if (status) {
+          const corpo = encodeURIComponent(`Nome: ${nome}\nEmpresa: ${empresa}\nRamo: ${ramo}\nContato: ${contato}\nProblema: ${problema}`);
+          status.innerHTML = "⚠️ Seu pedido ainda NÃO chegou à VEZQORA. Toque em <strong>Tentar enviar de novo</strong> ou envie direto por e-mail: " +
+            `<a href="mailto:vezqoratecnologiaemia2026@gmail.com?subject=${encodeURIComponent("Novo interessado VEZQORA: " + empresa + " (" + ramo + ")")}&body=${corpo}" style="color:#f9a8d4;font-weight:800;">vezqoratecnologiaemia2026@gmail.com</a>`;
+        }
+        return;
+      }
+      if (status) status.textContent = "✅ Pedido enviado e confirmado para a VEZQORA! Abrindo a conversa com a Arquiteta IA...";
       iniciarPorDor(`Quero pedir minha prévia gratuita VEZQORA. Nome: ${nome}. Empresa: ${empresa}. Ramo: ${ramo}. Problema que quero resolver primeiro: ${problema}. Já deixei meu contato no formulário. Pode montar o próximo passo da minha prévia?`);
     });
 
