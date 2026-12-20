@@ -908,8 +908,41 @@ main,header,footer{position:relative;z-index:1}
 .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.proof-card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;padding:20px}.proof-card p{color:#cbd5e1;line-height:1.55}
 @media(max-width:720px){.ramo-grid,.proof-grid{grid-template-columns:1fr}.hv-screen{padding:18px;min-height:220px}}
 @media(prefers-reduced-motion:reduce){.hv-agents span,.hv-screen:before{animation:none}}
-</style></head>
-<body data-version="voz-orbe-vivo-2026-12-20">
+</style>
+<style id="vezqora-previa-premium">
+.live-preview{position:relative;overflow:hidden;border:1px solid transparent;background:linear-gradient(165deg,#170e33,#0b061a) padding-box,linear-gradient(135deg,#f5c451,#ec4899,#7c3aed,#38bdf8) border-box;box-shadow:0 34px 90px rgba(124,58,237,.35)}
+.live-preview::before{content:"";position:absolute;inset:-40% -10% auto;height:320px;background:radial-gradient(circle at 25% 40%,rgba(236,72,153,.35),transparent 55%),radial-gradient(circle at 80% 20%,rgba(245,196,81,.28),transparent 50%);pointer-events:none;animation:hvGlow 8s ease-in-out infinite alternate}
+.live-agent{position:relative;overflow:hidden}
+.live-agent strong{font-size:15px}
+.live-agent.working{border-color:#f5c451;box-shadow:0 0 30px rgba(245,196,81,.4);transform:translateY(-4px) scale(1.02)}
+.live-agent.working::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);animation:shine 1.4s ease-in-out infinite}
+.live-agent.done{border-color:rgba(34,197,94,.8);box-shadow:0 10px 26px rgba(34,197,94,.18)}
+.live-progress{height:14px;border:1px solid rgba(255,255,255,.16)}
+.live-progress-bar{background:linear-gradient(90deg,#7c3aed,#ec4899,#f5c451);box-shadow:0 0 18px rgba(236,72,153,.8);position:relative}
+.live-msg{animation:previaIn .55s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes previaIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.live-result{border:1px solid transparent;background:linear-gradient(165deg,rgba(23,14,51,.97),rgba(9,5,26,.97)) padding-box,linear-gradient(135deg,#22c55e,#f5c451,#ec4899,#7c3aed) border-box;border-radius:26px;padding:clamp(18px,3vw,28px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.live-result.show{animation:previaIn .7s cubic-bezier(.2,.9,.25,1.15) both}
+.previa-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.previa-seal{width:56px;height:56px;flex:0 0 56px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:950;color:#fff;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.9),transparent 36%),linear-gradient(140deg,#7c3aed,#db2777 58%,#f59e0b);box-shadow:0 0 34px rgba(219,39,119,.7);animation:agentWork 2.4s ease-in-out infinite}
+.previa-head h3{font-size:clamp(22px,3.4vw,32px);margin:0;line-height:1.1}
+.previa-tag{display:inline-block;margin-top:5px;padding:5px 11px;border-radius:999px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.55);color:#bbf7d0;font-size:12px;font-weight:850}
+.previa-phone{max-width:430px;margin:18px auto;background:#070313;border:1px solid rgba(255,255,255,.18);border-radius:34px;padding:14px;box-shadow:0 28px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.previa-phone-top{display:flex;align-items:center;gap:10px;padding:4px 4px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.previa-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:950;background:linear-gradient(140deg,#7c3aed,#ec4899,#f59e0b)}
+.previa-phone-top b{display:block;font-size:14.5px}.previa-phone-top span{font-size:12px;color:#4ade80;font-weight:750}
+.previa-phone .bubble{animation:previaIn .6s ease both;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.previa-phone .bubble.agente{animation-delay:.55s}
+.previa-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.previa-task{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:13px 14px;font-size:13.5px;line-height:1.5;color:#e2e8f0;animation:previaIn .6s ease both}
+.previa-task::before{content:"✓ ";color:#4ade80;font-weight:950}
+.previa-price{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(92deg,rgba(245,196,81,.16),rgba(236,72,153,.16));border:1px solid rgba(245,196,81,.5);border-radius:18px;padding:14px 16px;margin:14px 0}
+.previa-price strong{font-size:19px;color:#fde68a}
+.live-modal{border:1px solid transparent;background:linear-gradient(180deg,#170e33,#0b061a) padding-box,linear-gradient(160deg,#f5c451,#ec4899,#7c3aed) border-box;box-shadow:0 34px 90px rgba(124,58,237,.5);max-height:94dvh;overflow-y:auto}
+@media(prefers-reduced-motion:reduce){.live-msg,.live-result.show,.previa-phone .bubble,.previa-task,.previa-seal{animation:none}}
+</style>
+</head>
+<body data-version="voz-orbe-previa-premium-2026-12-20">
 
   <header>
     <div class="nav-wrap">
@@ -2141,12 +2174,14 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
           status.textContent = '✅ Prévia instantânea pronta. Veja como ficaria na sua empresa:';
           btn.disabled = false; btn.textContent = '↻ Montar outra prévia ao vivo';
           result.innerHTML =
-            '<h3>Prévia da ' + esc(empresa) + '</h3>' +
-            '<p style="color:#cbd5e1;font-size:14px;">Agente recomendado: <strong style="color:#fff;">' + esc(cfg.agente) + '</strong>' + (problema ? ' — focado em resolver: “' + esc(problema) + '”.' : '.') + '</p>' +
-            '<div class="live-chat"><div class="bubble cliente">' + esc(cfg.cliente) + '</div><div class="bubble agente">' + esc(cfg.resposta(empresa)) + '</div></div>' +
-            '<strong>O que sua equipe faria todos os dias:</strong><ul>' + cfg.tarefas.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-            '<p style="color:#cbd5e1;font-size:14px;">Isso é uma demonstração instantânea. Na <strong style="color:#fff;">prévia completa gratuita</strong>, montamos com seus serviços, preços e regras reais para você testar como cliente. Para os primeiros 3 clientes, Cliente Fundador: <strong style="color:#fff;">R$ 497 + R$ 297/mês nos 3 primeiros meses</strong>.</p>' +
-            '<div class="hero-actions" style="margin-top:14px;"><a href="#pedir-previa" class="btn-primary">Quero minha prévia completa gratuita</a></div>';
+            '<div class="previa-head"><div class="previa-seal" aria-hidden="true">V</div><div><h3>Prévia da ' + esc(empresa) + '</h3><span class="previa-tag">✨ Prévia gratuita • demonstração com dados de exemplo</span></div></div>' +
+            '<p style="color:#cbd5e1;font-size:15px;line-height:1.55;">Agente recomendado: <strong style="color:#fff;">' + esc(cfg.agente) + '</strong>' + (problema ? ' — focado em resolver: “' + esc(problema) + '”.' : '.') + '</p>' +
+            '<div class="previa-phone"><div class="previa-phone-top"><div class="previa-avatar" aria-hidden="true">V</div><div><b>' + esc(empresa) + '</b><span>● atendimento online agora</span></div></div>' +
+            '<div class="live-chat"><div class="bubble cliente">' + esc(cfg.cliente) + '</div><div class="bubble agente">' + esc(cfg.resposta(empresa)) + '</div></div></div>' +
+            '<strong style="font-size:16px;">O que sua equipe faria todos os dias:</strong><div class="previa-tasks">' + cfg.tarefas.map(function (t, i) { return '<div class="previa-task" style="animation-delay:' + (i * 0.14) + 's">' + esc(t) + '</div>'; }).join('') + '</div>' +
+            '<p style="color:#cbd5e1;font-size:14.5px;line-height:1.6;">Isso é uma demonstração instantânea. Na <strong style="color:#fff;">prévia completa gratuita</strong>, a IA monta com seus serviços, preços e regras reais, <strong style="color:#fff;">Leandro Santana, CEO, revisa e corrige antes de enviar</strong>, e você testa como cliente antes de decidir — sem se arrepender depois.</p>' +
+            '<div class="previa-price"><span>Cliente Fundador — primeiros 3 clientes</span><strong>R$ 497 + R$ 297/mês</strong><span style="color:#cbd5e1;font-size:13px;">nos 3 primeiros meses</span></div>' +
+            '<div class="hero-actions" style="margin-top:14px;"><a href="#pedir-previa" class="btn-primary">Quero minha prévia completa gratuita</a><button type="button" class="hero-voice-link" onclick="abrirModalVoz()">🎙️ Falar por voz em tempo real</button></div>';
           result.className = 'live-result show';
           result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, agentes.length * 2200 + 600));
