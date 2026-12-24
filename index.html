@@ -1631,6 +1631,7 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
     }
     function simVozFalar(texto, pitch, token){
       return new Promise(function(resolve){
+        if (token !== simVozToken) { resolve(false); return; }
         if (!("speechSynthesis" in window)) { setTimeout(function(){ resolve(token === simVozToken); }, Math.max(1600, texto.split(" ").length * 300)); return; }
         var u = new SpeechSynthesisUtterance(texto);
         u.lang = "pt-BR"; u.pitch = pitch; u.rate = 1.02;
@@ -1639,11 +1640,12 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
         var fim = false;
         function terminar(){ if (!fim) { fim = true; resolve(token === simVozToken); } }
         u.onend = terminar; u.onerror = terminar;
-        setTimeout(terminar, Math.max(5000, texto.length * 130));
+        setTimeout(function(){ if (!fim) { try { speechSynthesis.cancel(); } catch(e){} } terminar(); }, Math.max(5000, texto.length * 130));
         speechSynthesis.speak(u);
       });
     }
     /* secretaria-mesma-voz-ia-2026-12-23: secretária fala com a MESMA voz da IA principal (Aoede/Charon via Gemini Live) */
+    /* secretaria-parar-2026-12-23: parar durante a conexão não dispara a voz reserva */
     var simVozWs = null, simVozCtx = null, simVozFontes = [];
     function simVozPararIA(){
       if (simVozWs) { try { simVozWs.close(); } catch(e){} simVozWs = null; }
@@ -1652,8 +1654,8 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
     function simVozFalarIA(texto, token){
       return new Promise(function(resolve){
         var resolvido = false, ouviuAudio = false, proximoPlay = 0;
-        function terminar(ok){ if (!resolvido) { resolvido = true; simVozPararIA(); resolve(ok && token === simVozToken); } }
-        function fallback(){ if (!ouviuAudio && !resolvido) { simVozFalar(texto, 1.18, token).then(function(ok){ terminar(ok); }); } }
+        function terminar(ok){ if (!resolvido) { resolvido = true; clearTimeout(limite); simVozPararIA(); resolve(ok && token === simVozToken); } }
+        function fallback(){ if (token !== simVozToken) { terminar(false); return; } if (!ouviuAudio && !resolvido) { simVozFalar(texto, 1.18, token).then(function(ok){ terminar(ok); }); } }
         var limite = setTimeout(function(){ if (!ouviuAudio) fallback(); else terminar(true); }, 14000);
         (async function(){
           try {
@@ -1666,6 +1668,7 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
             simVozWs = ws;
             ws.onopen = function(){ ws.send(JSON.stringify({ setup: {} })); };
             ws.onmessage = async function(ev){
+              if (token !== simVozToken) return;
               try {
                 var bruto = ev.data instanceof Blob ? await ev.data.text() : ev.data;
                 var msg = JSON.parse(bruto);
