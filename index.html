@@ -1201,7 +1201,7 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       <div class="demo-stage">
         <div id="demo-voz" class="demo-panel active">
           <strong style="color:#f3e8ff;font-size:15px;">Secretária Executiva 100% por Voz (Zero Teclas)</strong>
-          <p style="font-size:13px;color:#cbd5e1;margin:6px 0 10px;">O empresário apenas fala e o Super Agente organiza compromissos, envia confirmações e atualiza o painel.</p>
+          <p style="font-size:13px;color:#cbd5e1;margin:6px 0 10px;">O empresário dá a ordem falando. A secretária entende, executa na agenda, envia as confirmações e volta confirmando — como uma secretária de verdade.</p>
           <button type="button" class="pain-chip sim-voz-btn" id="btnSimVoz" onclick="simularSecretariaVoz()">▶ Ouvir a secretária trabalhando</button>
           <div class="sim-voz-stage" id="simVozStage">
             <div class="sim-voz-orb-wrap" aria-hidden="true"><div class="sim-voz-ring"></div><div class="sim-voz-ring r2"></div><div class="sim-voz-orb" id="simVozOrb">🎙️</div></div>
@@ -1210,7 +1210,7 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
             <div class="sim-voz-legenda" id="logVoz" aria-live="polite">Legenda ao vivo aparece aqui enquanto eles falam.</div>
             <div class="sim-voz-card" id="simVozCard"></div>
             <ul class="sim-voz-passos" id="simVozPassos"></ul>
-            <div class="sim-voz-nota">Demonstração com dados de exemplo • a secretária fala com a mesma voz da IA VEZQORA • toque de novo para ouvir outro comando</div>
+            <div class="sim-voz-nota">Demonstração com dados de exemplo • secretária executiva agindo na agenda • toque de novo para ouvir outro comando</div>
           </div>
         </div>
 
@@ -1580,17 +1580,24 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
 
 
     /* secretaria-voz-real-2026-12-23: voz de verdade, orbe reagindo e legenda ao vivo */
+    /* secretaria-executiva-agindo-2026-12-23: ela age como secretaria (entendido -> executa -> confirma), nao como consultora */
     var simVozCenarios = [
       { comando: "Marca reunião amanhã às 10h com o fornecedor Carlos e me avisa trinta minutos antes.",
-        resposta: "Pronto! Reunião com o Carlos agendada para amanhã às dez. Convite enviado e alerta programado para trinta minutos antes.",
+        ack: "Entendido, senhor. Já estou marcando a reunião e confirmando com o Carlos. Um instante.",
+        executando: "🗂️ Secretária executando: marcando na agenda, enviando convite e programando o alerta...",
+        resposta: "Pronto, senhor. Reunião marcada para amanhã às dez, convite enviado ao Carlos e alerta programado para as nove e meia.",
         cartao: "📅 <strong>Reunião — fornecedor Carlos</strong><br>Amanhã, 10:00 • alerta às 09:30",
         passos: ["✅ Compromisso criado na agenda", "✅ Convite enviado ao Carlos", "✅ Alerta programado no seu celular"] },
       { comando: "Remarca meu dentista de sexta para segunda às 9h e avisa em casa.",
-        resposta: "Feito! Dentista remarcado para segunda às nove, e já avisei em casa da mudança.",
+        ack: "Entendido, senhor. Já estou remarcando o dentista e avisando em casa. Um instante.",
+        executando: "🗂️ Secretária executando: liberando sexta, confirmando segunda e avisando a família...",
+        resposta: "Pronto, senhor. Dentista remarcado para segunda às nove, horário de sexta liberado e família avisada.",
         cartao: "🦷 <strong>Dentista remarcado</strong><br>Sexta → segunda, 09:00",
         passos: ["✅ Horário antigo liberado", "✅ Novo horário confirmado", "✅ Família avisada"] },
       { comando: "Me lembra de pagar o fornecedor amanhã cedo e manda o resumo do meu dia.",
-        resposta: "Pode deixar! Lembrete criado para amanhã cedo, e o resumo do seu dia já está no seu celular.",
+        ack: "Entendido, senhor. Já estou criando o lembrete e montando o resumo do seu dia. Um instante.",
+        executando: "🗂️ Secretária executando: programando o lembrete e montando o resumo do dia...",
+        resposta: "Pronto, senhor. Lembrete do fornecedor programado para amanhã cedo e resumo do dia enviado para o seu celular.",
         cartao: "💰 <strong>Pagar fornecedor</strong><br>Amanhã cedo • resumo do dia enviado",
         passos: ["✅ Lembrete programado", "✅ Resumo do dia montado", "✅ Tudo confirmado para você"] }
     ];
@@ -1669,14 +1676,14 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       if (simVozWs) { try { simVozWs.close(); } catch(e){} simVozWs = null; }
       simVozFontes.forEach(function(s){ try { s.stop(); } catch(e){} }); simVozFontes = [];
     }
-    function simVozFalarIA(texto, token, indice){
+    function simVozFalarIA(texto, token, indice, parte){
       /* secretaria-audio-gravado-2026-12-23: fala gravada com a mesma voz Aoede.
          A voz ao vivo brigava com a persona da IA e falava 17-25s em vez da frase: era o bug. */
       return new Promise(function(resolve){
         var resolvido = false;
         function terminar(ok){ if (!resolvido) { resolvido = true; resolve(ok && token === simVozToken); } }
         function fallback(){ if (token !== simVozToken) { terminar(false); return; } simVozFalar(texto, 1.18, token).then(function(ok){ terminar(ok); }); }
-        var src = (window.SIM_VOZ_AUDIOS || [])[indice || 0];
+        var par = (window.SIM_VOZ_AUDIOS || [])[indice || 0]; var src = Array.isArray(par) ? par[parte || 0] : par;
         if (!src) { fallback(); return; }
         try {
           if (simVozAudioEl) { simVozAudioEl.pause(); }
@@ -1721,22 +1728,27 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       var p1 = simVozLegenda("Empresário:", c.comando, token);
       var f1 = simVozFalar(c.comando, 0.75, token);
       if (!await Promise.all([p1, f1]).then(function(r){ return r[0] && r[1]; })) return;
+      /* secretaria responde como secretaria: entende a ordem e comeca a executar */
+      status.textContent = "🔊 Secretária respondendo...";
+      var pAck = simVozLegenda("Secretária:", c.ack, token);
+      var fAck = simVozFalarIA(c.ack, token, indiceCenario, 0);
+      if (!await Promise.all([pAck, fAck]).then(function(r){ return r[0] && r[1]; })) return;
       simVozPararAnimacao(); stage.classList.remove("falando"); stage.classList.add("pensando");
-      status.textContent = "🧠 Secretária VEZQORA organizando...";
-      document.getElementById("logVoz").innerHTML = '<span class="quem">Secretária VEZQORA:</span> ...';
-      if (!await simVozEsperar(1100, token)) return;
+      status.textContent = c.executando;
+      document.getElementById("logVoz").innerHTML = '<span class="quem">Secretária:</span> executando agora...';
+      card.innerHTML = c.cartao; card.classList.add("mostrar");
+      for (var pi = 0; pi < c.passos.length; pi++) {
+        var li = document.createElement("li"); li.textContent = c.passos[pi]; passos.appendChild(li);
+        if (!await simVozEsperar(650, token)) return;
+        li.classList.add("feito");
+      }
       stage.classList.remove("pensando"); stage.classList.add("falando");
-      status.textContent = "🔊 Secretária falando..."; simVozAnimar();
-      var p2 = simVozLegenda("Secretária VEZQORA:", c.resposta, token);
-      var f2 = simVozFalarIA(c.resposta, token, indiceCenario);
+      status.textContent = "🔊 Secretária confirmando..."; simVozAnimar();
+      var p2 = simVozLegenda("Secretária:", c.resposta, token);
+      var f2 = simVozFalarIA(c.resposta, token, indiceCenario, 1);
       if (!await Promise.all([p2, f2]).then(function(r){ return r[0] && r[1]; })) return;
       simVozPararAnimacao(); stage.classList.remove("falando");
       status.textContent = "✅ Executado sem tocar no teclado";
-      card.innerHTML = c.cartao; card.classList.add("mostrar");
-      c.passos.forEach(function(p, i){
-        var li = document.createElement("li"); li.textContent = p; passos.appendChild(li);
-        setTimeout(function(){ if (token === simVozToken) li.classList.add("feito"); }, 250 * (i + 1));
-      });
       btn.dataset.rodando = ""; btn.textContent = "↻ Ouvir outro comando";
     }
 
