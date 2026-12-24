@@ -1532,6 +1532,7 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
     </div>
   </div>
 
+  <script src="assets/secretaria-audio.js"></script>
   <script>
     const WORKER_URL = "https://vezqoraai.vezqoraai.workers.dev";
     let chatHistory = [];
@@ -1638,73 +1639,54 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
         var vozes = speechSynthesis.getVoices().filter(function(v){ return /^pt/i.test(v.lang); });
         if (vozes.length) u.voice = pitch < 1 ? vozes[0] : (vozes[vozes.length-1] || vozes[0]);
         var fim = false;
-        function terminar(){ if (!fim) { fim = true; resolve(token === simVozToken); } }
+        var keepAlive = setInterval(function(){ try { speechSynthesis.resume(); } catch(e){} }, 4000);
+        function terminar(){ if (!fim) { fim = true; clearInterval(keepAlive); resolve(token === simVozToken); } }
         u.onend = terminar; u.onerror = terminar;
-        setTimeout(function(){ if (!fim) { try { speechSynthesis.cancel(); } catch(e){} } terminar(); }, Math.max(5000, texto.length * 130));
-        speechSynthesis.speak(u);
+        /* secretaria-sem-travar-2026-12-23: Android as vezes nao dispara onend; teto curto destrava o fluxo */
+        setTimeout(function(){ if (!fim) { try { speechSynthesis.cancel(); } catch(e){} } terminar(); }, Math.min(8000, Math.max(3500, texto.split(" ").length * 340 + 700)));
+        setTimeout(function(){ if (token === simVozToken && !fim) { try { speechSynthesis.speak(u); } catch(e){ terminar(); } } }, 60);
       });
     }
     /* secretaria-mesma-voz-ia-2026-12-23: secretária fala com a MESMA voz da IA principal (Aoede/Charon via Gemini Live) */
     /* secretaria-parar-2026-12-23: parar durante a conexão não dispara a voz reserva */
-    var simVozWs = null, simVozCtx = null, simVozFontes = [];
+    var simVozWs = null, simVozCtx = null, simVozFontes = [], simVozTokenPromise = null, simVozAudioEl = null;
+    function simVozBuscarToken(){
+      /* token leva 4-5s no worker: buscar em paralelo enquanto o empresario fala */
+      simVozTokenPromise = (async function(){
+        try {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var corte = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+          var resp = await fetch(WORKER_URL + "/api/live-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ voiceName: vozSelecionada }), signal: ctrl ? ctrl.signal : undefined });
+          if (corte) clearTimeout(corte);
+          var dados = await resp.json();
+          return dados && dados.token ? dados.token : null;
+        } catch(e){ return null; }
+      })();
+      return simVozTokenPromise;
+    }
     function simVozPararIA(){
+      if (simVozAudioEl) { try { simVozAudioEl.pause(); simVozAudioEl.currentTime = 0; } catch(e){} }
       if (simVozWs) { try { simVozWs.close(); } catch(e){} simVozWs = null; }
       simVozFontes.forEach(function(s){ try { s.stop(); } catch(e){} }); simVozFontes = [];
     }
-    function simVozFalarIA(texto, token){
+    function simVozFalarIA(texto, token, indice){
+      /* secretaria-audio-gravado-2026-12-23: fala gravada com a mesma voz Aoede.
+         A voz ao vivo brigava com a persona da IA e falava 17-25s em vez da frase: era o bug. */
       return new Promise(function(resolve){
-        var resolvido = false, ouviuAudio = false, proximoPlay = 0;
-        function terminar(ok){ if (!resolvido) { resolvido = true; clearTimeout(limite); simVozPararIA(); resolve(ok && token === simVozToken); } }
-        function fallback(){ if (token !== simVozToken) { terminar(false); return; } if (!ouviuAudio && !resolvido) { simVozFalar(texto, 1.18, token).then(function(ok){ terminar(ok); }); } }
-        var limite = setTimeout(function(){ if (!ouviuAudio) fallback(); else terminar(true); }, 14000);
-        (async function(){
-          try {
-            simVozCtx = simVozCtx || new (window.AudioContext || window.webkitAudioContext)();
-            await simVozCtx.resume();
-            var resp = await fetch(WORKER_URL + "/api/live-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ voiceName: vozSelecionada }) });
-            var dados = await resp.json();
-            if (!dados.token || token !== simVozToken) { clearTimeout(limite); fallback(); return; }
-            var ws = new WebSocket("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=" + encodeURIComponent(dados.token));
-            simVozWs = ws;
-            ws.onopen = function(){ ws.send(JSON.stringify({ setup: {} })); };
-            ws.onmessage = async function(ev){
-              if (token !== simVozToken) return;
-              try {
-                var bruto = ev.data instanceof Blob ? await ev.data.text() : ev.data;
-                var msg = JSON.parse(bruto);
-                if (msg.setupComplete !== undefined) {
-                  ws.send(JSON.stringify({ clientContent: { turns: [{ role: "user", parts: [{ text: "Você é a secretária executiva da VEZQORA numa demonstração. Fale em português brasileiro, com naturalidade, repetindo EXATAMENTE esta frase, sem acrescentar nem tirar nada: \"" + texto + "\"" }] }], turnComplete: true } }));
-                  return;
-                }
-                var partes = (msg.serverContent && msg.serverContent.modelTurn && msg.serverContent.modelTurn.parts) || [];
-                for (var i = 0; i < partes.length; i++) {
-                  var p = partes[i];
-                  if (p.inlineData && p.inlineData.data && simVozCtx) {
-                    ouviuAudio = true;
-                    var f32 = base64ParaFloat32PCM(p.inlineData.data);
-                    if (f32.length) {
-                      if (simVozCtx.state === "suspended") await simVozCtx.resume();
-                      var buf = simVozCtx.createBuffer(1, f32.length, 24000);
-                      buf.getChannelData(0).set(f32);
-                      var src = simVozCtx.createBufferSource(); src.buffer = buf; src.connect(simVozCtx.destination);
-                      var agora = simVozCtx.currentTime;
-                      if (proximoPlay < agora) proximoPlay = agora;
-                      src.start(proximoPlay); proximoPlay += buf.duration;
-                      simVozFontes.push(src);
-                    }
-                  }
-                }
-                if (msg.serverContent && msg.serverContent.turnComplete) {
-                  clearTimeout(limite);
-                  var espera = simVozCtx ? Math.max(0, (proximoPlay - simVozCtx.currentTime) * 1000) + 200 : 0;
-                  setTimeout(function(){ terminar(true); }, espera);
-                }
-              } catch(e){}
-            };
-            ws.onerror = function(){ clearTimeout(limite); fallback(); };
-            ws.onclose = function(){ if (!ouviuAudio) { clearTimeout(limite); fallback(); } };
-          } catch(e){ clearTimeout(limite); fallback(); }
-        })();
+        var resolvido = false;
+        function terminar(ok){ if (!resolvido) { resolvido = true; resolve(ok && token === simVozToken); } }
+        function fallback(){ if (token !== simVozToken) { terminar(false); return; } simVozFalar(texto, 1.18, token).then(function(ok){ terminar(ok); }); }
+        var src = (window.SIM_VOZ_AUDIOS || [])[indice || 0];
+        if (!src) { fallback(); return; }
+        try {
+          if (simVozAudioEl) { simVozAudioEl.pause(); }
+          simVozAudioEl = new Audio(src);
+          simVozAudioEl.onended = function(){ terminar(true); };
+          simVozAudioEl.onerror = function(){ fallback(); };
+          setTimeout(function(){ if (!resolvido && token === simVozToken) { try { simVozAudioEl.pause(); } catch(e){} terminar(true); } }, 12000);
+          var promessa = simVozAudioEl.play();
+          if (promessa && promessa.catch) promessa.catch(function(){ fallback(); });
+        } catch(e){ fallback(); }
       });
     }
     function simVozEsperar(ms, token){ return new Promise(function(r){ setTimeout(function(){ r(token === simVozToken); }, ms); }); }
@@ -1722,7 +1704,15 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
         return;
       }
       var token = ++simVozToken;
-      var c = simVozCenarios[simVozIndice % simVozCenarios.length]; simVozIndice++;
+      /* desbloquear o audio dentro do gesto do clique: fora dele o Android mantem o AudioContext suspenso e a secretaria fica muda */
+      try {
+        simVozCtx = simVozCtx || new (window.AudioContext || window.webkitAudioContext)();
+        simVozCtx.resume();
+        var mudo = simVozCtx.createBuffer(1, 1, 22050);
+        var fonteMuda = simVozCtx.createBufferSource(); fonteMuda.buffer = mudo; fonteMuda.connect(simVozCtx.destination); fonteMuda.start(0);
+      } catch(e){}
+      var indiceCenario = simVozIndice % simVozCenarios.length;
+      var c = simVozCenarios[indiceCenario]; simVozIndice++;
       btn.dataset.rodando = "1"; btn.textContent = "⏹ Parar simulação";
       card.className = "sim-voz-card"; card.innerHTML = ""; passos.innerHTML = "";
       if ("speechSynthesis" in window) { speechSynthesis.cancel(); speechSynthesis.getVoices(); }
@@ -1738,7 +1728,7 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       stage.classList.remove("pensando"); stage.classList.add("falando");
       status.textContent = "🔊 Secretária falando..."; simVozAnimar();
       var p2 = simVozLegenda("Secretária VEZQORA:", c.resposta, token);
-      var f2 = simVozFalarIA(c.resposta, token);
+      var f2 = simVozFalarIA(c.resposta, token, indiceCenario);
       if (!await Promise.all([p2, f2]).then(function(r){ return r[0] && r[1]; })) return;
       simVozPararAnimacao(); stage.classList.remove("falando");
       status.textContent = "✅ Executado sem tocar no teclado";
