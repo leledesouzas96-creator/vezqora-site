@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mini App Moto Elétrica — VEZQORA</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Mini aplicativo demonstrativo VEZQORA para loja de motos elétricas: catálogo de exemplo, atendimento IA 24h, simulação de financiamento e botão WhatsApp configurável."><meta name="theme-color" content="#061a14">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(800px 500px at 85% -10%,#2ee6c855,transparent 60%),radial-gradient(700px 500px at -10% 90%,#8b5cff44,transparent 60%),#04100c;color:#f2fff9;min-height:100dvh}
+.app{max-width:480px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#06231a,#050d18 55%);box-shadow:0 0 80px #2ee6c833;position:relative}
+.top{background:linear-gradient(90deg,#065f46,#7a5200);text-align:center;padding:9px 12px;font-weight:800;font-size:.8rem;color:#ffe9a8}
+header{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}.mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#2ee6c8,#8b5cff,#ffc94d);font-size:1.6rem;font-weight:1000;box-shadow:0 0 36px #2ee6c888;animation:pulse 2s infinite;flex:none}@keyframes pulse{50%{box-shadow:0 0 56px #ffc94daa;transform:scale(1.05)}}
+.logo{font-weight:1000;letter-spacing:.12em;font-size:1.05rem}.tag{color:#bfe8da;font-size:.85rem}.gear{margin-left:auto;background:#ffffff14;border:1px solid #ffffff2e;color:#fff;border-radius:14px;padding:10px 13px;font-size:1.1rem;cursor:pointer}
+main{padding:8px 18px 115px}.screen{display:none;animation:fade .35s}.screen.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:2.15rem;line-height:1.05;margin:14px 0 10px}h2{font-size:1.7rem;line-height:1.12;margin:14px 0 8px}.grad{background:linear-gradient(90deg,#2ee6c8,#ffc94d,#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub,.lead{color:#c4e6da;line-height:1.55}.pill{display:inline-block;border:1px solid #ffffff2e;background:#ffffff10;padding:7px 13px;border-radius:999px;font-weight:800;font-size:.8rem;color:#a7f3d0}
+.btn{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;padding:17px;border-radius:18px;border:0;cursor:pointer;font-weight:950;font-size:1.02rem;background:linear-gradient(135deg,#059669,#2ee6c8);color:#fff;box-shadow:0 16px 40px #05966955;text-decoration:none;margin-top:12px}
+.btn.gold{background:linear-gradient(135deg,#ffc94d,#ff9d4d);color:#2a1800}.btn.ghost{background:#ffffff10;border:1px solid #ffffff33;box-shadow:none}.btn.whats{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 16px 40px #25d36644}
+.hero{font-size:5.2rem;text-align:center;margin:16px 0 2px;filter:drop-shadow(0 18px 30px #2ee6c866);animation:ride 2.4s ease-in-out infinite}@keyframes ride{50%{transform:translateX(10px) translateY(-5px)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.card{background:linear-gradient(180deg,#0a2e22,#0a1226);border:1px solid #ffffff22;border-radius:20px;padding:18px 15px;cursor:pointer;text-align:left;color:#fff;font:inherit}.card .ico{font-size:1.9rem}.card b{display:block;margin:9px 0 5px}.card span{color:#b7dcd0;font-size:.86rem;line-height:1.4}
+.bike{background:linear-gradient(180deg,#0a2e22,#0a1226);border:1px solid #ffffff22;border-radius:24px;padding:20px;margin-top:15px}.bike.hot{border-color:#ffc94d;box-shadow:0 0 34px #ffc94d33}.bike .emo{font-size:3.4rem;text-align:center}.badge{background:#ffc94d;color:#2a1800;font-weight:950;border-radius:999px;padding:4px 10px;font-size:.72rem}.badge.green{background:#2ee6c8;color:#04241c}
+.bike h3{font-size:1.3rem;margin:8px 0 4px}.price{font-size:1.6rem;font-weight:1000;color:#2ee6c8;margin:7px 0}.price small{font-size:.78rem;color:#b7dcd0;font-weight:700}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}.spec{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:10px}.spec b{display:block;color:#ffc94d}.spec span{font-size:.8rem;color:#b7dcd0}
+.chat{background:#081a14;border:1px solid #ffffff22;border-radius:22px;padding:16px;margin-top:16px}.clock{text-align:center;color:#ffc94d;font-weight:950;font-size:1.3rem}.demo{text-align:center;color:#9fd8c6;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:3px 0 12px}
+.msg{max-width:88%;padding:11px 13px;border-radius:17px;margin:9px 0;line-height:1.45;animation:fade .4s}.client{background:#ffffff18;border-bottom-left-radius:5px}.ai{background:linear-gradient(135deg,#059669,#0e7490);margin-left:auto;border-bottom-right-radius:5px}.msg small{display:block;opacity:.8;font-size:.7rem;margin-bottom:2px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick button{background:#ffffff12;border:1px solid #ffffff30;color:#fff;border-radius:999px;padding:10px 13px;font-weight:800;cursor:pointer}
+label{display:block;font-weight:850;margin:16px 0 7px}input,select,textarea{width:100%;padding:15px;border-radius:15px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font:inherit}select option{color:#111}input[type=range]{padding:0;accent-color:#2ee6c8}
+.result{background:linear-gradient(180deg,#0a2e22,#0a1226);border:1px solid #2ee6c866;border-radius:22px;padding:20px;margin-top:18px;text-align:center}.result .big{font-size:2.1rem;font-weight:1000;color:#2ee6c8}.result p{color:#c4e6da;line-height:1.55;margin-top:6px}
+.ok{display:none;background:#2ee6c822;border:1px solid #2ee6c888;color:#bffbef;border-radius:17px;padding:15px;margin-top:16px;font-weight:750;line-height:1.5}.ok.show{display:block}
+.note{color:#9fd8c6;font-size:.86rem;line-height:1.55;margin-top:14px;text-align:center}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(4,20,15,.95);backdrop-filter:blur(16px);border-top:1px solid #ffffff26;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:20}
+nav button{background:none;border:0;color:#9fd8c6;font:inherit;font-size:.7rem;font-weight:850;cursor:pointer;padding:6px 2px;border-radius:13px}nav button .nico{display:block;font-size:1.3rem;margin-bottom:2px}nav button.on{color:#fff;background:#ffffff14}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:96px;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-size:1.8rem;cursor:pointer;box-shadow:0 16px 42px #25d36666;z-index:21;animation:pulse 2s infinite}
+dialog{border:1px solid #ffffff33;background:#0a2018;color:#fff;border-radius:24px;padding:24px;width:min(430px,92vw);margin:auto}dialog::backdrop{background:#000a}dialog h3{font-size:1.35rem;margin-bottom:8px}dialog p{color:#c4e6da;line-height:1.55}
+@media(max-width:360px){h1{font-size:1.85rem}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app">
+<div class="top">⚡ Exemplo demonstrativo • modelos e preços de exemplo • atendimento IA 24h</div>
+<header><div class="mark">⚡</div><div><div class="logo">VOLT MOTOS</div><div class="tag">Loja de exemplo • mini app VEZQORA</div></div><button class="gear" id="gear" aria-label="Configurar WhatsApp da loja">⚙️</button></header>
+<main>
+<section class="screen on" id="s-inicio">
+<span class="pill">🌙 22h14 — cliente querendo moto</span>
+<h1>Ele quer sair de moto elétrica.<br><span class="grad">Sua loja responde na hora.</span></h1>
+<div class="hero">🛵⚡</div>
+<p class="sub">Mini aplicativo da loja: catálogo, atendimento IA 24h que tira dúvida e qualifica, simulação de financiamento e botão direto pro WhatsApp da loja — mesmo com a loja fechada.</p>
+<button class="btn whats" data-whats>💬 Falar no WhatsApp da loja</button>
+<button class="btn gold" data-go="catalogo">🛵 Ver motos do catálogo</button>
+<div class="grid">
+<button class="card" data-go="catalogo"><span class="ico">🛵</span><b>Catálogo</b><span>Modelos, autonomia e preço de exemplo</span></button>
+<button class="card" data-go="simulador"><span class="ico">🧮</span><b>Simular parcela</b><span>Entrada e parcelas na tela, sem compromisso</span></button>
+<button class="card" data-go="atendimento"><span class="ico">🤖</span><b>Atendimento IA 24h</b><span>Autonomia, recarga, test ride e financiamento</span></button>
+<button class="card" data-go="contato"><span class="ico">🏍️</span><b>Test ride</b><span>Cliente agenda pra conhecer a moto</span></button>
+</div>
+<div class="chat"><div class="clock">22h14</div><div class="demo">Demonstração • conversa de exemplo</div><div id="chatBox"></div>
+<div class="quick"><button data-ask="autonomia">🔋 Roda quantos km?</button><button data-ask="parcela">💰 Dá pra parcelar?</button><button data-ask="testride">🏍️ Quero test ride</button></div></div>
+<p class="note">Toque numa pergunta e veja a IA atendendo aqui no mini app 👆</p>
+</section>
+
+<section class="screen" id="s-catalogo">
+<span class="pill">🛵 Catálogo • modelos e preços de exemplo</span>
+<h2>Escolha sua <span class="grad">moto elétrica</span></h2>
+<p class="lead">Na versão real da loja, entram os modelos, preços e estoque verdadeiros, autorizados pelo dono. Aqui é demonstração.</p>
+<div id="bikes"></div>
+<p class="note">Preços, autonomia e especificações acima são de exemplo. Condições reais só a loja confirma.</p>
+</section>
+
+<section class="screen" id="s-simulador">
+<span class="pill">🧮 Simulação • sem compromisso</span>
+<h2>Quanto fica <span class="grad">a parcela?</span></h2>
+<p class="lead">Mexa nos valores e veja na hora. É só uma simulação com taxa de exemplo — não é proposta nem promessa de aprovação.</p>
+<label>Modelo (preço de exemplo)</label>
+<select id="simModelo"></select>
+<label>Entrada: <span id="entradaLbl"></span></label>
+<input type="range" id="simEntrada" min="0" max="15000" step="250" value="2000">
+<label>Número de parcelas</label>
+<select id="simParcelas"><option>12</option><option>24</option><option selected>36</option><option>48</option></select>
+<label>Taxa de juros de exemplo (% ao mês)</label>
+<input type="range" id="simTaxa" min="0" max="4" step="0.1" value="1.8">
+<p class="note" id="taxaLbl"></p>
+<div class="result"><div>Parcela estimada</div><div class="big" id="simParcela">—</div><p id="simDetalhe"></p></div>
+<button class="btn whats" id="simWhats">💬 Enviar essa simulação pra loja</button>
+<p class="note">Aprovação, taxa e condições reais dependem da loja e da financeira, com análise de crédito. Nada aqui garante financiamento.</p>
+</section>
+
+<section class="screen" id="s-atendimento">
+<span class="pill">🤖 Alto atendimento • IA 24h</span>
+<h2>Dúvida respondida <span class="grad">na hora</span></h2>
+<p class="lead">A IA atende com as regras da loja: apresenta modelos autorizados, explica recarga e autonomia de exemplo, ajuda a simular e agenda test ride. Preço final, estoque e aprovação ela não inventa — chama a loja.</p>
+<div class="grid">
+<div class="card"><span class="ico">🔋</span><b>Autonomia e recarga</b><span>Explica como carrega e quanto roda, sem promessa</span></div>
+<div class="card"><span class="ico">🧮</span><b>Simulação guiada</b><span>Entrada e parcela antes de falar com vendedor</span></div>
+<div class="card"><span class="ico">🏍️</span><b>Test ride</b><span>Agenda dia e horário e lembra o cliente</span></div>
+<div class="card"><span class="ico">🔁</span><b>Follow-up</b><span>Retoma quem simulou e não fechou, com permissão</span></div>
+<div class="card"><span class="ico">🛠️</span><b>Pós-venda</b><span>Revisão, garantia e suporte pelo canal</span></div>
+<div class="card"><span class="ico">📊</span><b>Painel do dono</b><span>Resumo: simulações, test rides e conversas</span></div>
+</div>
+<div class="chat"><div class="demo">Demonstração • toque e veja a IA responder</div><div id="chatBox2"></div>
+<div class="quick"><button data-ask2="cnh">🪪 Precisa de CNH?</button><button data-ask2="recarga">🔌 Carrega em casa?</button><button data-ask2="troca">🔁 Aceita minha moto na troca?</button><button data-ask2="garantia">🛡️ Tem garantia?</button></div></div>
+<button class="btn whats" data-whats>💬 Quero esse atendimento na minha loja</button>
+</section>
+
+<section class="screen" id="s-contato">
+<span class="pill">🏍️ Test ride • demonstração</span>
+<h2>Agende pra <span class="grad">conhecer a moto</span></h2>
+<p class="lead">Na versão real, o pedido cai no WhatsApp/e-mail da loja na hora e a IA confirma e lembra o cliente.</p>
+<form id="demoForm">
+<label>Seu nome</label><input id="fNome" placeholder="Ex.: Carlos Silva" autocomplete="name">
+<label>Modelo de interesse</label><select id="fModelo"></select>
+<label>Melhor dia</label><select id="fDia"><option>Amanhã</option><option>Hoje ainda</option><option>Sábado</option><option>Só quero informações primeiro</option></select>
+<button class="btn gold" type="submit">🏍️ Pedir test ride</button>
+</form>
+<div class="ok" id="formOk"></div>
+<button class="btn whats" data-whats>💬 Ou chamar direto no WhatsApp</button>
+<button class="btn ghost" id="configBtn">⚙️ Configurar o número do WhatsApp</button>
+<p class="note" id="whatsStatus"></p>
+<p class="note">Mini app demonstrativo criado pela VEZQORA • Leandro Santana, CEO • Novo Hamburgo/RS. Neste exemplo nada é enviado de verdade e o WhatsApp é um número fictício configurável.</p>
+</section>
+</main>
+<button class="fab" data-whats aria-label="Falar no WhatsApp da loja">💬</button>
+<nav id="nav">
+<button data-go="inicio" class="on"><span class="nico">🏠</span>Início</button>
+<button data-go="catalogo"><span class="nico">🛵</span>Catálogo</button>
+<button data-go="simulador"><span class="nico">🧮</span>Simular</button>
+<button data-go="atendimento"><span class="nico">🤖</span>IA 24h</button>
+<button data-go="contato"><span class="nico">🏍️</span>Test ride</button>
+</nav>
+</div>
+<dialog id="cfg">
+<h3>⚙️ WhatsApp da loja</h3>
+<p>Digite o número que vai receber as mensagens do mini app, com DDD. Fica salvo só neste aparelho. Exemplo fictício: 51 99999-0000.</p>
+<label>Número com DDD</label><input id="cfgNum" inputmode="tel" placeholder="51 99999-0000">
+<label>Mensagem que já vem escrita</label><textarea id="cfgMsg" rows="3"></textarea>
+<button class="btn whats" id="cfgSave">✅ Salvar e testar o botão</button>
+<button class="btn ghost" id="cfgClose">Fechar</button>
+</dialog>
+<script>
+// ===== WhatsApp configurável (placeholder fictício) =====
+// Troque WHATS_PADRAO pelo número da loja, use ?whats=5551XXXXXXXXX no link,
+// ou toque na engrenagem ⚙️. Número abaixo é FICTÍCIO de exemplo.
+const WHATS_PADRAO="5551999990000";
+const MSG_PADRAO="Olá! Vi o mini app de motos elétricas e quero saber mais sobre os modelos. ";
+const qs=new URLSearchParams(location.search);
+let whats=(qs.get("whats")||localStorage.getItem("vezqora_moto_whats")||WHATS_PADRAO).replace(/\D/g,"");
+let whatsMsg=localStorage.getItem("vezqora_moto_whats_msg")||MSG_PADRAO;
+function whatsLink(msg){return "https://wa.me/"+whats+"?text="+encodeURIComponent(msg||whatsMsg)}
+function refreshWhats(){document.getElementById("whatsStatus").textContent="Botão de WhatsApp apontando para: +"+whats+(whats===WHATS_PADRAO?" (número fictício de exemplo — configure o da loja na engrenagem ⚙️)":" (número configurado neste aparelho)")}
+document.querySelectorAll("[data-whats]").forEach(b=>b.onclick=()=>window.open(whatsLink(),"_blank"));
+refreshWhats();
+const dlg=document.getElementById("cfg");
+function openCfg(){document.getElementById("cfgNum").value=whats.replace(/^55/,"");document.getElementById("cfgMsg").value=whatsMsg;dlg.showModal()}
+document.getElementById("gear").onclick=openCfg;
+document.getElementById("configBtn").onclick=openCfg;
+document.getElementById("cfgClose").onclick=()=>dlg.close();
+document.getElementById("cfgSave").onclick=()=>{let n=document.getElementById("cfgNum").value.replace(/\D/g,"");if(n.length<10){alert("Digite o número com DDD, ex.: 51 99999-0000");return}if(!n.startsWith("55"))n="55"+n;whats=n;whatsMsg=document.getElementById("cfgMsg").value||MSG_PADRAO;localStorage.setItem("vezqora_moto_whats",whats);localStorage.setItem("vezqora_moto_whats_msg",whatsMsg);refreshWhats();dlg.close();window.open(whatsLink(),"_blank")};
+// Navegação
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+// Catálogo de exemplo (fictício)
+const MOTOS=[
+{nome:"Volt City 1000",emo:"🛵",preco:8990,autonomia:"até 60 km*",velocidade:"45 km/h*",recarga:"4 a 6h na tomada*",uso:"Cidade e trajetos curtos",badge:"ENTRADA"},
+{nome:"Volt Pro 3000",emo:"🏍️",preco:16990,autonomia:"até 110 km*",velocidade:"90 km/h*",recarga:"3 a 5h*",uso:"Trabalho e dia a dia",badge:"MAIS PROCURADA",hot:true},
+{nome:"Volt Cargo",emo:"📦",preco:19990,autonomia:"até 130 km*",velocidade:"80 km/h*",recarga:"4 a 6h*",uso:"Entregas e baú grande",badge:"TRABALHO"}];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const brl2=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+document.getElementById("bikes").innerHTML=MOTOS.map((m,i)=>
+'<div class="bike'+(m.hot?" hot":"")+'"><span class="badge'+(m.hot?"":" green")+'">'+m.badge+" • EXEMPLO</span>"+
+'<div class="emo">'+m.emo+"⚡</div><h3>"+m.nome+"</h3><p class='lead'>"+m.uso+"</p>"+
+'<div class="price">'+brl(m.preco)+' <small>preço de exemplo</small></div>'+
+'<div class="specs"><div class="spec"><b>'+m.autonomia+"</b><span>autonomia*</span></div>"+
+'<div class="spec"><b>'+m.velocidade+"</b><span>velocidade máx.*</span></div>"+
+'<div class="spec"><b>'+m.recarga+"</b><span>recarga*</span></div>"+
+'<div class="spec"><b>Elétrica</b><span>sem gasolina</span></div></div>'+
+'<button class="btn gold" data-sim="'+i+'">🧮 Simular parcela desta</button>'+
+'<button class="btn whats" data-bike="'+i+'">💬 Perguntar desta no WhatsApp</button></div>').join("")+
+'<p class="note">* Valores de exemplo desta demonstração. Autonomia real varia com peso, trajeto e uso; a loja confirma as especificações do modelo real.</p>';
+document.querySelectorAll("[data-bike]").forEach(b=>b.onclick=()=>{const m=MOTOS[+b.dataset.bike];window.open(whatsLink("Olá! Vi a "+m.nome+" ("+brl(m.preco)+" de exemplo) no mini app e quero saber as condições reais e agendar um test ride."),"_blank")});
+document.querySelectorAll("[data-sim]").forEach(b=>b.onclick=()=>{document.getElementById("simModelo").value=b.dataset.sim;calc();go("simulador")});
+// Simulador de financiamento (simulação, sem promessa)
+const simModelo=document.getElementById("simModelo");
+simModelo.innerHTML=MOTOS.map((m,i)=>'<option value="'+i+'">'+m.nome+" — "+brl(m.preco)+" (exemplo)</option>").join("");
+document.getElementById("fModelo").innerHTML=MOTOS.map(m=>"<option>"+m.nome+"</option>").join("")+"<option>Ainda não sei, quero ajuda da IA</option>";
+function calc(){
+ const m=MOTOS[+simModelo.value],entrada=+document.getElementById("simEntrada").value,
+ n=+document.getElementById("simParcelas").value,taxa=+document.getElementById("simTaxa").value/100;
+ document.getElementById("entradaLbl").textContent=brl(entrada);
+ document.getElementById("taxaLbl").textContent="Taxa de exemplo: "+(taxa*100).toFixed(1).replace(".",",")+"% ao mês (a real é da financeira)";
+ const financed=Math.max(m.preco-entrada,0);
+ const pmt=financed===0?0:(taxa===0?financed/n:financed*taxa/(1-Math.pow(1+taxa,-n)));
+ document.getElementById("simParcela").textContent=n+"x de "+brl2(pmt);
+ document.getElementById("simDetalhe").innerHTML=m.nome+" (exemplo "+brl(m.preco)+") • entrada "+brl(entrada)+" • financiado "+brl(financed)+"<br><small>Simulação ilustrativa, sem promessa de aprovação. Condições reais: loja e financeira, com análise de crédito.</small>";
+ return {m,entrada,n,pmt};
+}
+["simModelo","simEntrada","simParcelas","simTaxa"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+calc();
+document.getElementById("simWhats").onclick=()=>{const s=calc();window.open(whatsLink("Olá! Simulei no mini app: "+s.m.nome+", entrada de "+brl(s.entrada)+" e "+s.n+"x de "+brl2(s.pmt)+" (simulação de exemplo). Quero saber as condições reais."),"_blank")};
+// Chat IA demonstrativo
+function bubble(box,who,text){const d=document.createElement("div");d.className="msg "+who;d.innerHTML="<small>"+(who==="ai"?"🤖 IA da loja • agora":"Cliente • 22h14")+"</small>"+text;box.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+const chatBox=document.getElementById("chatBox");
+[["client","Oi! A loja tá fechada, mas quero uma moto elétrica pra trabalhar 😅"],["ai","Atendo 24h por aqui! ⚡ Me conta quantos km você roda por dia que eu te mostro o modelo certo do catálogo e já simulo a parcela."]].forEach((m,i)=>setTimeout(()=>bubble(chatBox,m[0],m[1]),600+i*1100));
+const respostas={
+autonomia:["🔋 Roda quantos km?","Depende do modelo e do uso: no catálogo de exemplo, de até 60 km a até 130 km por carga. Me diz teu trajeto diário que eu indico o modelo — a loja confirma a autonomia real dele."],
+parcela:["💰 Dá pra parcelar?","Dá pra simular aqui no mini app 🧮: escolha o modelo, a entrada e as parcelas. É simulação sem compromisso; aprovação e taxa reais são da loja/financeira, sem promessa."],
+testride:["🏍️ Quero test ride","Boa! Toque em 🏍️ Test ride aqui embaixo, escolha o modelo e o dia — eu deixo agendado e te lembro antes. Sem compromisso. ✅"]};
+document.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{const r=respostas[b.dataset.ask];bubble(chatBox,"client",r[0]);setTimeout(()=>bubble(chatBox,"ai",r[1]),800)});
+const chatBox2=document.getElementById("chatBox2");
+bubble(chatBox2,"ai","Oi! Sou a IA da loja ⚡ Pergunta de autonomia, recarga, troca ou garantia? Toca numa pergunta aqui embaixo.");
+const respostas2={
+cnh:["🪪 Precisa de CNH?","Depende da potência e da categoria do modelo e da regra vigente — não vou te passar informação errada. A loja confirma certinho pro modelo que você escolher, antes de fechar."],
+recarga:["🔌 Carrega em casa?","Nos modelos de exemplo, a recarga é na tomada comum, de 3 a 6 horas conforme o modelo. A loja confirma o carregador e o tempo real do modelo escolhido."],
+troca:["🔁 Aceita minha moto na troca?","Posso registrar os dados da tua moto atual pra loja avaliar. O valor da troca só a loja confirma depois de ver a moto — sem promessa por aqui."],
+garantia:["🛡️ Tem garantia?","Garantia e revisões são conforme a loja e o fabricante do modelo real. Eu te passo as condições que a loja autorizar, sem inventar prazo."]};
+document.querySelectorAll("[data-ask2]").forEach(b=>b.onclick=()=>{const r=respostas2[b.dataset.ask2];bubble(chatBox2,"client",r[0]);setTimeout(()=>bubble(chatBox2,"ai",r[1]),800)});
+// Formulário demonstrativo (não envia nada)
+document.getElementById("demoForm").onsubmit=e=>{e.preventDefault();const nome=document.getElementById("fNome").value.trim()||"você";const mod=document.getElementById("fModelo").value;const dia=document.getElementById("fDia").value;const ok=document.getElementById("formOk");ok.innerHTML="✅ <b>Test ride anotado, "+nome+"!</b> Modelo: <b>"+mod+"</b> • "+dia+".<br><small>Demonstração: nada foi enviado de verdade nesta tela. Na versão real da loja, o pedido chega na hora no WhatsApp e a IA confirma e lembra você.</small>";ok.classList.add("show");ok.scrollIntoView({behavior:"smooth"})};
+</script></body></html>
