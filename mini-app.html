@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VEZQORA Mini App — sua empresa atendendo 24h</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Mini aplicativo VEZQORA, exemplo demonstrativo: atendimento 24h, agendamento, planos e botão de WhatsApp configurável da empresa."><meta name="theme-color" content="#12082e">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(800px 500px at 85% -10%,#8b5cff55,transparent 60%),radial-gradient(700px 500px at -10% 90%,#ff4fa344,transparent 60%),#060614;color:#f7f3ff;min-height:100dvh}
+.app{max-width:480px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#12082e,#08081c 45%);box-shadow:0 0 80px #8b5cff33;position:relative}
+.top{background:linear-gradient(90deg,#3b1d7a,#8a1c5a,#7a5200);text-align:center;padding:9px 12px;font-weight:800;font-size:.8rem;color:#ffe9a8}
+header{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}.mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cff,#ff4fa3,#ffc94d);font-size:1.7rem;font-weight:1000;box-shadow:0 0 36px #ff4fa388;animation:pulse 2s infinite;flex:none}@keyframes pulse{50%{box-shadow:0 0 56px #ffc94daa;transform:scale(1.05)}}
+.logo{font-weight:1000;letter-spacing:.16em;font-size:1.15rem}.tag{color:#c9c3ea;font-size:.85rem}.gear{margin-left:auto;background:#ffffff14;border:1px solid #ffffff2e;color:#fff;border-radius:14px;padding:10px 13px;font-size:1.1rem;cursor:pointer}
+main{flex:1;padding:8px 18px 110px;overflow:hidden}.screen{display:none;animation:fade .35s}.screen.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:2.15rem;line-height:1.05;margin:14px 0 10px}h1 .grad,h2 .grad{background:linear-gradient(90deg,#ffc94d,#ff4fa3,#8b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}h2{font-size:1.7rem;line-height:1.12;margin:14px 0 8px}.sub,.lead{color:#c9c3ea;line-height:1.55}
+.pill{display:inline-block;border:1px solid #ffffff2e;background:#ffffff10;padding:7px 13px;border-radius:999px;font-weight:800;font-size:.8rem;color:#ffe9a8}
+.btn{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;padding:17px;border-radius:18px;border:0;cursor:pointer;font-weight:950;font-size:1.02rem;background:linear-gradient(135deg,#8b5cff,#ff4fa3);color:#fff;box-shadow:0 16px 40px #8b5cff55;text-decoration:none;margin-top:12px}
+.btn.gold{background:linear-gradient(135deg,#ffc94d,#ff9d4d);color:#2a1800}.btn.ghost{background:#ffffff10;border:1px solid #ffffff33;box-shadow:none}
+.btn.whats{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 16px 40px #25d36644;font-size:1.08rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.card{background:linear-gradient(180deg,#1a1540,#0d0d24);border:1px solid #ffffff22;border-radius:20px;padding:18px 15px;cursor:pointer;text-align:left;color:#fff;font:inherit}.card:active{transform:scale(.98)}.card .ico{font-size:1.9rem}.card b{display:block;margin:9px 0 5px;font-size:1rem}.card span{color:#bdb4e6;font-size:.86rem;line-height:1.4}
+.chat{background:#0d0d24;border:1px solid #ffffff22;border-radius:22px;padding:16px;margin-top:16px}.clock{text-align:center;color:#ffc94d;font-weight:950;font-size:1.3rem}.demo{text-align:center;color:#a99fd0;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:3px 0 12px}
+.msg{max-width:88%;padding:11px 13px;border-radius:17px;margin:9px 0;line-height:1.45;animation:fade .4s}.client{background:#ffffff18;border-bottom-left-radius:5px}.ai{background:linear-gradient(135deg,#8b5cff,#ff4fa3);margin-left:auto;border-bottom-right-radius:5px}.msg small{display:block;opacity:.78;font-size:.7rem;margin-bottom:2px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick button{background:#ffffff12;border:1px solid #ffffff30;color:#fff;border-radius:999px;padding:10px 13px;font-weight:800;cursor:pointer}
+label{display:block;font-weight:850;margin:16px 0 7px}input,select,textarea{width:100%;padding:15px;border-radius:15px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font:inherit}select option{color:#111}textarea{min-height:84px;resize:vertical}
+.ok{display:none;background:#2ee6c822;border:1px solid #2ee6c888;color:#bffbef;border-radius:17px;padding:15px;margin-top:16px;font-weight:750;line-height:1.5}.ok.show{display:block}
+.plan{background:linear-gradient(180deg,#1a1540,#0d0d24);border:1px solid #ffffff22;border-radius:21px;padding:19px;margin-top:13px}.plan.hot{border-color:#ffc94d;box-shadow:0 0 34px #ffc94d33}.plan b{font-size:1.08rem}.price{font-size:1.55rem;font-weight:1000;color:#ffc94d;margin:7px 0}.plan p{color:#c9c3ea;line-height:1.5;font-size:.93rem}.badge{background:#ffc94d;color:#2a1800;font-weight:950;border-radius:999px;padding:4px 10px;font-size:.72rem}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}.agent{background:#ffffff0d;border:1px solid #ffffff20;border-radius:18px;padding:15px}.agent .ico{font-size:1.6rem}.agent b{display:block;margin:6px 0 3px}.agent span{color:#bdb4e6;font-size:.84rem;line-height:1.4}.bar{height:7px;background:#ffffff1c;border-radius:99px;margin-top:11px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cff,#ff4fa3,#ffc94d);border-radius:99px;transition:width 1.4s}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,8,32,.94);backdrop-filter:blur(16px);border-top:1px solid #ffffff26;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:20}
+nav button{background:none;border:0;color:#a99fd0;font:inherit;font-size:.72rem;font-weight:850;cursor:pointer;padding:6px 2px;border-radius:13px}nav button .nico{display:block;font-size:1.35rem;margin-bottom:2px}nav button.on{color:#fff;background:#ffffff14}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:96px;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-size:1.8rem;cursor:pointer;box-shadow:0 16px 42px #25d36666;z-index:21;animation:pulse 2s infinite}
+dialog{border:1px solid #ffffff33;background:#141032;color:#fff;border-radius:24px;padding:24px;width:min(430px,92vw);margin:auto}dialog::backdrop{background:#000a}dialog h3{font-size:1.35rem;margin-bottom:8px}dialog p{color:#c9c3ea;line-height:1.55}
+.note{color:#a99fd0;font-size:.86rem;line-height:1.55;margin-top:14px;text-align:center}
+@media(max-width:360px){h1{font-size:1.85rem}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app">
+<div class="top">✨ Exemplo demonstrativo • dados de exemplo • prévia grátis antes de contratar</div>
+<header><div class="mark">V</div><div><div class="logo">VEZQORA</div><div class="tag">Inovação e solução • Novo Hamburgo/RS</div></div><button class="gear" id="gear" aria-label="Configurar WhatsApp da empresa">⚙️</button></header>
+<main>
+<!-- INÍCIO -->
+<section class="screen on" id="s-inicio">
+<span class="pill">🌙 23h47 — seu cliente chama</span>
+<h1>Ele chama.<br><span class="grad">Sua empresa responde na hora.</span></h1>
+<p class="sub">Mini aplicativo da sua empresa: atendimento 24h, agendamento, catálogo e botão direto pro WhatsApp — do jeito que o cliente quer, sem ele esperar você acordar.</p>
+<button class="btn whats" data-whats>💬 Falar no WhatsApp da empresa</button>
+<button class="btn gold" data-go="agendar">🎁 Pedir prévia gratuita</button>
+<div class="grid">
+<button class="card" data-go="funcoes"><span class="ico">🤖</span><b>Atendimento 24h</b><span>IA responde com as regras da sua empresa</span></button>
+<button class="card" data-go="agendar"><span class="ico">📅</span><b>Agendamento</b><span>Cliente marca dia e horário sozinho</span></button>
+<button class="card" data-go="funcoes"><span class="ico">🎙️</span><b>Voz em tempo real</b><span>Cliente fala, a IA escuta e responde</span></button>
+<button class="card" data-go="planos"><span class="ico">💎</span><b>Planos</b><span>Comece pelo Cliente Fundador</span></button>
+</div>
+<div class="chat"><div class="clock">23h47</div><div class="demo">Demonstração • conversa de exemplo</div><div id="chatBox"></div>
+<div class="quick"><button data-ask="preco">💰 Quanto custa?</button><button data-ask="horario">🕐 Tem horário amanhã?</button><button data-ask="previa">🎁 Quero a prévia grátis</button></div></div>
+<p class="note">Toque numa pergunta e veja a IA responder aqui no mini app 👆</p>
+</section>
+<!-- FUNÇÕES -->
+<section class="screen" id="s-funcoes">
+<span class="pill">🚀 O que o mini app faz</span>
+<h2>Funções que <span class="grad">vendem por você</span></h2>
+<p class="lead">Site, app, sistema, automação e agentes de IA sob medida — a VEZQORA indica a melhor solução pro seu ramo.</p>
+<div class="grid">
+<div class="card"><span class="ico">🤖</span><b>Agente 24h</b><span>Responde, qualifica e chama você quando precisa</span></div>
+<div class="card"><span class="ico">📅</span><b>Agenda cheia</b><span>Marca, confirma e lembra o cliente</span></div>
+<div class="card"><span class="ico">🛍️</span><b>Catálogo e pedidos</b><span>Produtos, serviços e preços autorizados por você</span></div>
+<div class="card"><span class="ico">💬</span><b>Botão WhatsApp</b><span>Um toque e o cliente cai no seu WhatsApp</span></div>
+<div class="card"><span class="ico">🎙️</span><b>Voz ao vivo</b><span>Conversa falando, com legenda na tela</span></div>
+<div class="card"><span class="ico">📊</span><b>Painel do gestor</b><span>Resumo do dia: atendimentos e agendamentos</span></div>
+</div>
+<h2 style="margin-top:30px">Equipe de <span class="grad">6 agentes</span></h2>
+<p class="lead">Demonstração • cada agente na sua tarefa, trabalhando ao mesmo tempo.</p>
+<div class="team" id="team"></div>
+<button class="btn" id="workBtn">▶ Colocar equipe para trabalhar</button>
+<button class="btn whats" data-whats>💬 Quero isso na minha empresa</button>
+</section>
+<!-- AGENDAR -->
+<section class="screen" id="s-agendar">
+<span class="pill">🎁 Prévia gratuita • sem compromisso</span>
+<h2>Peça sua <span class="grad">prévia grátis</span></h2>
+<p class="lead">Conte o ramo e o problema. A IA monta a prévia, o Leandro revisa e corrige antes de enviar — você testa antes de decidir.</p>
+<form id="demoForm">
+<label>Seu nome</label><input id="fNome" placeholder="Ex.: Maria Silva" autocomplete="name">
+<label>Empresa e ramo</label><input id="fEmpresa" placeholder="Ex.: Academia Força Viva">
+<label>O que mais te toma tempo hoje?</label><textarea id="fProblema" placeholder="Ex.: perco interessados à noite, sem tempo de responder"></textarea>
+<label>Melhor dia pra conversar</label><select id="fDia"><option>Amanhã</option><option>Hoje ainda</option><option>Esta semana</option><option>Só quero ver a prévia primeiro</option></select>
+<button class="btn gold" type="submit">✨ Montar minha prévia gratuita</button>
+</form>
+<div class="ok" id="formOk"></div>
+<button class="btn whats" data-whats>💬 Ou chamar direto no WhatsApp</button>
+<p class="note">Neste exemplo nada é enviado de verdade. Na versão da sua empresa, o pedido cai no seu WhatsApp/e-mail na hora.</p>
+</section>
+<!-- PLANOS -->
+<section class="screen" id="s-planos">
+<span class="pill">💎 Investimento</span>
+<h2>Primeiro testa.<br><span class="grad">Depois escolhe.</span></h2>
+<p class="lead">Prévia gratuita antes de investir. Pix com QR Code ou cartão parcelado na implantação.</p>
+<div class="plan hot"><span class="badge">⭐ PRIMEIROS 3 CLIENTES</span><br><b>Cliente Fundador</b><div class="price">R$ 497 + R$ 297/mês</div><p>Nos 3 primeiros meses. Agente personalizado, agendamento ou captação, ajustes iniciais e suporte.</p></div>
+<div class="plan"><b>Essencial</b><div class="price">R$ 997 + R$ 497/mês</div><p>Pra começar a atender e vender 24h com as regras da sua empresa.</p></div>
+<div class="plan"><b>Crescimento</b><div class="price">R$ 1.497 + R$ 797/mês</div><p>Mais canais, mais automação e painel do gestor.</p></div>
+<div class="plan"><b>Premium</b><div class="price">R$ 2.497 + R$ 1.297/mês</div><p>Equipe completa de agentes e solução sob medida.</p></div>
+<button class="btn gold" data-go="agendar">🎁 Começar pela prévia gratuita</button>
+<p class="note">Escopo, prazo e condições confirmados depois da prévia, sem surpresa.</p>
+</section>
+<!-- CONTATO -->
+<section class="screen" id="s-contato">
+<span class="pill">📍 Novo Hamburgo/RS</span>
+<h2>Fale com a <span class="grad">VEZQORA</span></h2>
+<p class="lead">Leandro Santana, CEO. Inovação e solução pra sua empresa atender e vender 24h.</p>
+<button class="btn whats" data-whats>💬 WhatsApp da empresa</button>
+<a class="btn" href="https://leledesouzas96-creator.github.io/vezqora-site/#pedir-previa">🌐 Pedir prévia pelo site</a>
+<a class="btn ghost" href="https://leledesouzas96-creator.github.io/vezqora-site/#consultoria">🎙️ Testar a IA por voz no site</a>
+<button class="btn ghost" id="configBtn">⚙️ Configurar o número do WhatsApp</button>
+<p class="note" id="whatsStatus"></p>
+<p class="note">O botão de WhatsApp usa o número que a empresa configurar aqui — neste exemplo é um número fictício, pra você ver como fica no mini app do cliente.</p>
+</section>
+</main>
+<button class="fab" data-whats aria-label="Falar no WhatsApp da empresa">💬</button>
+<nav id="nav">
+<button data-go="inicio" class="on"><span class="nico">🏠</span>Início</button>
+<button data-go="funcoes"><span class="nico">🚀</span>Funções</button>
+<button data-go="agendar"><span class="nico">🎁</span>Prévia</button>
+<button data-go="planos"><span class="nico">💎</span>Planos</button>
+<button data-go="contato"><span class="nico">💬</span>Contato</button>
+</nav>
+</div>
+<dialog id="cfg">
+<h3>⚙️ WhatsApp da empresa</h3>
+<p>Digite o número que vai receber as mensagens do mini app, com DDD. Fica salvo só neste aparelho. Exemplo fictício: 51 99999-0000.</p>
+<label>Número com DDD</label><input id="cfgNum" inputmode="tel" placeholder="51 99999-0000">
+<label>Mensagem que já vem escrita</label><textarea id="cfgMsg"></textarea>
+<button class="btn whats" id="cfgSave">✅ Salvar e testar o botão</button>
+<button class="btn ghost" id="cfgClose">Fechar</button>
+</dialog>
+<script>
+// ===== Configuração do WhatsApp (placeholder configurável) =====
+// Troque aqui pelo número da empresa, ou use ?whats=5551999990000 no link,
+// ou toque na engrenagem ⚙️ dentro do mini app. Número abaixo é FICTÍCIO de exemplo.
+const WHATS_PADRAO="5551999990000";
+const MSG_PADRAO="Olá! Vi o mini aplicativo da VEZQORA e quero minha prévia gratuita. Minha empresa é do ramo de: ";
+const qs=new URLSearchParams(location.search);
+let whats=(qs.get("whats")||localStorage.getItem("vezqora_whats")||WHATS_PADRAO).replace(/\D/g,"");
+let whatsMsg=localStorage.getItem("vezqora_whats_msg")||MSG_PADRAO;
+function whatsLink(){return "https://wa.me/"+whats+"?text="+encodeURIComponent(whatsMsg)}
+function refreshWhats(){document.getElementById("whatsStatus").textContent="Botão de WhatsApp apontando para: +"+whats+(whats===WHATS_PADRAO?" (número fictício de exemplo — configure o da empresa na engrenagem ⚙️)":" (número configurado neste aparelho)")}
+document.querySelectorAll("[data-whats]").forEach(b=>b.onclick=()=>window.open(whatsLink(),"_blank"));
+refreshWhats();
+// Configuração
+const dlg=document.getElementById("cfg");
+function openCfg(){document.getElementById("cfgNum").value=whats.replace(/^55/,"");document.getElementById("cfgMsg").value=whatsMsg;dlg.showModal()}
+document.getElementById("gear").onclick=openCfg;
+document.getElementById("configBtn").onclick=openCfg;
+document.getElementById("cfgClose").onclick=()=>dlg.close();
+document.getElementById("cfgSave").onclick=()=>{let n=document.getElementById("cfgNum").value.replace(/\D/g,"");if(n.length<10){alert("Digite o número com DDD, ex.: 51 99999-0000");return}if(!n.startsWith("55"))n="55"+n;whats=n;whatsMsg=document.getElementById("cfgMsg").value||MSG_PADRAO;localStorage.setItem("vezqora_whats",whats);localStorage.setItem("vezqora_whats_msg",whatsMsg);refreshWhats();dlg.close();window.open(whatsLink(),"_blank")};
+// Navegação do mini app
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+// Chat demonstrativo
+const chatBox=document.getElementById("chatBox");
+function bubble(who,text){const d=document.createElement("div");d.className="msg "+who;d.innerHTML="<small>"+(who==="ai"?"🤖 VEZQORA IA • agora":"Cliente • 23h47")+"</small>"+text;chatBox.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+const roteiro=[["client","Oi! Vocês atendem a essa hora? Queria saber os planos 😅"],["ai","Atendemos sim, 24h! 💜 Me conta seu objetivo que eu te mostro a melhor opção e já deixo sua aula experimental agendada."]];
+roteiro.forEach((m,i)=>setTimeout(()=>bubble(m[0],m[1]),600+i*1100));
+const respostas={preco:["💰 Quanto custa?","Você testa primeiro: a prévia é gratuita. Pra começar, o Cliente Fundador é R$ 497 + R$ 297/mês nos 3 primeiros meses, sem surpresa. Quer que eu monte sua prévia?"],horario:["🕐 Tem horário amanhã?","Tem sim! Posso reservar amanhã às 19h pra você conhecer, sem compromisso. Confirmo aqui e te lembro antes. ✅"],previa:["🎁 Quero a prévia grátis","Perfeito! Toque em 🎁 Prévia aqui embaixo, conte seu ramo e o problema — a IA monta e o Leandro revisa antes de te enviar."]};
+document.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{const r=respostas[b.dataset.ask];bubble("client",r[0]);setTimeout(()=>bubble("ai",r[1]),800)});
+// Equipe de agentes
+const agentes=[["🧭","Gestor","Organiza o dia e te manda o resumo"],["💬","SAC 24h","Atende cliente a qualquer hora"],["📈","Analista","Mostra o que está vendendo"],["📣","Anúncios","Cuida das campanhas"],["🎨","Criativo","Artes e textos que chamam"],["🎯","ADS","Mira no cliente certo"]];
+document.getElementById("team").innerHTML=agentes.map(a=>'<div class="agent"><span class="ico">'+a[0]+'</span><b>'+a[1]+'</b><span>'+a[2]+'</span><div class="bar"><i></i></div></div>').join("");
+document.getElementById("workBtn").onclick=e=>{document.querySelectorAll(".bar i").forEach((bar,i)=>setTimeout(()=>bar.style.width=(72+((i*7)%27))+"%",i*260));e.target.textContent="✅ Equipe trabalhando (demonstração)"};
+// Formulário demonstrativo (não envia nada)
+document.getElementById("demoForm").onsubmit=e=>{e.preventDefault();const nome=document.getElementById("fNome").value.trim()||"você";const emp=document.getElementById("fEmpresa").value.trim();const ok=document.getElementById("formOk");ok.innerHTML="✅ <b>Prévia a caminho, "+nome+"!</b>"+(emp?" Vamos montar a prévia da <b>"+emp+"</b>.":"")+"<br><small>Demonstração: nada foi enviado de verdade nesta tela. Na versão real, o pedido chega na hora e o Leandro revisa a prévia antes de enviar.</small>";ok.classList.add("show");ok.scrollIntoView({behavior:"smooth"})};
+</script></body></html>
