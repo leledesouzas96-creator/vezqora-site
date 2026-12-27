@@ -1,0 +1,26 @@
+{
+ "name": "VEZQORA Mini App",
+ "short_name": "VEZQORA",
+ "description": "Mini aplicativo VEZQORA: atendimento 24h, agendamento e planos.",
+ "lang": "pt-BR",
+ "start_url": "./mini-app.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#060614",
+ "theme_color": "#12082e",
+ "icons": [
+  {
+   "src": "./icon-vezqora.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-vezqora.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}

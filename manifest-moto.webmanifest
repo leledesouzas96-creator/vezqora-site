@@ -1,0 +1,26 @@
+{
+ "name": "Moto Elétrica VEZQORA",
+ "short_name": "Moto Elétrica",
+ "description": "Mini aplicativo demonstrativo de venda de moto elétrica com atendimento IA 24h.",
+ "lang": "pt-BR",
+ "start_url": "./mini-app-moto-eletrica.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#060614",
+ "theme_color": "#061a14",
+ "icons": [
+  {
+   "src": "./icon-moto.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-moto.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}

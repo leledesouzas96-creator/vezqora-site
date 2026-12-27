@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VEZQORA Mini App — sua empresa atendendo 24h</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Mini aplicativo VEZQORA, exemplo demonstrativo: atendimento 24h, agendamento, planos e botão de WhatsApp configurável da empresa."><meta name="theme-color" content="#12082e">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VEZQORA Mini App — sua empresa atendendo 24h</title><link rel="manifest" href="manifest-mini-app.webmanifest"><link rel="icon" href="icon-vezqora.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-vezqora.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VEZQORA"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Mini aplicativo VEZQORA, exemplo demonstrativo: atendimento 24h, agendamento, planos e botão de WhatsApp configurável da empresa."><meta name="theme-color" content="#12082e">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(800px 500px at 85% -10%,#8b5cff55,transparent 60%),radial-gradient(700px 500px at -10% 90%,#ff4fa344,transparent 60%),#060614;color:#f7f3ff;min-height:100dvh}
 .app{max-width:480px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#12082e,#08081c 45%);box-shadow:0 0 80px #8b5cff33;position:relative}
@@ -160,4 +160,22 @@ document.getElementById("team").innerHTML=agentes.map(a=>'<div class="agent"><sp
 document.getElementById("workBtn").onclick=e=>{document.querySelectorAll(".bar i").forEach((bar,i)=>setTimeout(()=>bar.style.width=(72+((i*7)%27))+"%",i*260));e.target.textContent="✅ Equipe trabalhando (demonstração)"};
 // Formulário demonstrativo (não envia nada)
 document.getElementById("demoForm").onsubmit=e=>{e.preventDefault();const nome=document.getElementById("fNome").value.trim()||"você";const emp=document.getElementById("fEmpresa").value.trim();const ok=document.getElementById("formOk");ok.innerHTML="✅ <b>Prévia a caminho, "+nome+"!</b>"+(emp?" Vamos montar a prévia da <b>"+emp+"</b>.":"")+"<br><small>Demonstração: nada foi enviado de verdade nesta tela. Na versão real, o pedido chega na hora e o Leandro revisa a prévia antes de enviar.</small>";ok.classList.add("show");ok.scrollIntoView({behavior:"smooth"})};
+</script><script>
+// PWA instalavel VEZQORA
+(function(){
+ if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){})}
+ if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;
+ var deferred=null;
+ var b=document.createElement("button");
+ b.textContent="\uD83D\uDCF2 Instalar app";
+ b.setAttribute("aria-label","Instalar aplicativo na tela inicial");
+ b.style.cssText="position:fixed;left:14px;bottom:92px;z-index:9999;border:0;border-radius:999px;padding:13px 18px;font-weight:950;font-size:.95rem;color:#2a1800;background:linear-gradient(135deg,#ffc94d,#ff9d4d);box-shadow:0 14px 36px rgba(0,0,0,.45);cursor:pointer";
+ document.body.appendChild(b);
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e});
+ window.addEventListener("appinstalled",function(){b.remove()});
+ b.onclick=function(){
+   if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null});return}
+   alert("Pra instalar no Android:\n\n1. Toque nos tres pontinhos \u22EE do Chrome (canto de cima)\n2. Toque em \u201CInstalar app\u201D ou \u201CAdicionar \u00E0 tela inicial\u201D\n3. Confirme em \u201CInstalar\u201D / \u201CAdicionar\u201D\n\nPronto: o icone fica na tela inicial, igual aplicativo.");
+ };
+})();
 </script></body></html>

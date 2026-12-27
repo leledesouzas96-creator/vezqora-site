@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mini App Moto Elétrica — VEZQORA</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Mini aplicativo demonstrativo VEZQORA para loja de motos elétricas: catálogo de exemplo, atendimento IA 24h, simulação de financiamento e botão WhatsApp configurável."><meta name="theme-color" content="#061a14">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mini App Moto Elétrica — VEZQORA</title><link rel="manifest" href="manifest-moto.webmanifest"><link rel="icon" href="icon-moto.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-moto.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Moto Elétrica"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Mini aplicativo demonstrativo VEZQORA para loja de motos elétricas: catálogo de exemplo, atendimento IA 24h, simulação de financiamento e botão WhatsApp configurável."><meta name="theme-color" content="#061a14">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(800px 500px at 85% -10%,#2ee6c855,transparent 60%),radial-gradient(700px 500px at -10% 90%,#8b5cff44,transparent 60%),#04100c;color:#f2fff9;min-height:100dvh}
 .app{max-width:480px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#06231a,#050d18 55%);box-shadow:0 0 80px #2ee6c833;position:relative}
@@ -246,4 +246,22 @@ document.querySelectorAll("[data-count]").forEach(el=>{const alvo=+el.dataset.co
 function digitando(box,cb){const d=document.createElement("div");d.className="msg ai typing";d.innerHTML="<i></i><i></i><i></i>";box.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"});setTimeout(()=>{d.remove();cb()},950)}
 document.querySelectorAll("[data-ask]").forEach(b=>{const old=b.onclick;b.onclick=()=>{const r=respostas[b.dataset.ask];bubble(chatBox,"client",r[0]);digitando(chatBox,()=>bubble(chatBox,"ai",r[1]))}});
 document.querySelectorAll("[data-ask2]").forEach(b=>{b.onclick=()=>{const r=respostas2[b.dataset.ask2];bubble(chatBox2,"client",r[0]);digitando(chatBox2,()=>bubble(chatBox2,"ai",r[1]))}});
+</script><script>
+// PWA instalavel VEZQORA
+(function(){
+ if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){})}
+ if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;
+ var deferred=null;
+ var b=document.createElement("button");
+ b.textContent="\uD83D\uDCF2 Instalar app";
+ b.setAttribute("aria-label","Instalar aplicativo na tela inicial");
+ b.style.cssText="position:fixed;left:14px;bottom:92px;z-index:9999;border:0;border-radius:999px;padding:13px 18px;font-weight:950;font-size:.95rem;color:#2a1800;background:linear-gradient(135deg,#ffc94d,#ff9d4d);box-shadow:0 14px 36px rgba(0,0,0,.45);cursor:pointer";
+ document.body.appendChild(b);
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e});
+ window.addEventListener("appinstalled",function(){b.remove()});
+ b.onclick=function(){
+   if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null});return}
+   alert("Pra instalar no Android:\n\n1. Toque nos tres pontinhos \u22EE do Chrome (canto de cima)\n2. Toque em \u201CInstalar app\u201D ou \u201CAdicionar \u00E0 tela inicial\u201D\n3. Confirme em \u201CInstalar\u201D / \u201CAdicionar\u201D\n\nPronto: o icone fica na tela inicial, igual aplicativo.");
+ };
+})();
 </script></body></html>
