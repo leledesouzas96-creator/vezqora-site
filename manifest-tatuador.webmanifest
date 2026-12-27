@@ -1,0 +1,16 @@
+{
+ "name": "App do Tatuador VEZQORA",
+ "short_name": "Tattoo App",
+ "description": "Prévia demonstrativa de aplicativo para tatuador: portfólio, orçamento guiado, agenda e IA 24h.",
+ "lang": "pt-BR",
+ "start_url": "./mini-app-tatuador.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#05030d",
+ "theme_color": "#160a2e",
+ "icons": [
+  {"src": "./icon-tatuador.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "./icon-tatuador.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}
