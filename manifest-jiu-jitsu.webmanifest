@@ -1,0 +1,26 @@
+{
+ "name": "App Jiu-Jitsu VEZQORA",
+ "short_name": "Jiu-Jitsu App",
+ "description": "Prévia demonstrativa de aplicativo para academia de jiu-jitsu: turmas por idade, aula experimental guiada, agenda e IA 24h.",
+ "lang": "pt-BR",
+ "start_url": "./mini-app-jiu-jitsu.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#05030d",
+ "theme_color": "#160a2e",
+ "icons": [
+  {
+   "src": "./icon-jiu-jitsu.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-jiu-jitsu.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}
