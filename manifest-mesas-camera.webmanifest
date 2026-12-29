@@ -1,0 +1,16 @@
+{
+ "name": "Mesa Livre IA VEZQORA",
+ "short_name": "Mesa Livre",
+ "description": "Prévia demonstrativa: câmera detecta mesa vazia e avisa o gerente no celular.",
+ "lang": "pt-BR",
+ "start_url": "./mini-app-mesas-camera.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#05030d",
+ "theme_color": "#160a2e",
+ "icons": [
+  {"src": "./icon-mesas-camera.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "./icon-mesas-camera.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}
