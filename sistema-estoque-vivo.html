@@ -37,7 +37,7 @@ label{font-size:13px;color:#cbbfe8;display:block;margin:10px 0 5px}.check{displa
 .orb.speaking{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.14);box-shadow:0 0 54px #ec4899cc}}
 #log{list-style:none;margin-top:10px}#log li{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.45}
 textarea{width:100%;min-height:110px;border-radius:14px;background:#140b2a;color:#fff;border:1px solid #ffffff33;padding:12px}
-.order{border:1px solid #f59e0b66;background:#f59e0b12;border-radius:18px;padding:15px;margin-top:14px}.order.approved{border-color:#22c55e88;background:#22c55e14}.msg{background:#140b2a;border:1px solid #ffffff2b;border-radius:14px;padding:13px;line-height:1.6;white-space:pre-wrap;margin-top:12px;font-size:15px}footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
+.reportGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.reportBox{background:#ffffff0d;border:1px solid #ffffff20;border-radius:16px;padding:13px;line-height:1.45}.reportBox b{font-size:19px;display:block}.history{list-style:none;margin-top:10px}.history li{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.45}.order{border:1px solid #f59e0b66;background:#f59e0b12;border-radius:18px;padding:15px;margin-top:14px}.order.approved{border-color:#22c55e88;background:#22c55e14}.msg{background:#140b2a;border:1px solid #ffffff2b;border-radius:14px;padding:13px;line-height:1.6;white-space:pre-wrap;margin-top:12px;font-size:15px}footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 </style></head><body><main class="app">
 <section>
 <span class="tag">📹 CÂMERA AUTOMÁTICA AO VIVO • VEZQORA</span>
@@ -150,6 +150,30 @@ textarea{width:100%;min-height:110px;border-radius:14px;background:#140b2a;color
 <p class="small" style="margin-top:12px">Neste protótipo, enviar abre o WhatsApp já com a mensagem pronta para o gerente tocar em enviar lá. Na implantação real, com a API oficial do WhatsApp e os fornecedores cadastrados, a IA pode disparar sozinha <b>depois</b> da aprovação do gerente — e pedir confirmação de preço e prazo ao fornecedor. Pedido só vale quando o fornecedor confirmar.</p>
 </section>
 
+<section><h2>7. Relatório automático do gerente 📋</h2>
+<p class="sub">A IA monta sozinha o relatório com <b>o que tem, o que está faltando ou acabando, o que sai mais e o que sai pouco</b> — e já indica a providência. Ele atualiza a cada mudança no estoque e também nos horários combinados.</p>
+<div class="card">
+<label>Nome do gerente</label><input id="managerName" placeholder="Ex.: Gerente da loja">
+<label>WhatsApp do gerente</label><input id="managerPhone" inputmode="tel" placeholder="Ex.: 51 99999-0000 (número de exemplo)">
+<p class="small" style="margin-top:8px">Troque o número de exemplo pelo WhatsApp verdadeiro do gerente. Neste protótipo, o botão abre o WhatsApp com o relatório pronto; na implantação real, ele pode ir sozinho pela API oficial.</p>
+<label class="check"><input type="checkbox" id="reportAuto" checked> Gerar relatório automático (app aberto)</label>
+<div class="row"><div><label>Repetir a cada</label><select id="reportEvery">
+<option value="15">15 minutos (teste)</option><option value="60">1 hora</option>
+<option value="240" selected>4 horas</option><option value="720">12 horas</option><option value="1440">24 horas</option>
+</select></div><div><label>Relatório diário às</label><input id="reportTime" type="time" value="08:00"></div></div>
+<label class="check"><input type="checkbox" id="reportNotify" checked> Avisar neste celular quando gerar</label>
+<label class="check"><input type="checkbox" id="reportVoice"> Falar o resumo por voz quando gerar</label>
+<p class="small" id="reportStatus" style="margin-top:12px"></p>
+<div class="reportGrid" id="reportCards"></div>
+<textarea id="managerReport" readonly style="margin-top:14px;min-height:340px"></textarea>
+<div class="row" style="margin-top:12px"><button id="btnReportNow">📋 Gerar relatório agora</button><button class="ghost" id="btnReportVoice">🎙️ Ouvir resumo</button></div>
+<div class="row" style="margin-top:10px"><button id="btnReportWhats">📲 Enviar ao gerente no WhatsApp</button><button class="ghost" id="btnReportCopy">📋 Copiar</button><button class="ghost" id="btnReportShare">Compartilhar</button></div>
+<p class="small center" id="reportMsg" style="margin-top:10px"></p>
+<h2 style="font-size:18px;margin-top:16px">Histórico de relatórios</h2>
+<ul class="history" id="reportHistory"></ul>
+<p class="small" style="margin-top:12px"><b>Limite deste protótipo:</b> o automático roda com o app aberto neste celular. Para chegar sozinho com o app fechado, a implantação real usa servidor + push/API oficial do WhatsApp, com os horários do gerente. “Sai mais / sai pouco” usa o uso por dia cadastrado e as saídas registradas aqui; no real, entra também o histórico de vendas.</p>
+</div></section>
+
 <section><h2>Como vira sistema real na empresa</h2>
 <div class="card"><p class="sub">1️⃣ Câmera fixa (ou a que já existe, se enxergar a prateleira) apontada só para o estoque, ligada o dia todo.<br>2️⃣ Treinamento com foto dos produtos reais da empresa — aí ela reconhece o item certo, não só “garrafa”.<br>3️⃣ Contagem automática nos horários combinados; se tiver dúvida, pergunta ao gerente em vez de chutar.<br>4️⃣ Aviso no celular do gerente e lista de compra aprovada num toque. Validade e qualidade seguem com a equipe; sem reconhecimento facial.</p>
 <p class="sub" style="margin-top:12px"><b>Cliente Fundador:</b> R$ 497 + R$ 297/mês nos 3 primeiros meses. Câmeras e instalação avaliadas no local antes, sem surpresa.</p>
@@ -157,7 +181,7 @@ textarea{width:100%;min-height:110px;border-radius:14px;background:#140b2a;color
 <button class="ghost" id="btnInstall" style="width:100%;margin-top:10px">📲 Instalar app na tela inicial</button>
 <p class="small center" style="margin-top:8px">Se não abrir a instalação: três pontinhos ⋮ do Chrome → Instalar app / Adicionar à tela inicial.</p></div>
 </section>
-<footer>Estoque Vivo IA — câmera automática VEZQORA. Detecção real no navegador com modelo genérico COCO-SSD (categorias, sem marca/rótulo); item escondido pode escapar — confira antes de confiar. Contagem por produto específico é etapa da implantação com câmera fixa e treinamento. IA de voz fala quantidades e o que sai mais/menos pelo uso por dia cadastrado. Mensagens a fornecedores são montadas pela IA e só liberam o envio depois da aprovação do gerente. Dados de exemplo editáveis, salvos só neste aparelho.<br><b>Leandro Santana, CEO — VEZQORA, Novo Hamburgo/RS</b></footer>
+<footer>Estoque Vivo IA — câmera automática VEZQORA. Detecção real no navegador com modelo genérico COCO-SSD (categorias, sem marca/rótulo); item escondido pode escapar — confira antes de confiar. Contagem por produto específico é etapa da implantação com câmera fixa e treinamento. IA de voz fala quantidades e o que sai mais/menos pelo uso por dia cadastrado. Mensagens a fornecedores são montadas pela IA e só liberam o envio depois da aprovação do gerente. Relatório do gerente é gerado automaticamente com o app aberto; envio com app fechado é etapa da implantação com servidor/push/API oficial. Dados de exemplo editáveis, salvos só neste aparelho.<br><b>Leandro Santana, CEO — VEZQORA, Novo Hamburgo/RS</b></footer>
 </main>
 <script>
 const KEY="estoque-vivo-v1";
@@ -199,6 +223,7 @@ function render(){
  <div class="stat"><span>📉 SAI MENOS</span><b style="font-size:19px">${esc(rk[rk.length-1].name)}</b><span>${rk[rk.length-1].use}/dia • tem ${rk[rk.length-1].qty} un.</span></div></div>`:"";
  const bad=items.filter(i=>status(i)!="grn");
  $("alerts").innerHTML=bad.length?bad.map(i=>`<div class="alert ${status(i)=="yel"?"y":""}"><b>${status(i)=="red"?"🔴":"🟡"} ${esc(i.name)}</b> — ${i.qty} un., acaba em ~${days(i).toFixed(1)} dias. Sugestão: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} un.</div>`).join(""):`<div class="alert y">🟢 Nenhum item crítico agora. A câmera segue conferindo.</div>`;
+ if(typeof updateManagerPreview=="function")updateManagerPreview();
  $("shop").value=bad.length?"🛒 LISTA DE COMPRA — Estoque Vivo\n"+bad.map(i=>`• ${i.name}: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} un. (tem ${i.qty}, dura ~${days(i).toFixed(1)} dias)`).join("\n"):"Nada para comprar agora. ✅";
 }
 function notify(t,b){if(navigator.vibrate)navigator.vibrate([80,40,80]);
@@ -496,6 +521,7 @@ function renderOrders(){
   if(onlyDigits(o.phone).endsWith("999990000"))return alert("Esse é o número de exemplo. Troque pelo WhatsApp verdadeiro do fornecedor.");
   o.sent=true;saveOrders();renderOrders();
   window.open(waLink(o),"_blank");});
+ if(window.__managerReportReady)updateManagerPreview();
 }
 $("btnGenOrders").onclick=()=>{
  const bad=items.filter(i=>status(i)!="grn");
@@ -511,6 +537,172 @@ $("btnGenOrders").onclick=()=>{
 };
 $("companyName").oninput=()=>{orders.forEach(o=>{o.approved=false;o.sent=false});saveOrders();renderOrders();};
 renderOrders();
+
+/* ---------- relatório automático do gerente ---------- */
+let reportSettings={name:"",phone:"",auto:true,every:240,time:"08:00",notify:true,voice:false,lastAt:0,lastDaily:""};
+try{Object.assign(reportSettings,JSON.parse(localStorage.getItem(KEY+"-report-settings")||"{}"))}catch(e){}
+let reportHistory=[];try{const h=JSON.parse(localStorage.getItem(KEY+"-report-history")||"[]");
+if(Array.isArray(h))reportHistory=h.filter(x=>x&&x.at&&x.summary).slice(0,10);}catch(e){}
+let lastCriticalSignature=null,lastCriticalAlertAt=0;
+function saveReportSettings(){try{localStorage.setItem(KEY+"-report-settings",JSON.stringify(reportSettings))}catch(e){}}
+function saveReportHistory(){try{localStorage.setItem(KEY+"-report-history",JSON.stringify(reportHistory.slice(0,10)))}catch(e){}}
+function reportData(){
+ const crit=items.filter(i=>status(i)=="red"),low=items.filter(i=>status(i)=="yel"),
+ ok=items.filter(i=>status(i)=="grn"),zero=items.filter(i=>i.qty<=0),rk=ranked();
+ const units=items.reduce((a,i)=>a+Math.max(0,i.qty),0);
+ const score=items.length?Math.max(0,Math.round(100-(crit.length*35+low.length*15)/items.length)):100;
+ return {crit,low,ok,zero,rk,most:rk.slice(0,3),least:rk.slice(-3).reverse(),units,score};
+}
+function itemLine(i){return `• ${i.name}: ${i.qty} un. • uso ${fmtNum(i.use)}/dia • dura ~${fmtNum(days(i))} dias`}
+function buildManagerReport(reason){
+ const d=reportData(),now=new Date();
+ const empresa=(($("companyName")||{}).value||"").trim();
+ let t=`📋 RELATÓRIO DO GERENTE — Estoque Vivo IA\n`;
+ t+=`${now.toLocaleDateString("pt-BR")} às ${now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}${empresa?" • "+empresa:""}${reason?" • "+reason:""}\n\n`;
+ t+=`RESUMO: ${items.length} produtos • ${d.units} unidades • saúde do estoque ${d.score}/100\n`;
+ t+=`🔴 Críticos: ${d.crit.length} • 🟡 Baixando: ${d.low.length} • 🟢 Tranquilos: ${d.ok.length} • ⛔ Sem estoque: ${d.zero.length}\n\n`;
+ t+=`✅ O QUE TEM\n`+(items.length?[...items].sort((a,b)=>days(a)-days(b)).map(itemLine).join("\n"):"• Nenhum produto cadastrado.")+"\n\n";
+ const falta=[...d.crit,...d.low];
+ t+=`🔴 O QUE FALTA / ESTÁ ACABANDO\n`+(falta.length?falta.map(i=>
+  `• ${i.name}: tem ${i.qty} un., acaba em ~${fmtNum(days(i))} dias → comprar ${suggestedQty(i)} un. até ${fmtDate(suggestedDate(i))}`).join("\n")
+  :"• Nada faltando agora. Nenhuma compra urgente.")+"\n\n";
+ t+=`📈 O QUE SAI MAIS\n`+(d.most.length?d.most.map((i,x)=>
+  `${x+1}. ${i.name}: ${fmtNum(i.use)}/dia • tem ${i.qty} un.${exits[i.name]?" • "+exits[i.name]+" saídas registradas aqui":""}`).join("\n"):"• Sem dados.")+"\n\n";
+ t+=`📉 O QUE SAI POUCO\n`+(d.least.length?d.least.map((i,x)=>
+  `${x+1}. ${i.name}: ${fmtNum(i.use)}/dia • tem ${i.qty} un. • dura ~${fmtNum(days(i))} dias`).join("\n")
+  +"\n→ Conferir se vale promoção, destaque na prateleira ou comprar menos na próxima.":"• Sem dados.")+"\n\n";
+ const pend=orders.filter(o=>!o.approved),aprov=orders.filter(o=>o.approved&&!o.sent),env=orders.filter(o=>o.sent);
+ t+=`🛒 PROVIDÊNCIA\n`;
+ if(falta.length&&!orders.length)t+=`• Gerar as mensagens aos fornecedores na seção 6 e aprovar produto, quantidade e dia.\n`;
+ if(pend.length)t+=`• ${pend.length} pedido(s) ao fornecedor esperando aprovação do gerente: ${pend.map(o=>o.product).join(", ")}.\n`;
+ if(aprov.length)t+=`• ${aprov.length} pedido(s) aprovado(s) ainda não aberto(s) no WhatsApp: ${aprov.map(o=>o.product).join(", ")}.\n`;
+ if(env.length)t+=`• ${env.length} pedido(s) já aberto(s) no WhatsApp do fornecedor — aguardar confirmação de preço e prazo.\n`;
+ if(!falta.length&&!orders.length)t+=`• Nenhuma ação urgente. A câmera segue conferindo.\n`;
+ t+=`\nPróximo relatório automático: ${nextReportText()}.`;
+ return t;
+}
+function managerVoiceSummary(){
+ const d=reportData();
+ if(!items.length)return "Relatório do gerente. O painel está vazio, sem produtos cadastrados.";
+ let t=`Relatório do gerente. Saúde do estoque ${d.score} de 100. São ${items.length} produtos e ${d.units} unidades. `;
+ t+=d.crit.length?`Está faltando ou acabando: ${d.crit.map(i=>i.name+", "+i.qty+" unidades").join("; ")}. `
+  :d.low.length?`Nada crítico, mas está baixando: ${d.low.map(i=>i.name).join(", ")}. `:"Nada faltando agora. ";
+ t+=`O que mais sai é ${d.rk[0].name}, ${fmtNum(d.rk[0].use)} por dia. `;
+ t+=`O que sai pouco é ${d.rk[d.rk.length-1].name}, ${fmtNum(d.rk[d.rk.length-1].use)} por dia.`;
+ return t;
+}
+function nextReportDate(){
+ if(!reportSettings.auto)return null;
+ const now=new Date(),cands=[];
+ const base=reportSettings.lastAt?new Date(reportSettings.lastAt):now;
+ cands.push(new Date(base.getTime()+Math.max(15,+reportSettings.every||240)*60000));
+ if(reportSettings.time){
+  const [h,m]=reportSettings.time.split(":").map(Number);
+  const daily=new Date(now);daily.setHours(h||8,m||0,0,0);
+  const todayKey=now.toISOString().slice(0,10);
+  if(reportSettings.lastDaily==todayKey)daily.setDate(daily.getDate()+1);
+  else if(daily<=now)daily.setTime(now.getTime()); /* abre depois do horário: gera o diário na hora */
+  cands.push(daily);
+ }
+ return cands.sort((a,b)=>a-b)[0];
+}
+function nextReportText(){const n=nextReportDate();
+ return n?n.toLocaleDateString("pt-BR")+" às "+n.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"automático desligado";}
+function renderReportCards(){
+ const d=reportData(),box=$("reportCards");if(!box)return;
+ box.innerHTML=`
+ <div class="reportBox"><span>Saúde do estoque</span><b>${d.score}/100</b><span>${d.crit.length} crítico(s) • ${d.low.length} baixando</span></div>
+ <div class="reportBox"><span>⛔ Sem estoque</span><b>${d.zero.length}</b><span>${d.zero.length?esc(d.zero.map(i=>i.name).join(", ")):"nenhum produto zerado"}</span></div>
+ <div class="reportBox"><span>📈 Sai mais</span><b>${d.rk.length?esc(d.rk[0].name):"—"}</b><span>${d.rk.length?fmtNum(d.rk[0].use)+"/dia • tem "+d.rk[0].qty+" un.":""}</span></div>
+ <div class="reportBox"><span>📉 Sai pouco</span><b>${d.rk.length?esc(d.rk[d.rk.length-1].name):"—"}</b><span>${d.rk.length?fmtNum(d.rk[d.rk.length-1].use)+"/dia • tem "+d.rk[d.rk.length-1].qty+" un.":""}</span></div>`;
+ $("reportHistory").innerHTML=reportHistory.length?reportHistory.map(h=>
+  `<li>📋 <b>${esc(h.at)}</b> — ${esc(h.summary)}</li>`).join("")
+  :`<li>Nenhum relatório registrado ainda neste aparelho. Toque em “Gerar relatório agora”.</li>`;
+ $("reportStatus").innerHTML=reportSettings.auto
+  ?`🤖 <b>Automático ligado</b> com o app aberto: a cada ${+reportSettings.every>=60?fmtNum(reportSettings.every/60)+" hora(s)":reportSettings.every+" minutos"} e todo dia às ${esc(reportSettings.time||"—")}. Próximo: <b>${nextReportText()}</b>. Se um item entrar no crítico, gera na hora.`
+  :`⏸️ Automático desligado. O relatório abaixo continua atualizando a cada mudança, e dá para gerar na hora no botão.`;
+}
+function updateManagerPreview(){
+ if(!$("managerReport"))return;
+ renderReportCards();
+ $("managerReport").value=buildManagerReport("");
+ const sig=items.filter(i=>status(i)=="red").map(i=>i.name).sort().join("|");
+ if(lastCriticalSignature===null){lastCriticalSignature=sig;return;}
+ const before=new Set(lastCriticalSignature?lastCriticalSignature.split("|"):[]);
+ const novos=sig?sig.split("|").filter(n=>!before.has(n)):[];
+ lastCriticalSignature=sig;
+ if(reportSettings.auto&&novos.length&&Date.now()-lastCriticalAlertAt>600000){
+  lastCriticalAlertAt=Date.now();
+  setTimeout(()=>generateManagerReport("alerta: entrou no crítico",true),50);
+ }
+}
+function generateManagerReport(reason,automatic){
+ const d=reportData(),now=new Date();
+ reportSettings.lastAt=now.getTime();
+ if(reason&&/diário/i.test(reason))reportSettings.lastDaily=now.toISOString().slice(0,10);
+ saveReportSettings();
+ const summary=`${reason||"manual"} • saúde ${d.score}/100 • ${d.crit.length} crítico(s), ${d.low.length} baixando • sai mais: ${d.rk.length?d.rk[0].name:"—"} • sai pouco: ${d.rk.length?d.rk[d.rk.length-1].name:"—"}`;
+ reportHistory.unshift({at:now.toLocaleDateString("pt-BR")+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),summary});
+ saveReportHistory();renderReportCards();
+ $("managerReport").value=buildManagerReport(reason||"gerado agora");
+ $("reportMsg").textContent="✅ Relatório gerado e guardado no histórico deste aparelho.";
+ if(automatic&&reportSettings.notify)
+  notify("📋 Relatório do gerente pronto",summary);
+ if(automatic&&reportSettings.voice)speak(managerVoiceSummary());
+}
+function syncReportSettingsFromUI(){
+ reportSettings.name=$("managerName").value.trim();
+ reportSettings.phone=$("managerPhone").value.trim();
+ reportSettings.auto=$("reportAuto").checked;
+ reportSettings.every=+$("reportEvery").value||240;
+ reportSettings.time=$("reportTime").value||"08:00";
+ reportSettings.notify=$("reportNotify").checked;
+ reportSettings.voice=$("reportVoice").checked;
+ saveReportSettings();updateManagerPreview();
+}
+function initManagerReport(){
+ $("managerName").value=reportSettings.name||"";
+ $("managerPhone").value=reportSettings.phone||"";
+ $("reportAuto").checked=!!reportSettings.auto;
+ $("reportEvery").value=String(reportSettings.every||240);
+ $("reportTime").value=reportSettings.time||"08:00";
+ $("reportNotify").checked=!!reportSettings.notify;
+ $("reportVoice").checked=!!reportSettings.voice;
+ ["managerName","managerPhone","reportAuto","reportEvery","reportTime","reportNotify","reportVoice"]
+  .forEach(id=>$(id).addEventListener("change",syncReportSettingsFromUI));
+ $("btnReportNow").onclick=()=>generateManagerReport("gerado agora",false);
+ $("btnReportVoice").onclick=()=>speak(managerVoiceSummary());
+ $("btnReportCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("managerReport").value);
+  $("reportMsg").textContent="✅ Relatório copiado.";}catch(e){$("managerReport").select();
+  document.execCommand("copy");$("reportMsg").textContent="✅ Relatório copiado.";}};
+ $("btnReportShare").onclick=()=>{if(navigator.share)
+  navigator.share({title:"Relatório do gerente — Estoque Vivo",text:$("managerReport").value});
+  else $("btnReportCopy").click();};
+ $("btnReportWhats").onclick=()=>{
+  syncReportSettingsFromUI();
+  const n=onlyDigits(reportSettings.phone);
+  if(n.length<10)return alert("Coloque o WhatsApp verdadeiro do gerente (com DDD) antes de enviar.");
+  if(n.endsWith("999990000"))return alert("Esse é o número de exemplo. Troque pelo WhatsApp verdadeiro do gerente.");
+  generateManagerReport("enviado ao gerente",false);
+  const saud=reportSettings.name?`Olá, ${reportSettings.name}! Segue o relatório do estoque:\n\n`:"";
+  window.open("https://wa.me/"+(n.length<=11?"55"+n:n)+"?text="+
+   encodeURIComponent(saud+$("managerReport").value),"_blank");};
+ window.__managerReportReady=true;
+ updateManagerPreview();
+ setInterval(()=>{
+  if(!reportSettings.auto||document.hidden)return;
+  const now=new Date(),todayKey=now.toISOString().slice(0,10);
+  if(reportSettings.time&&reportSettings.lastDaily!=todayKey){
+   const [h,m]=reportSettings.time.split(":").map(Number);
+   const due=new Date(now);due.setHours(h||8,m||0,0,0);
+   if(now>=due)return generateManagerReport("relatório diário automático",true);
+  }
+  const next=nextReportDate();
+  if(next&&now>=next)generateManagerReport("relatório automático",true);
+ },30000);
+}
+initManagerReport();
+
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("btnInstall").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}
 else alert("No Chrome: três pontinhos ⋮ → Instalar app / Adicionar à tela inicial.")};
