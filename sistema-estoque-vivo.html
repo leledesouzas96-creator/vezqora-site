@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estoque Vivo — sistema protótipo VEZQORA</title>
+<link rel="manifest" href="manifest-sistema-estoque.webmanifest"><link rel="icon" href="icon-estoque-camera.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estoque Vivo">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Protótipo funcional VEZQORA: foto do estoque, contagem assistida, painel e alertas. Contagem automática por IA ainda é experimental.">
+<meta name="theme-color" content="#0b0618">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05030d;color:#fff7ed}
+.app{max-width:520px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#160a2e,#070512 45%);padding-bottom:40px;box-shadow:0 0 90px #8b5cff33}
+section{padding:20px 18px}.tag{display:inline-block;padding:6px 11px;border-radius:999px;background:#f59e0b22;border:1px solid #f59e0b66;color:#fcd34d;font-size:11px;font-weight:800;letter-spacing:.06em}
+h1{font-size:32px;line-height:1.1;margin:12px 0}h1 em{font-style:normal;background:linear-gradient(90deg,#fbbf24,#f472b6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:22px;margin-bottom:8px}.sub{color:#d6cdea;line-height:1.55}.warn{background:#f59e0b1c;border:1px solid #f59e0b66;border-radius:16px;padding:13px;line-height:1.5;color:#fde68a;margin-top:14px}
+.card{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;padding:16px;margin-top:14px}
+button,.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+button.ghost{background:#ffffff14;border:1px solid #ffffff2e;color:#fff}button:active{transform:scale(.98)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+video,#photoWrap{width:100%;border-radius:18px;background:#000;display:none}#photoWrap{position:relative;overflow:hidden}#photo{width:100%;display:block}
+.mark{position:absolute;width:28px;height:28px;margin:-14px;border-radius:50%;background:#22c55e;color:#052e16;display:grid;place-items:center;font-weight:900;font-size:13px;border:2px solid #fff;box-shadow:0 4px 14px #000a}
+select,input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#140b2a;color:#fff;font-size:16px}
+label{font-size:13px;color:#cbbfe8;display:block;margin:10px 0 5px}
+.big{font-size:44px;font-weight:900;text-align:center}.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.stat{background:#ffffff0d;border:1px solid #ffffff20;border-radius:16px;padding:13px;text-align:center}.stat b{font-size:26px;display:block}.stat span{font-size:12px;color:#cbbfe8}
+.item{background:#ffffff0d;border:1px solid #ffffff20;border-radius:16px;padding:13px;margin-top:10px}.itemtop{display:flex;justify-content:space-between;gap:10px}.pill{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:900}.red{background:#ef444433;color:#fca5a5}.yel{background:#f59e0b33;color:#fcd34d}.grn{background:#22c55e33;color:#86efac}
+.bar{height:9px;background:#ffffff1c;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#22c55e)}
+.small{font-size:13px;color:#cbbfe8;line-height:1.5}.alert{border-left:5px solid #ef4444;background:#ef44441c;padding:12px;border-radius:12px;margin-top:10px;line-height:1.45}.alert.y{border-color:#f59e0b;background:#f59e0b1c}
+textarea{width:100%;min-height:110px;border-radius:14px;background:#140b2a;color:#fff;border:1px solid #ffffff33;padding:12px}
+footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
+</style></head><body><main class="app">
+<section>
+<span class="tag">PROTÓTIPO FUNCIONAL • VEZQORA</span>
+<h1>Estoque Vivo <em>de verdade no celular</em></h1>
+<p class="sub">Abra a câmera ou envie uma foto da prateleira, toque em cada unidade para contar, salve no painel e receba o alerta de compra antes de acabar.</p>
+<div class="warn"><b>Limite honesto:</b> neste protótipo a contagem é <b>assistida</b> — você toca em cada unidade na foto e o sistema calcula dias, alertas e lista de compra. A IA contando sozinha entra na implantação real, com câmera fixa apontada para a prateleira e treinamento por produto. Nada aqui finge contagem automática.</div>
+<div class="grid">
+<div class="stat"><b id="stCrit">0</b><span>🔴 críticos</span></div>
+<div class="stat"><b id="stLow">0</b><span>🟡 baixando</span></div>
+<div class="stat"><b id="stOk">0</b><span>🟢 tranquilos</span></div>
+</div>
+</section>
+
+<section><h2>1. Fotografar o estoque 📸</h2>
+<p class="sub">Use a câmera traseira ou uma foto da galeria. A foto fica só neste celular — não é enviada para servidor nenhum neste protótipo.</p>
+<div class="card">
+<label>Produto que você vai contar</label><select id="selItem"></select>
+<div class="row" style="margin-top:14px">
+<button id="btnCam">📷 Abrir câmera</button>
+<label class="btn ghost" style="margin:0">🖼️ Enviar foto<input id="file" type="file" accept="image/*" capture="environment" hidden></label>
+</div>
+<video id="video" playsinline autoplay muted style="margin-top:14px"></video>
+<div class="row" id="camBtns" style="display:none;margin-top:10px"><button id="btnShot">⏺️ Tirar foto</button><button class="ghost" id="btnStop">Fechar câmera</button></div>
+<div id="photoWrap" style="margin-top:14px"><img id="photo" alt="Foto do estoque para contagem"></div>
+<p class="small" id="hint" style="margin-top:10px">Depois da foto: toque em cada unidade visível. Toque numa marca verde para apagar aquela marca.</p>
+<div class="big" id="count">0</div><p class="center sub">unidades marcadas na foto</p>
+<div class="row" style="margin-top:12px"><button class="ghost" id="btnUndo">↩️ Desfazer marca</button><button class="ghost" id="btnClear">Limpar marcas</button></div>
+<button id="btnSave" style="width:100%;margin-top:12px">✅ Salvar contagem no painel</button>
+<p class="small center" id="saveMsg" style="margin-top:10px"></p>
+</div></section>
+
+<section><h2>2. Painel do estoque 📊</h2>
+<p class="sub">Quantidade, uso por dia e quantos dias ainda dura. Edite o uso diário tocando no número — fica salvo neste celular.</p>
+<div id="items"></div>
+<div class="card"><h2 style="font-size:18px">Adicionar produto</h2>
+<label>Nome</label><input id="newName" placeholder="Ex.: Leite condensado">
+<div class="row"><div><label>Quantidade</label><input id="newQty" type="number" min="0" value="0"></div>
+<div><label>Uso por dia</label><input id="newUse" type="number" min="0.1" step="0.1" value="1"></div></div>
+<button id="btnAdd" style="width:100%;margin-top:14px">➕ Adicionar ao painel</button></div>
+</section>
+
+<section><h2>3. Alertas do gerente 🔔</h2><div id="alerts"></div>
+<div class="row" style="margin-top:14px"><button id="btnNotify">🔔 Ativar aviso neste celular</button><button class="ghost" id="btnTest">Testar aviso</button></div>
+<p class="small" style="margin-top:10px">Neste protótipo o aviso é do navegador deste celular, com o app aberto ou instalado. Na implantação real, o aviso vai para o celular do gerente mesmo com o app fechado (push), e a câmera fixa confere sozinha nos horários combinados.</p>
+</section>
+
+<section><h2>4. Lista de compra 🛒</h2>
+<p class="sub">Montada sozinha do que está crítico ou baixando, para repor até 7 dias. Nada é comprado sem o gerente aprovar.</p>
+<textarea id="shop" readonly style="margin-top:12px"></textarea>
+<div class="row" style="margin-top:12px"><button id="btnCopy">📋 Copiar lista</button><button class="ghost" id="btnShare">Compartilhar</button></div>
+<p class="small center" id="copyMsg" style="margin-top:10px"></p>
+</section>
+
+<section><h2>Como vira sistema real na empresa</h2>
+<div class="card"><p class="sub">1️⃣ Câmera fixa (ou a que já existe, se enxergar a prateleira) apontada só para o estoque.<br>2️⃣ Cadastro dos produtos com foto de referência e uso médio por dia.<br>3️⃣ IA conta em horários combinados e avisa o gerente quando algo entra no crítico — se tiver dúvida, pergunta em vez de chutar.<br>4️⃣ Gerente aprova a lista de compra num toque. Validade e qualidade seguem com a equipe; sem reconhecimento facial.</p>
+<p class="sub" style="margin-top:12px"><b>Cliente Fundador:</b> R$ 497 + R$ 297/mês nos 3 primeiros meses. Câmeras e instalação avaliadas no local antes, sem surpresa.</p>
+<a class="btn" style="width:100%;margin-top:14px" href="https://leledesouzas96-creator.github.io/vezqora-site/#pedir-previa">Pedir prévia grátis do meu estoque</a>
+<button class="ghost" id="btnInstall" style="width:100%;margin-top:10px">📲 Instalar app na tela inicial</button>
+<p class="small center" style="margin-top:8px">Se não abrir a instalação: três pontinhos ⋮ do Chrome → Instalar app / Adicionar à tela inicial.</p></div>
+</section>
+<footer>Estoque Vivo IA — protótipo funcional VEZQORA. Contagem assistida por toque na foto; contagem automática por IA é etapa da implantação com câmera fixa e treinamento por produto. Dados de exemplo editáveis, salvos só neste aparelho.<br><b>Leandro Santana, CEO — VEZQORA, Novo Hamburgo/RS</b></footer>
+</main>
+<script>
+const KEY="estoque-vivo-v1";
+let items=JSON.parse(localStorage.getItem(KEY)||"null")||[
+{name:"Óleo de cozinha",qty:6,use:4},{name:"Molho de tomate",qty:18,use:5},
+{name:"Queijo muçarela (kg)",qty:9,use:2},{name:"Farinha de trigo (kg)",qty:25,use:4},
+{name:"Arroz (kg)",qty:30,use:5},{name:"Caixas de pizza",qty:80,use:25}];
+let marks=[];
+const $=id=>document.getElementById(id);
+const days=i=>i.use>0?i.qty/i.use:999;
+const status=i=>days(i)<=2?"red":days(i)<=5?"yel":"grn";
+const statusTxt=i=>days(i)<=2?"🔴 CRÍTICO":days(i)<=5?"🟡 BAIXANDO":"🟢 OK";
+function save(){localStorage.setItem(KEY,JSON.stringify(items))}
+function render(){
+ $("selItem").innerHTML=items.map((i,x)=>`<option value="${x}">${i.name}</option>`).join("");
+ $("stCrit").textContent=items.filter(i=>status(i)=="red").length;
+ $("stLow").textContent=items.filter(i=>status(i)=="yel").length;
+ $("stOk").textContent=items.filter(i=>status(i)=="grn").length;
+ $("items").innerHTML=items.map((i,x)=>{const d=days(i);return `<div class="item"><div class="itemtop"><b>${i.name}</b><span class="pill ${status(i)}">${statusTxt(i)}</span></div>
+ <div class="bar"><i style="width:${Math.min(100,d/10*100)}%"></i></div>
+ <p class="small">${i.qty} un. • uso <input type="number" min="0.1" step="0.1" value="${i.use}" data-use="${x}" style="width:74px;display:inline;padding:5px"> /dia • dura <b>${d>=99?"—":d.toFixed(1)} dias</b></p>
+ <div class="row" style="margin-top:9px"><button class="ghost" data-dec="${x}">−1</button><button class="ghost" data-inc="${x}">+1</button><button class="ghost" data-del="${x}">Excluir</button></div></div>`}).join("");
+ document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{items[b.dataset.inc].qty++;save();render()});
+ document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{let i=items[b.dataset.dec];i.qty=Math.max(0,i.qty-1);save();render()});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{items.splice(b.dataset.del,1);save();render()});
+ document.querySelectorAll("[data-use]").forEach(inp=>inp.onchange=()=>{items[inp.dataset.use].use=Math.max(.1,+inp.value||1);save();render()});
+ const bad=items.filter(i=>status(i)!="grn");
+ $("alerts").innerHTML=bad.length?bad.map(i=>`<div class="alert ${status(i)=="yel"?"y":""}"><b>${status(i)=="red"?"🔴":"🟡"} ${i.name}</b> — ${i.qty} un., acaba em ~${days(i).toFixed(1)} dias. Sugestão: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} un.</div>`).join(""):`<div class="alert y">🟢 Nenhum item crítico agora. O sistema segue conferindo.</div>`;
+ $("shop").value=bad.length?"🛒 LISTA DE COMPRA — Estoque Vivo\n"+bad.map(i=>`• ${i.name}: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} un. (tem ${i.qty}, dura ~${days(i).toFixed(1)} dias)`).join("\n"):"Nada para comprar agora. ✅";
+}
+let stream=null;
+$("btnCam").onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+$("video").srcObject=stream;$("video").style.display="block";$("camBtns").style.display="flex";$("hint").textContent="Câmera aberta. Enquadre a prateleira e toque em Tirar foto."}
+catch(e){$("hint").textContent="Não consegui abrir a câmera ("+e.name+"). Use Enviar foto — no Android ela abre a câmera também."}};
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("video").style.display="none";$("camBtns").style.display="none"}
+$("btnStop").onclick=stopCam;
+function showPhoto(src){$("photo").src=src;$("photoWrap").style.display="block";marks=[];drawMarks();
+$("hint").textContent="Foto pronta. Toque em cada unidade de "+items[$("selItem").value].name+" para contar."}
+$("btnShot").onclick=()=>{const v=$("video"),c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
+c.getContext("2d").drawImage(v,0,0);showPhoto(c.toDataURL("image/jpeg",.85));stopCam()};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>showPhoto(r.result);r.readAsDataURL(f)};
+function drawMarks(){document.querySelectorAll(".mark").forEach(m=>m.remove());
+marks.forEach((m,x)=>{const d=document.createElement("div");d.className="mark";d.textContent=x+1;
+d.style.left=m.x+"%";d.style.top=m.y+"%";d.onclick=ev=>{ev.stopPropagation();marks.splice(x,1);drawMarks()};$("photoWrap").appendChild(d)});
+$("count").textContent=marks.length}
+$("photoWrap").onclick=e=>{const r=$("photoWrap").getBoundingClientRect();
+marks.push({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100});
+if(navigator.vibrate)navigator.vibrate(15);drawMarks()};
+$("btnUndo").onclick=()=>{marks.pop();drawMarks()};
+$("btnClear").onclick=()=>{marks=[];drawMarks()};
+$("btnSave").onclick=()=>{const i=items[$("selItem").value];if(!i)return;
+i.qty=marks.length;save();render();
+$("saveMsg").textContent=`✅ ${i.name}: ${i.qty} un. salvas. Dura ~${days(i).toFixed(1)} dias — ${statusTxt(i)}.`;
+if(status(i)=="red")notify("🔴 "+i.name+" crítico","Tem "+i.qty+" un., acaba em ~"+days(i).toFixed(1)+" dias.")};
+$("btnAdd").onclick=()=>{const n=$("newName").value.trim();if(!n)return alert("Escreve o nome do produto.");
+items.push({name:n,qty:Math.max(0,+$("newQty").value||0),use:Math.max(.1,+$("newUse").value||1)});$("newName").value="";save();render()};
+function notify(t,b){if(navigator.vibrate)navigator.vibrate([80,40,80]);
+if("Notification"in window&&Notification.permission=="granted")new Notification(t,{body:b});}
+$("btnNotify").onclick=async()=>{if(!("Notification"in window))return alert("Este navegador não suporta avisos.");
+const p=await Notification.requestPermission();alert(p=="granted"?"✅ Avisos ativados neste celular.":"Aviso não autorizado. Você pode liberar nas configurações do navegador.")};
+$("btnTest").onclick=()=>{const bad=items.filter(i=>status(i)=="red");
+notify(bad.length?"🔴 Estoque Vivo: item crítico":"🟢 Estoque Vivo",bad.length?bad.map(i=>i.name+" acaba em ~"+days(i).toFixed(1)+" dias").join("; "):"Nenhum item crítico agora.");
+alert("Aviso disparado. Se ele não apareceu como notificação, toque em Ativar aviso primeiro.")};
+$("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("shop").value);$("copyMsg").textContent="✅ Lista copiada. Cola no WhatsApp do fornecedor."}catch(e){$("shop").select();document.execCommand("copy");$("copyMsg").textContent="✅ Lista copiada."}};
+$("btnShare").onclick=()=>{if(navigator.share)navigator.share({title:"Lista de compra",text:$("shop").value});else $("btnCopy").click()};
+let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+$("btnInstall").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}
+else alert("No Chrome: três pontinhos ⋮ → Instalar app / Adicionar à tela inicial.")};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+</script></body></html>
