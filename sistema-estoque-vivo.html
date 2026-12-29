@@ -88,7 +88,7 @@ footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 <p class="sub">A IA também conta numa foto enviada. Se ela errar, toque para corrigir as marcas e salve — a correção vale mais que a IA.</p>
 <div class="card">
 <div class="row">
-<label class="btn ghost" style="margin:0">🖼️ Enviar foto e contar<input id="file" type="file" accept="image/*" capture="environment" hidden></label>
+<label class="btn ghost" style="margin:0">🖼️ Enviar foto e contar<input id="file" type="file" accept="image/*" hidden></label>
 <button class="ghost" id="btnShot" disabled>⏺️ Foto da câmera ao vivo</button>
 </div>
 <div id="photoWrap" style="margin-top:14px"><img id="photo" alt="Foto do estoque para conferência"></div>
@@ -132,7 +132,10 @@ footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 </main>
 <script>
 const KEY="estoque-vivo-v1";
-let items=JSON.parse(localStorage.getItem(KEY)||"null")||[
+let items=null;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+if(Array.isArray(saved))items=saved.filter(i=>i&&typeof i.name=="string"&&isFinite(i.qty)&&isFinite(i.use)&&i.use>0);}catch(e){}
+if(!items)items=[
 {name:"Óleo de cozinha",qty:6,use:4},{name:"Molho de tomate",qty:18,use:5},
 {name:"Queijo muçarela (kg)",qty:9,use:2},{name:"Farinha de trigo (kg)",qty:25,use:4},
 {name:"Arroz (kg)",qty:30,use:5},{name:"Caixas de pizza",qty:80,use:25}];
@@ -142,7 +145,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const days=i=>i.use>0?i.qty/i.use:999;
 const status=i=>days(i)<=2?"red":days(i)<=5?"yel":"grn";
 const statusTxt=i=>days(i)<=2?"🔴 CRÍTICO":days(i)<=5?"🟡 BAIXANDO":"🟢 OK";
-function save(){localStorage.setItem(KEY,JSON.stringify(items))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
 function render(){
  const keep=$("selItem").value;
  $("selItem").innerHTML=items.map((i,x)=>`<option value="${x}">${esc(i.name)}</option>`).join("");
@@ -163,7 +166,12 @@ function render(){
  $("shop").value=bad.length?"🛒 LISTA DE COMPRA — Estoque Vivo\n"+bad.map(i=>`• ${i.name}: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} un. (tem ${i.qty}, dura ~${days(i).toFixed(1)} dias)`).join("\n"):"Nada para comprar agora. ✅";
 }
 function notify(t,b){if(navigator.vibrate)navigator.vibrate([80,40,80]);
-if("Notification"in window&&Notification.permission=="granted")new Notification(t,{body:b});}
+if(!("Notification"in window)||Notification.permission!="granted")return;
+/* No Android, new Notification() lança erro: o aviso vai pelo service worker. */
+const fallback=()=>{try{new Notification(t,{body:b})}catch(e){}};
+if(navigator.serviceWorker&&navigator.serviceWorker.ready)
+ navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:"icon-estoque-camera.svg"})).catch(fallback);
+else fallback();}
 function log(msg){const li=document.createElement("li");li.textContent=msg;$("log").prepend(li);
 while($("log").children.length>8)$("log").lastChild.remove();}
 function registerQty(qty,origem){
@@ -175,7 +183,7 @@ function registerQty(qty,origem){
 }
 /* ---------- visão no navegador (COCO-SSD) ---------- */
 const PT={bottle:"garrafa",cup:"copo",bowl:"tigela",banana:"banana",apple:"maçã",orange:"laranja",
-carrot:"cenoura",broccoli:"brócolis",pizza:"pizza",donut:"donut",cake:"bolo","hot dog":"cachorro-quente",
+carrot:"cenoura",broccoli:"brócolis",pizza:"pizza",donut:"donut",cake:"bolo","hot dog":"cachorro-quente",sandwich:"sanduíche",
 chair:"cadeira","dining table":"mesa",tv:"tela",laptop:"notebook","cell phone":"celular",book:"livro",
 clock:"relógio",vase:"vaso",scissors:"tesoura",toothbrush:"escova",refrigerator:"geladeira",
 microwave:"micro-ondas",oven:"forno",sink:"pia",knife:"faca",spoon:"colher",fork:"garfo",
@@ -243,9 +251,10 @@ async function scanLoop(){
    const dots="●".repeat(Math.min(3,stableHits))+"○".repeat(Math.max(0,3-stableHits));
    const item=items[$("selItem").value];
    if($("autoSave").checked&&n>0&&stableHits>=3&&item&&item.qty!==n){
-    const key=$("selItem").value+":"+n;
-    if(key!==lastRegisteredKey){lastRegisteredKey=key;registerQty(n,"câmera automática");
-     $("aiStatus").textContent=`✅ Registrado sozinho: ${item.name} = ${n} un. A câmera continua olhando — se a prateleira mudar, ela atualiza.`;}
+    /* Sem trava por contagem: se o painel divergir do que a câmera vê
+       (ex.: ajuste manual +1), ela registra de novo e corrige. */
+    registerQty(n,"câmera automática");
+    $("aiStatus").textContent=`✅ Registrado sozinho: ${item.name} = ${n} un. A câmera continua olhando — se a prateleira mudar, ela atualiza.`;
    }else{
     $("aiStatus").textContent=n>0
      ?`👁️ IA olhando… ${n} reconhecido(s), confirmando a contagem ${dots}${$("autoSave").checked?" — registra sozinha quando estabilizar.":" — registro automático desligado."}`
@@ -257,7 +266,7 @@ async function scanLoop(){
  if(scanning)setTimeout(scanLoop,650);
 }
 setInterval(()=>{$("clock").textContent=new Date().toLocaleTimeString("pt-BR");},1000);
-$("thr").oninput=()=>$("thrVal").textContent=$("thr").value+"%";
+$("thr").oninput=()=>{$("thrVal").textContent=$("thr").value+"%";stableCount=null;stableHits=0;};
 $("selItem").onchange=()=>{stableCount=null;stableHits=0;lastRegisteredKey="";
  const nome=(items[$("selItem").value]||{}).name||"";
  if(/pizza/i.test(nome))$("selClass").value="pizza";
@@ -266,6 +275,8 @@ $("selClass").onchange=()=>{stableCount=null;stableHits=0;lastRegisteredKey="";}
 $("btnAuto").onclick=async()=>{
  $("btnAuto").disabled=true;
  try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+   throw Object.assign(new Error("este navegador não libera a câmera aqui — abra o link no Chrome"),{name:"Câmera indisponível"});
   await loadModel();
   $("aiStatus").textContent="⏳ IA pronta. Abrindo a câmera…";
   stream=await navigator.mediaDevices.getUserMedia({
@@ -326,8 +337,9 @@ marks.push({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100});
 if(navigator.vibrate)navigator.vibrate(15);drawMarks()};
 $("btnUndo").onclick=()=>{marks.pop();drawMarks()};
 $("btnClear").onclick=()=>{marks=[];drawMarks()};
-$("btnSave").onclick=()=>{registerQty(marks.length,"conferência por foto");
-const i=items[$("selItem").value];
+$("btnSave").onclick=()=>{const i=items[$("selItem").value];
+if(!i){$("saveMsg").textContent="⚠️ Adicione um produto no painel antes de salvar a contagem.";return;}
+registerQty(marks.length,"conferência por foto");
 $("saveMsg").textContent=`✅ ${i.name}: ${i.qty} un. salvas. Dura ~${days(i).toFixed(1)} dias — ${statusTxt(i)}.`;};
 $("btnAdd").onclick=()=>{const n=$("newName").value.trim();if(!n)return alert("Escreve o nome do produto.");
 items.push({name:n,qty:Math.max(0,+$("newQty").value||0),use:Math.max(.1,+$("newUse").value||1)});$("newName").value="";save();render()};
