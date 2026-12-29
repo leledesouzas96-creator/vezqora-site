@@ -1,0 +1,16 @@
+{
+ "name": "Velocity Bike Livre IA VEZQORA",
+ "short_name": "Bike Livre",
+ "description": "Previa demonstrativa: camera conta bikes livres e ocupadas e mostra a bike mais usada.",
+ "lang": "pt-BR",
+ "start_url": "./previa-velocity.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#050a10",
+ "theme_color": "#07131c",
+ "icons": [
+  {"src": "./icon-velocity.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "./icon-velocity.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}
