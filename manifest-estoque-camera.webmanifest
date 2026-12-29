@@ -1,0 +1,16 @@
+{
+ "name": "Estoque Vivo IA VEZQORA",
+ "short_name": "Estoque Vivo",
+ "description": "Prévia demonstrativa: câmera olha o estoque e avisa antes de acabar.",
+ "lang": "pt-BR",
+ "start_url": "./mini-app-estoque-camera.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#05030d",
+ "theme_color": "#160a2e",
+ "icons": [
+  {"src": "./icon-estoque-camera.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "./icon-estoque-camera.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}
