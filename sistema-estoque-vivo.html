@@ -37,7 +37,7 @@ label{font-size:13px;color:#cbbfe8;display:block;margin:10px 0 5px}.check{displa
 .orb.speaking{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.14);box-shadow:0 0 54px #ec4899cc}}
 #log{list-style:none;margin-top:10px}#log li{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.45}
 textarea{width:100%;min-height:110px;border-radius:14px;background:#140b2a;color:#fff;border:1px solid #ffffff33;padding:12px}
-footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
+.order{border:1px solid #f59e0b66;background:#f59e0b12;border-radius:18px;padding:15px;margin-top:14px}.order.approved{border-color:#22c55e88;background:#22c55e14}.msg{background:#140b2a;border:1px solid #ffffff2b;border-radius:14px;padding:13px;line-height:1.6;white-space:pre-wrap;margin-top:12px;font-size:15px}footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 </style></head><body><main class="app">
 <section>
 <span class="tag">📹 CÂMERA AUTOMÁTICA AO VIVO • VEZQORA</span>
@@ -135,6 +135,21 @@ footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 <p class="small center" id="copyMsg" style="margin-top:10px"></p>
 </section>
 
+
+<section><h2>6. IA avisa o fornecedor 🚚</h2>
+<p class="sub">Para acelerar: a IA monta a mensagem com <b>produto, quantidade e dia da entrega</b> de tudo que está crítico ou baixando. <b>Nada sai sozinho:</b> o gerente confere, pode corrigir quantidade/data/fornecedor, aprova — e só depois o botão de enviar libera.</p>
+<div class="card">
+<label>Nome da empresa que está pedindo</label><input id="companyName" value="Minha empresa (exemplo)">
+<label>Fornecedor padrão (nome)</label><input id="supplierName" placeholder="Ex.: Distribuidora Exemplo">
+<label>WhatsApp do fornecedor padrão</label><input id="supplierPhone" inputmode="tel" placeholder="Ex.: 51 99999-0000 (número de exemplo)">
+<p class="small" style="margin-top:8px">O número de exemplo acima <b>não é de fornecedor real</b>: troque pelo WhatsApp verdadeiro antes de aprovar. Cada pedido abaixo também pode ter fornecedor próprio.</p>
+<button id="btnGenOrders" style="width:100%;margin-top:14px">🤖 IA montar mensagens aos fornecedores</button>
+<p class="small center" id="ordersMsg" style="margin-top:10px">A quantidade sugerida repõe até 7 dias e a data sugerida é antes de o item acabar. O gerente pode mudar tudo antes de aprovar.</p>
+</div>
+<div id="orders"></div>
+<p class="small" style="margin-top:12px">Neste protótipo, enviar abre o WhatsApp já com a mensagem pronta para o gerente tocar em enviar lá. Na implantação real, com a API oficial do WhatsApp e os fornecedores cadastrados, a IA pode disparar sozinha <b>depois</b> da aprovação do gerente — e pedir confirmação de preço e prazo ao fornecedor. Pedido só vale quando o fornecedor confirmar.</p>
+</section>
+
 <section><h2>Como vira sistema real na empresa</h2>
 <div class="card"><p class="sub">1️⃣ Câmera fixa (ou a que já existe, se enxergar a prateleira) apontada só para o estoque, ligada o dia todo.<br>2️⃣ Treinamento com foto dos produtos reais da empresa — aí ela reconhece o item certo, não só “garrafa”.<br>3️⃣ Contagem automática nos horários combinados; se tiver dúvida, pergunta ao gerente em vez de chutar.<br>4️⃣ Aviso no celular do gerente e lista de compra aprovada num toque. Validade e qualidade seguem com a equipe; sem reconhecimento facial.</p>
 <p class="sub" style="margin-top:12px"><b>Cliente Fundador:</b> R$ 497 + R$ 297/mês nos 3 primeiros meses. Câmeras e instalação avaliadas no local antes, sem surpresa.</p>
@@ -142,7 +157,7 @@ footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 <button class="ghost" id="btnInstall" style="width:100%;margin-top:10px">📲 Instalar app na tela inicial</button>
 <p class="small center" style="margin-top:8px">Se não abrir a instalação: três pontinhos ⋮ do Chrome → Instalar app / Adicionar à tela inicial.</p></div>
 </section>
-<footer>Estoque Vivo IA — câmera automática VEZQORA. Detecção real no navegador com modelo genérico COCO-SSD (categorias, sem marca/rótulo); item escondido pode escapar — confira antes de confiar. Contagem por produto específico é etapa da implantação com câmera fixa e treinamento. IA de voz fala quantidades e o que sai mais/menos pelo uso por dia cadastrado. Dados de exemplo editáveis, salvos só neste aparelho.<br><b>Leandro Santana, CEO — VEZQORA, Novo Hamburgo/RS</b></footer>
+<footer>Estoque Vivo IA — câmera automática VEZQORA. Detecção real no navegador com modelo genérico COCO-SSD (categorias, sem marca/rótulo); item escondido pode escapar — confira antes de confiar. Contagem por produto específico é etapa da implantação com câmera fixa e treinamento. IA de voz fala quantidades e o que sai mais/menos pelo uso por dia cadastrado. Mensagens a fornecedores são montadas pela IA e só liberam o envio depois da aprovação do gerente. Dados de exemplo editáveis, salvos só neste aparelho.<br><b>Leandro Santana, CEO — VEZQORA, Novo Hamburgo/RS</b></footer>
 </main>
 <script>
 const KEY="estoque-vivo-v1";
@@ -426,6 +441,76 @@ notify(bad.length?"🔴 Estoque Vivo: item crítico":"🟢 Estoque Vivo",bad.len
 alert("Aviso disparado. Se ele não apareceu como notificação, toque em Ativar aviso primeiro.")};
 $("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("shop").value);$("copyMsg").textContent="✅ Lista copiada. Cola no WhatsApp do fornecedor."}catch(e){$("shop").select();document.execCommand("copy");$("copyMsg").textContent="✅ Lista copiada."}};
 $("btnShare").onclick=()=>{if(navigator.share)navigator.share({title:"Lista de compra",text:$("shop").value});else $("btnCopy").click()};
+
+/* ---------- IA avisa fornecedores (aprovação do gerente) ---------- */
+let orders=[];try{const o=JSON.parse(localStorage.getItem(KEY+"-orders")||"[]");
+if(Array.isArray(o))orders=o.filter(x=>x&&x.product&&x.qty>0&&x.date);}catch(e){}
+function saveOrders(){try{localStorage.setItem(KEY+"-orders",JSON.stringify(orders))}catch(e){}}
+const suggestedQty=i=>Math.max(1,Math.ceil(i.use*7-i.qty));
+function suggestedDate(i){const d=new Date();d.setHours(12,0,0,0);
+ /* Entrega 1 dia antes de acabar; crítico pede para amanhã. */
+ const add=Math.max(1,Math.floor(days(i))-1);d.setDate(d.getDate()+add);
+ return d.toISOString().slice(0,10);}
+function fmtDate(iso){const d=new Date(iso+"T12:00:00");
+ return isNaN(d)?iso:d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});}
+function orderMessage(o){
+ const empresa=($("companyName").value||"").trim()||"Minha empresa";
+ const forn=(o.supplier||"").trim();
+ return `Olá${forn?", "+forn:""}! Sou da ${empresa}. Nosso estoque avisou que precisamos de ${o.qty} un. de ${o.product}, para entrega até ${fmtDate(o.date)}. Pode confirmar preço, prazo e se consegue entregar nesse dia? O pedido só vale depois da sua confirmação. Obrigado!`;
+}
+const onlyDigits=s=>String(s||"").replace(/\D/g,"");
+function waLink(o){let n=onlyDigits(o.phone);if(n.length<=11)n="55"+n;
+ return "https://wa.me/"+n+"?text="+encodeURIComponent(orderMessage(o));}
+function renderOrders(){
+ const box=$("orders");if(!box)return;
+ box.innerHTML=orders.map((o,x)=>`<div class="order ${o.approved?"approved":""}">
+ <div class="itemtop"><b>🚚 ${esc(o.product)}</b><span class="pill ${o.sent?"grn":o.approved?"grn":"yel"}">${o.sent?"📨 ABERTO NO WHATSAPP":o.approved?"✅ APROVADO PELO GERENTE":"⏳ ESPERANDO APROVAÇÃO"}</span></div>
+ <div class="row"><div><label>Quantidade (un.)</label><input type="number" min="1" value="${o.qty}" data-oqty="${x}"></div>
+ <div><label>Entregar até</label><input type="date" value="${o.date}" data-odate="${x}"></div></div>
+ <label>Fornecedor</label><input value="${esc(o.supplier||"")}" placeholder="Nome do fornecedor" data-osup="${x}">
+ <label>WhatsApp do fornecedor</label><input inputmode="tel" value="${esc(o.phone||"")}" placeholder="51 99999-0000 (exemplo)" data-ophone="${x}">
+ <div class="msg">${esc(orderMessage(o))}</div>
+ <div class="row" style="margin-top:12px">
+ <button data-oapprove="${x}">${o.approved?"↩️ Voltar para conferência":"✅ Gerente aprova esta mensagem"}</button>
+ <button class="ghost" data-ovoice="${x}">🎙️ Ouvir</button></div>
+ <div class="row" style="margin-top:10px">
+ <button data-osend="${x}" ${o.approved?"":"disabled"}>📲 Enviar no WhatsApp do fornecedor</button>
+ <button class="ghost" data-ocopy="${x}" ${o.approved?"":"disabled"}>📋 Copiar</button></div>
+ ${o.approved?"":'<p class="small" style="margin-top:8px">🔒 Enviar e copiar liberam só depois que o gerente aprovar. Se mudar quantidade, data ou fornecedor, volta para conferência.</p>'}
+ </div>`).join("");
+ const touch=x=>{orders[x].approved=false;orders[x].sent=false;saveOrders();renderOrders();};
+ box.querySelectorAll("[data-oqty]").forEach(el=>el.onchange=()=>{orders[el.dataset.oqty].qty=Math.max(1,+el.value||1);touch(el.dataset.oqty)});
+ box.querySelectorAll("[data-odate]").forEach(el=>el.onchange=()=>{if(el.value)orders[el.dataset.odate].date=el.value;touch(el.dataset.odate)});
+ box.querySelectorAll("[data-osup]").forEach(el=>el.onchange=()=>{orders[el.dataset.osup].supplier=el.value.trim();touch(el.dataset.osup)});
+ box.querySelectorAll("[data-ophone]").forEach(el=>el.onchange=()=>{orders[el.dataset.ophone].phone=el.value.trim();touch(el.dataset.ophone)});
+ box.querySelectorAll("[data-oapprove]").forEach(el=>el.onclick=()=>{const o=orders[el.dataset.oapprove];
+  o.approved=!o.approved;if(!o.approved)o.sent=false;saveOrders();renderOrders();
+  if(o.approved)$("ordersMsg").textContent="✅ Aprovado pelo gerente: "+o.product+" — agora o botão de WhatsApp liberou.";});
+ box.querySelectorAll("[data-ovoice]").forEach(el=>el.onclick=()=>speak(orderMessage(orders[el.dataset.ovoice])));
+ box.querySelectorAll("[data-ocopy]").forEach(el=>el.onclick=async()=>{const o=orders[el.dataset.ocopy];if(!o.approved)return;
+  try{await navigator.clipboard.writeText(orderMessage(o));$("ordersMsg").textContent="✅ Mensagem de "+o.product+" copiada.";}
+  catch(e){$("ordersMsg").textContent="Não consegui copiar aqui — abra pelo WhatsApp ou compartilhe.";}});
+ box.querySelectorAll("[data-osend]").forEach(el=>el.onclick=()=>{const o=orders[el.dataset.osend];
+  if(!o.approved)return alert("O gerente precisa aprovar antes de enviar.");
+  if(onlyDigits(o.phone).length<10)return alert("Coloque o WhatsApp verdadeiro do fornecedor (com DDD) antes de enviar.");
+  if(onlyDigits(o.phone).endsWith("999990000"))return alert("Esse é o número de exemplo. Troque pelo WhatsApp verdadeiro do fornecedor.");
+  o.sent=true;saveOrders();renderOrders();
+  window.open(waLink(o),"_blank");});
+}
+$("btnGenOrders").onclick=()=>{
+ const bad=items.filter(i=>status(i)!="grn");
+ if(!bad.length){$("ordersMsg").textContent="🟢 Nada crítico ou baixando agora — nenhum fornecedor precisa ser avisado.";return;}
+ orders=bad.map(i=>({product:i.name,qty:suggestedQty(i),date:suggestedDate(i),
+  supplier:$("supplierName").value.trim(),phone:$("supplierPhone").value.trim(),
+  approved:false,sent:false}));
+ saveOrders();renderOrders();
+ $("ordersMsg").textContent=`🤖 IA montou ${orders.length} mensagem(ns). Gerente: confira produto, quantidade e dia, aprove uma por uma — nada foi enviado ainda.`;
+ $("orders").scrollIntoView({behavior:"smooth"});
+ if($("voiceAuto")&&$("voiceAuto").checked)
+  speak(`Montei ${orders.length} mensagens para fornecedores. `+orders.map(o=>`${o.qty} unidades de ${o.product}, entrega até ${fmtDate(o.date)}.`).join(" ")+" Nada foi enviado. O gerente precisa aprovar.");
+};
+$("companyName").oninput=()=>{orders.forEach(o=>{o.approved=false;o.sent=false});saveOrders();renderOrders();};
+renderOrders();
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("btnInstall").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}
 else alert("No Chrome: três pontinhos ⋮ → Instalar app / Adicionar à tela inicial.")};
