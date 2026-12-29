@@ -32,6 +32,9 @@ label{font-size:13px;color:#cbbfe8;display:block;margin:10px 0 5px}.check{displa
 .bar{height:9px;background:#ffffff1c;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#22c55e)}
 .small{font-size:13px;color:#cbbfe8;line-height:1.5}.alert{border-left:5px solid #ef4444;background:#ef44441c;padding:12px;border-radius:12px;margin-top:10px;line-height:1.45}.alert.y{border-color:#f59e0b;background:#f59e0b1c}
 #aiStatus{background:#052e16;border:1px solid #22c55e66;color:#bbf7d0;border-radius:14px;padding:12px;line-height:1.5;margin-top:12px;font-weight:700}
+#voiceText{background:#140b2a;border:1px solid #a78bfa55;border-radius:14px;padding:13px;line-height:1.6;margin-top:12px;white-space:pre-wrap}
+.orb{width:74px;height:74px;border-radius:50%;margin:8px auto;background:radial-gradient(circle at 35% 30%,#fde68a,#ec4899 55%,#7c3aed);box-shadow:0 0 34px #ec489988;transition:transform .25s}
+.orb.speaking{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.14);box-shadow:0 0 54px #ec4899cc}}
 #log{list-style:none;margin-top:10px}#log li{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.45}
 textarea{width:100%;min-height:110px;border-radius:14px;background:#140b2a;color:#fff;border:1px solid #ffffff33;padding:12px}
 footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
@@ -101,6 +104,17 @@ footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 
 <section><h2>3. Painel do estoque 📊</h2>
 <p class="sub">Quantidade registrada pela câmera, uso por dia e quantos dias ainda dura. Fica salvo neste celular.</p>
+<div class="card" id="voiceCard">
+<h2 style="font-size:19px;text-align:center">🎙️ IA de voz do estoque</h2>
+<div class="orb" id="voiceOrb"></div>
+<p class="sub center" id="voiceStatus">Toque e ela fala quanto tem de cada produto, o que sai mais e o que sai menos.</p>
+<div class="row" style="margin-top:14px"><button id="btnVoiceReport">🎙️ Ouvir relatório do estoque</button><button class="ghost" id="btnVoiceStop" disabled>⏹️ Parar voz</button></div>
+<div class="row" style="margin-top:10px"><button class="ghost" id="btnVoiceMost">📈 O que sai mais?</button><button class="ghost" id="btnVoiceLeast">📉 O que sai menos?</button><button class="ghost" id="btnVoiceCritical">🔴 O que está acabando?</button></div>
+<div id="voiceRank" style="margin-top:12px"></div>
+<label class="check"><input type="checkbox" id="voiceAuto"> Falar sozinha quando a câmera registrar ou um item ficar crítico</label>
+<div id="voiceText">O relatório falado também aparece escrito aqui, para conferir sem som.</div>
+<p class="small" style="margin-top:10px">“Sai mais / sai menos” aqui é pelo <b>uso por dia cadastrado</b> de cada produto (editável no painel abaixo). Na implantação real, a saída vem do histórico de vendas e das contagens da câmera, e a voz pode falar nos horários combinados com o gerente.</p>
+</div>
 <div id="items"></div>
 <div class="card"><h2 style="font-size:18px">Adicionar produto</h2>
 <label>Nome</label><input id="newName" placeholder="Ex.: Leite condensado">
@@ -128,7 +142,7 @@ footer{padding:20px 18px;color:#a99bc9;font-size:13px;line-height:1.6}
 <button class="ghost" id="btnInstall" style="width:100%;margin-top:10px">📲 Instalar app na tela inicial</button>
 <p class="small center" style="margin-top:8px">Se não abrir a instalação: três pontinhos ⋮ do Chrome → Instalar app / Adicionar à tela inicial.</p></div>
 </section>
-<footer>Estoque Vivo IA — câmera automática VEZQORA. Detecção real no navegador com modelo genérico COCO-SSD (categorias, sem marca/rótulo); item escondido pode escapar — confira antes de confiar. Contagem por produto específico é etapa da implantação com câmera fixa e treinamento. Dados de exemplo editáveis, salvos só neste aparelho.<br><b>Leandro Santana, CEO — VEZQORA, Novo Hamburgo/RS</b></footer>
+<footer>Estoque Vivo IA — câmera automática VEZQORA. Detecção real no navegador com modelo genérico COCO-SSD (categorias, sem marca/rótulo); item escondido pode escapar — confira antes de confiar. Contagem por produto específico é etapa da implantação com câmera fixa e treinamento. IA de voz fala quantidades e o que sai mais/menos pelo uso por dia cadastrado. Dados de exemplo editáveis, salvos só neste aparelho.<br><b>Leandro Santana, CEO — VEZQORA, Novo Hamburgo/RS</b></footer>
 </main>
 <script>
 const KEY="estoque-vivo-v1";
@@ -140,6 +154,9 @@ if(!items)items=[
 {name:"Queijo muçarela (kg)",qty:9,use:2},{name:"Farinha de trigo (kg)",qty:25,use:4},
 {name:"Arroz (kg)",qty:30,use:5},{name:"Caixas de pizza",qty:80,use:25}];
 let marks=[];
+let exits={};try{exits=JSON.parse(localStorage.getItem(KEY+"-exits")||"{}")||{}}catch(e){}
+function saveExits(){try{localStorage.setItem(KEY+"-exits",JSON.stringify(exits))}catch(e){}}
+function ranked(){return [...items].sort((a,b)=>b.use-a.use)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const days=i=>i.use>0?i.qty/i.use:999;
@@ -158,9 +175,13 @@ function render(){
  <p class="small">${i.qty} un. • uso <input type="number" min="0.1" step="0.1" value="${i.use}" data-use="${x}" style="width:74px;display:inline;padding:5px"> /dia • dura <b>${d>=99?"—":d.toFixed(1)} dias</b></p>
  <div class="row" style="margin-top:9px"><button class="ghost" data-dec="${x}">−1</button><button class="ghost" data-inc="${x}">+1</button><button class="ghost" data-del="${x}">Excluir</button></div></div>`}).join("");
  document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{items[b.dataset.inc].qty++;save();render()});
- document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{let i=items[b.dataset.dec];i.qty=Math.max(0,i.qty-1);save();render()});
+ document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{let i=items[b.dataset.dec];if(i.qty>0){i.qty--;exits[i.name]=(exits[i.name]||0)+1;saveExits()}save();render()});
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{items.splice(b.dataset.del,1);save();render()});
  document.querySelectorAll("[data-use]").forEach(inp=>inp.onchange=()=>{items[inp.dataset.use].use=Math.max(.1,+inp.value||1);save();render()});
+ const rk=ranked();
+ if($("voiceRank"))$("voiceRank").innerHTML=items.length?`<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="stat"><span>📈 SAI MAIS</span><b style="font-size:19px">${esc(rk[0].name)}</b><span>${rk[0].use}/dia • tem ${rk[0].qty} un.</span></div>
+ <div class="stat"><span>📉 SAI MENOS</span><b style="font-size:19px">${esc(rk[rk.length-1].name)}</b><span>${rk[rk.length-1].use}/dia • tem ${rk[rk.length-1].qty} un.</span></div></div>`:"";
  const bad=items.filter(i=>status(i)!="grn");
  $("alerts").innerHTML=bad.length?bad.map(i=>`<div class="alert ${status(i)=="yel"?"y":""}"><b>${status(i)=="red"?"🔴":"🟡"} ${esc(i.name)}</b> — ${i.qty} un., acaba em ~${days(i).toFixed(1)} dias. Sugestão: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} un.</div>`).join(""):`<div class="alert y">🟢 Nenhum item crítico agora. A câmera segue conferindo.</div>`;
  $("shop").value=bad.length?"🛒 LISTA DE COMPRA — Estoque Vivo\n"+bad.map(i=>`• ${i.name}: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} un. (tem ${i.qty}, dura ~${days(i).toFixed(1)} dias)`).join("\n"):"Nada para comprar agora. ✅";
@@ -176,11 +197,66 @@ function log(msg){const li=document.createElement("li");li.textContent=msg;$("lo
 while($("log").children.length>8)$("log").lastChild.remove();}
 function registerQty(qty,origem){
  const i=items[$("selItem").value];if(!i)return;
+ if(qty<i.qty){exits[i.name]=(exits[i.name]||0)+(i.qty-qty);saveExits()}
  i.qty=qty;save();render();
  const hora=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  log(`📹 ${hora} — ${i.name}: ${qty} un. registrados (${origem}). Dura ~${days(i).toFixed(1)} dias — ${statusTxt(i)}.`);
  if(status(i)=="red")notify("🔴 "+i.name+" crítico","A câmera contou "+qty+" un., acaba em ~"+days(i).toFixed(1)+" dias.");
+ if($("voiceAuto")&&$("voiceAuto").checked)
+  speak(`Registrado. ${i.name}: ${qty} unidades. Dura cerca de ${fmtNum(days(i))} dias.${status(i)=="red"?" Atenção: está crítico, precisa comprar.":""}`);
 }
+/* ---------- IA de voz do estoque ---------- */
+const fmtNum=n=>String(Math.round(n*10)/10).replace(".",",");
+let voiceQueue=[],speaking=false;
+function pickVoice(){const vs=speechSynthesis.getVoices();
+ return vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+function speak(text){
+ $("voiceText").textContent=text;
+ if(!("speechSynthesis"in window)){$("voiceStatus").textContent="⚠️ Este navegador não tem voz. O relatório está escrito abaixo.";return}
+ speechSynthesis.cancel();
+ /* Frases curtas em fila: voz longa de uma vez corta no Android. */
+ voiceQueue=text.match(/[^.!?]+[.!?]+/g)||[text];speaking=true;
+ $("voiceOrb").classList.add("speaking");$("btnVoiceStop").disabled=false;
+ $("voiceStatus").textContent="🔊 Falando… toque em Parar voz para interromper.";
+ const next=()=>{
+  if(!speaking||!voiceQueue.length){speaking=false;$("voiceOrb").classList.remove("speaking");
+   $("btnVoiceStop").disabled=true;$("voiceStatus").textContent="✅ Terminei. Toque de novo para ouvir outra vez.";return}
+  const u=new SpeechSynthesisUtterance(voiceQueue.shift().trim());
+  u.lang="pt-BR";u.rate=.96;const v=pickVoice();if(v)u.voice=v;
+  u.onend=next;u.onerror=next;speechSynthesis.speak(u);};
+ next();
+}
+function stopVoice(){speaking=false;voiceQueue=[];
+ if("speechSynthesis"in window)speechSynthesis.cancel();
+ $("voiceOrb").classList.remove("speaking");$("btnVoiceStop").disabled=true;
+ $("voiceStatus").textContent="⏹️ Voz parada.";}
+function reportText(){
+ if(!items.length)return "O painel está vazio. Adicione produtos para eu falar do estoque.";
+ const rk=ranked(),most=rk[0],least=rk[rk.length-1];
+ const crit=items.filter(i=>status(i)=="red"),low=items.filter(i=>status(i)=="yel");
+ let t=`Relatório do estoque. São ${items.length} produtos no painel. `;
+ t+=items.map(i=>`${i.name}: ${i.qty} unidades, dura cerca de ${fmtNum(days(i))} dias.`).join(" ");
+ t+=` O produto que mais sai é ${most.name}, com uso de ${fmtNum(most.use)} por dia, e tem ${most.qty} unidades.`;
+ t+=` O que menos sai é ${least.name}, com uso de ${fmtNum(least.use)} por dia, e tem ${least.qty} unidades.`;
+ if(crit.length)t+=` Atenção: ${crit.map(i=>i.name).join(", ")} está crítico e precisa comprar logo.`;
+ else if(low.length)t+=` Fique de olho: ${low.map(i=>i.name).join(", ")} está baixando.`;
+ else t+=" Nenhum item crítico agora. Estoque tranquilo.";
+ return t;
+}
+$("btnVoiceReport").onclick=()=>speak(reportText());
+$("btnVoiceStop").onclick=stopVoice;
+$("btnVoiceMost").onclick=()=>{if(!items.length)return speak("Painel vazio.");
+ const m=ranked()[0];
+ speak(`O produto que mais sai é ${m.name}: uso de ${fmtNum(m.use)} por dia. Tem ${m.qty} unidades, dura cerca de ${fmtNum(days(m))} dias.${exits[m.name]?` Neste aparelho já foram registradas ${exits[m.name]} saídas dele.`:""}`)};
+$("btnVoiceLeast").onclick=()=>{if(!items.length)return speak("Painel vazio.");
+ const rk=ranked(),m=rk[rk.length-1];
+ speak(`O produto que menos sai é ${m.name}: uso de ${fmtNum(m.use)} por dia. Tem ${m.qty} unidades, dura cerca de ${fmtNum(days(m))} dias. Se está parado, vale promoção ou comprar menos na próxima.`)};
+$("btnVoiceCritical").onclick=()=>{
+ const crit=items.filter(i=>status(i)=="red"),low=items.filter(i=>status(i)=="yel");
+ if(crit.length)speak("Está acabando: "+crit.map(i=>`${i.name}, só ${i.qty} unidades, cerca de ${fmtNum(days(i))} dias. Sugestão: comprar ${Math.max(1,Math.ceil(i.use*7-i.qty))} unidades.`).join(" "));
+ else if(low.length)speak("Nada crítico, mas está baixando: "+low.map(i=>`${i.name}, ${i.qty} unidades, cerca de ${fmtNum(days(i))} dias.`).join(" "));
+ else speak("Nada acabando agora. Todos os produtos estão tranquilos.")};
+if("speechSynthesis"in window)speechSynthesis.getVoices();
 /* ---------- visão no navegador (COCO-SSD) ---------- */
 const PT={bottle:"garrafa",cup:"copo",bowl:"tigela",banana:"banana",apple:"maçã",orange:"laranja",
 carrot:"cenoura",broccoli:"brócolis",pizza:"pizza",donut:"donut",cake:"bolo","hot dog":"cachorro-quente",sandwich:"sanduíche",
