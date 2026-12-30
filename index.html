@@ -1044,8 +1044,77 @@ h1 em{background:linear-gradient(92deg,#f5c451,#ec4899 60%,#a855f7);-webkit-back
 @media(max-width:720px){.hero{padding:40px 2px 34px}.hero h1{font-size:clamp(38px,11vw,48px);letter-spacing:-1.4px}.novas-grid{grid-template-columns:1fr}.tile-grid{grid-template-columns:repeat(3,1fr)}#planos>div>div:first-child{transform:none;margin-top:10px}.count-box b{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.hero::after,.hero-v-orb,.hero h1 em,.hero-voice-link,.cam-visual::after,.live-strip-track,.rank-bar i{animation:none}.rank-bar i{width:var(--w)}}
 </style>
+
+<style id="vezqora-animacoes-2026-12-29">
+/* animacoes mais vivas 2026-12-29 — transform/opacity, leve no celular */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:999;background:linear-gradient(90deg,#f5c451,#ec4899,#a855f7,#38bdf8);border-radius:0 99px 99px 0;pointer-events:none}
+.hero{position:relative;overflow:hidden}
+.hero>*{animation:heroUp .85s cubic-bezier(.2,.9,.25,1.15) both}
+.hero>*:nth-child(1){animation-delay:.05s}.hero>*:nth-child(2){animation-delay:.16s}
+.hero>*:nth-child(3){animation-delay:.28s}.hero>*:nth-child(4){animation-delay:.4s}
+.hero>*:nth-child(5){animation-delay:.52s}.hero>*:nth-child(6){animation-delay:.64s}
+.hero>*:nth-child(7){animation-delay:.76s}.hero>*:nth-child(8){animation-delay:.88s}
+@keyframes heroUp{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.hero-v-orb{position:relative;animation:orbFloat 2.6s ease-in-out infinite}
+.hero-v-orb::before{content:"";position:absolute;inset:-14px;border-radius:38px;border:2px solid rgba(245,196,81,.55);animation:orbRing 2.4s ease-out infinite;pointer-events:none}
+.hero-v-orb::after{content:"";position:absolute;inset:-14px;border-radius:38px;border:2px solid rgba(236,72,153,.45);animation:orbRing 2.4s ease-out 1.2s infinite;pointer-events:none}
+@keyframes orbRing{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.hero h1 em{animation:gradMove 3.2s ease-in-out infinite alternate}
+.hero .btn-primary{animation:ctaPulse 2.2s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.hero-voice-dot{animation:vPulse 1s ease-in-out infinite}
+.eq-bars{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-left:2px;vertical-align:middle}
+.eq-bars i{width:4px;border-radius:99px;background:#4ade80;animation:eqBounce .7s ease-in-out infinite alternate}
+.eq-bars i:nth-child(1){height:7px}.eq-bars i:nth-child(2){height:14px;animation-delay:.15s}
+.eq-bars i:nth-child(3){height:10px;animation-delay:.3s}.eq-bars i:nth-child(4){height:16px;animation-delay:.45s}
+@keyframes eqBounce{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.spark{position:absolute;border-radius:50%;pointer-events:none;opacity:0;animation:sparkFloat linear infinite;z-index:0}
+@keyframes sparkFloat{0%{opacity:0;transform:translateY(24px) scale(.6)}18%{opacity:.95}82%{opacity:.7}100%{opacity:0;transform:translateY(-150px) scale(1.15)}}
+.live-strip-track{animation-duration:20s}
+.live-strip:hover .live-strip-track,.live-strip:active .live-strip-track{animation-play-state:paused}
+.segment-track{animation-duration:19s}
+.anim-reveal{opacity:0;transform:translateY(30px) scale(.975);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.9,.25,1.12);transition-delay:var(--d,0s)}
+.anim-reveal.inview{opacity:1;transform:none}
+.section-head h2{position:relative;display:inline-block}
+.section-head h2::after{content:"";display:block;height:4px;width:0;margin-top:10px;border-radius:99px;background:linear-gradient(90deg,#f5c451,#ec4899,#a855f7);transition:width 1s cubic-bezier(.2,.9,.25,1) .15s}
+.section-head.inview h2::after{width:min(220px,60%)}
+.nova-card{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.nova-card .go{animation:goNudge 1.8s ease-in-out infinite}
+@keyframes goNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.cam-visual::after{animation-duration:2.4s}
+.cam-top span:first-child{animation:vPulse 1.2s ease-in-out infinite}
+.tile{transition:transform .35s ease,box-shadow .35s ease,filter .35s ease}
+.tile.scan-hit{transform:scale(1.1);filter:brightness(1.45);box-shadow:0 0 18px rgba(56,189,248,.75)}
+.count-box b{display:inline-block}
+.count-box.pop{animation:countPop .55s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes countPop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.rank-bar i{animation-play-state:paused}
+.inview .rank-bar i{animation-play-state:running}
+.chat-visual .dash-msg{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.25,1.2)}
+.chat-visual.inview .dash-msg{opacity:1;transform:none}
+.chat-visual.inview .dash-msg:nth-child(2){transition-delay:.25s}
+.chat-visual.inview .dash-msg:nth-child(3){transition-delay:.85s}
+.chat-visual.inview .dash-msg:nth-child(4){transition-delay:1.45s}
+.dash-live{animation:vPulse 1.4s ease-in-out infinite;display:inline-block}
+.office-agent{transition:border-color .25s ease,background .25s ease}
+.office-agent:nth-child(1){animation-delay:0s}.office-agent:nth-child(2){animation-delay:.45s}
+.office-agent:nth-child(3){animation-delay:.9s}.office-agent:nth-child(4){animation-delay:1.35s}
+.office-agent:nth-child(5){animation-delay:1.8s}.office-agent:nth-child(6){animation-delay:2.25s}
+.oa-status{animation:vPulse 1.6s ease-in-out infinite}
+#officeFeed li{animation:previaIn .55s cubic-bezier(.2,.9,.25,1.2) both}
+.btn-primary:active,.btn-secondary:active,.hero-voice-link:active{transform:scale(.97)}
+a,button{transition:transform .18s ease,box-shadow .25s ease,border-color .25s ease}
+@media(prefers-reduced-motion:reduce){
+  .hero>*,.hero-v-orb,.hero-v-orb::before,.hero-v-orb::after,.hero .btn-primary,.eq-bars i,.spark,
+  .nova-card .go,.cam-top span:first-child,.oa-status,.dash-live{animation:none!important}
+  .anim-reveal{opacity:1;transform:none;transition:none}
+  .chat-visual .dash-msg{opacity:1;transform:none;transition:none}
+  .section-head h2::after{width:min(220px,60%);transition:none}
+  .rank-bar i{animation:none;width:var(--w)}
+}
+</style>
 </head>
-<body data-version="site-chamativo-2026-12-29-noite">
+<body data-version="site-animacoes-2026-12-29-noite">
 
   <header>
     <div class="nav-wrap">
@@ -2657,5 +2726,108 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
    },700*(i+1));});
  });
 })();
-</script></body>
+</script>
+<script id="vezqora-animacoes-js">
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('DOMContentLoaded', function(){
+    /* barra de progresso de rolagem */
+    var bar = document.createElement('div'); bar.id = 'scroll-progress'; document.body.appendChild(bar);
+    function onScroll(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    }
+    document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+    /* equalizador no botao de voz */
+    var voiceBtn = document.querySelector('.hero-voice-link');
+    if (voiceBtn && !voiceBtn.querySelector('.eq-bars')) {
+      var eq = document.createElement('span'); eq.className = 'eq-bars'; eq.setAttribute('aria-hidden','true');
+      eq.innerHTML = '<i></i><i></i><i></i><i></i>'; voiceBtn.appendChild(eq);
+    }
+
+    if (reduced) return;
+
+    /* particulas douradas/rosa subindo no hero */
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      var colors = ['#f5c451','#ec4899','#a855f7','#38bdf8'];
+      for (var i = 0; i < 16; i++) {
+        var sp = document.createElement('span'); sp.className = 'spark';
+        var size = 4 + Math.random() * 6;
+        sp.style.width = size + 'px'; sp.style.height = size + 'px';
+        sp.style.left = (4 + Math.random() * 92) + '%';
+        sp.style.bottom = (Math.random() * 30) + '%';
+        sp.style.background = colors[i % colors.length];
+        sp.style.boxShadow = '0 0 12px ' + colors[i % colors.length];
+        sp.style.animationDuration = (5 + Math.random() * 5) + 's';
+        sp.style.animationDelay = (Math.random() * 5) + 's';
+        hero.appendChild(sp);
+      }
+    }
+
+    /* entrada em cascata ao rolar */
+    var targets = document.querySelectorAll('.nova-card,.ramo-card,.proof-card,.section-head,.office-agent,#planos>div>div,.chat-visual,.cam-visual');
+    targets.forEach(function(el){
+      el.classList.add('anim-reveal');
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--d', Math.min(sibs, 5) * 0.12 + 's');
+    });
+
+    function countUp(el){
+      var target = parseInt(el.textContent, 10);
+      if (isNaN(target)) return;
+      var box = el.closest('.count-box'); if (box) box.classList.add('pop');
+      var start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1100, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function(el){ el.classList.add('inview'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('inview');
+        en.target.querySelectorAll('.count-box b').forEach(countUp);
+        io.unobserve(en.target);
+      });
+    }, {threshold: .12});
+    targets.forEach(function(el){ io.observe(el); });
+
+    /* camera varrendo as mesas: destaque passa de tile em tile */
+    var tiles = document.querySelectorAll('.tile-grid .tile');
+    if (tiles.length) {
+      var ti = 0;
+      setInterval(function(){
+        tiles.forEach(function(t){ t.classList.remove('scan-hit'); });
+        tiles[ti % tiles.length].classList.add('scan-hit');
+        ti++;
+      }, 420);
+    }
+
+    /* inclinacao suave dos cartoes novos (so mouse) */
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.nova-card').forEach(function(card){
+        card.addEventListener('mousemove', function(ev){
+          var r = card.getBoundingClientRect();
+          var x = (ev.clientX - r.left) / r.width - .5;
+          var y = (ev.clientY - r.top) / r.height - .5;
+          card.style.transform = 'translateY(-5px) perspective(800px) rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 5) + 'deg)';
+        });
+        card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+      });
+    }
+  });
+})();
+</script>
+</body>
 </html>
