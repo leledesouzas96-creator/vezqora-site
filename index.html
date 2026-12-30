@@ -968,6 +968,26 @@ main,header,footer{position:relative;z-index:1}
 .live-modal{border:1px solid transparent;background:linear-gradient(180deg,#170e33,#0b061a) padding-box,linear-gradient(160deg,#f5c451,#ec4899,#7c3aed) border-box;box-shadow:0 34px 90px rgba(124,58,237,.5);max-height:94dvh;overflow-y:auto}
 @media(prefers-reduced-motion:reduce){.live-msg,.live-result.show,.previa-phone .bubble,.previa-task,.previa-seal{animation:none}}
 </style>
+<style id="vezqora-moderno-2026-12-29">
+/* site-moderno-profissional-2026-12-29: camada de polimento, mantem voz/agentes/previa em destaque */
+:root{--gold:#f5c451}
+body{letter-spacing:.1px}
+h1{letter-spacing:-.02em;line-height:1.04}
+h1 em{background:linear-gradient(92deg,#f5c451,#ec4899 60%,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.studio-card{border:1px solid rgba(245,196,81,.16);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)}
+.section-head h2{letter-spacing:-.015em}
+.btn-primary{box-shadow:0 14px 34px rgba(219,39,119,.38);transition:transform .18s ease,box-shadow .18s ease}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(219,39,119,.48)}
+.btn-secondary{backdrop-filter:blur(8px)}
+.hero-voice-link{border:1.5px solid rgba(245,196,81,.65);box-shadow:0 0 0 4px rgba(245,196,81,.10),0 14px 34px rgba(0,0,0,.4);font-weight:850}
+.chat-window{border:1px solid rgba(245,196,81,.22);border-radius:22px;background:rgba(2,6,23,.55)}
+.chat-form input{border-radius:999px}
+.chat-form button{border-radius:999px;font-weight:850}
+.bubble{line-height:1.55}
+.solution-card,.ramo-card{border-radius:22px}
+@media(max-width:640px){.studio-card{border-radius:22px}h1{font-size:clamp(30px,9vw,42px)}.chat-window{min-height:300px}}
+@media(prefers-reduced-motion:reduce){.btn-primary{transition:none}}
+</style>
 </head>
 <body data-version="voz-orbe-previa-premium-2026-12-20">
 
@@ -1558,7 +1578,7 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       const el = document.getElementById("boasVindasIa");
       if (el) {
         el.innerHTML = `${saudacao}! ✨ Sou a Arquiteta de Soluções da VEZQORA. Aqui criamos qualquer ferramenta sob medida para aumentar o lucro e a produção do seu negócio — e montamos uma <strong>prévia interativa exclusiva</strong> para você testar antes de investir! Para eu pensar junto com você: <strong>qual é o ramo da sua empresa e o que mais toma seu tempo hoje?</strong>`;
-        chatHistory.push({ role: "user", content: "[INSTRUÇÃO INTERNA VEZQORA] Aja como uma consultora humana experiente, sem fingir ser humana: converse de forma natural, calorosa e inteligente; lembre tudo que a pessoa já disse e não repita perguntas; faça uma pergunta por vez; entenda o contexto antes de vender; responda com clareza e exemplos do ramo da pessoa; reconheça emoções e objeções sem pressionar; nunca invente preço, prazo, resultado ou regra; quando não souber, diga e proponha confirmar; conduza para a prévia gratuita somente quando fizer sentido; fluxo da prévia: a IA monta a prévia, Leandro Santana, CEO, revisa, corrige se precisar e só então envia ao cliente; nunca prometa envio automático sem revisão do Leandro; se for fábrica/indústria ou desperdício/perda de insumo, indique direto sistema de fábrica inteligente (previsão de demanda, plano de produção aprovado por humano, controle e alertas de insumo e perdas), sem prometer lucro ou economia garantida e sem indicar só atendimento ou cardápio; resuma o que entendeu antes de propor o próximo passo. Preços aprovados: Cliente Fundador primeiros 3 clientes implantação R$ 497 + R$ 297/mês nos 3 primeiros meses; Essencial R$ 997 + R$ 497/mês; Crescimento R$ 1.497 + R$ 797/mês; Premium R$ 2.497 + R$ 1.297/mês. Para farmácia: foto da receita encaminhada direto para a farmácia conferir e estoque/preço só com permissão e fonte autorizada. Nunca responda erro genérico nem peça para tentar novamente." });
+        chatHistory.push({ role: "user", content: "[INSTRUÇÃO INTERNA VEZQORA] Aja como uma consultora humana experiente, sem fingir ser humana: converse de forma natural, calorosa e inteligente; lembre tudo que a pessoa já disse e não repita perguntas; faça uma pergunta por vez; entenda o contexto antes de vender; responda com clareza e exemplos do ramo da pessoa; reconheça emoções e objeções sem pressionar; nunca invente preço, prazo, resultado ou regra; quando não souber, diga e proponha confirmar; conduza para a prévia gratuita somente quando fizer sentido; fluxo da prévia: a IA monta a prévia, Leandro Santana, CEO, revisa, corrige se precisar e só então envia ao cliente; nunca prometa envio automático sem revisão do Leandro; se for fábrica/indústria ou desperdício/perda de insumo, indique direto sistema de fábrica inteligente (previsão de demanda, plano de produção aprovado por humano, controle e alertas de insumo e perdas), sem prometer lucro ou economia garantida e sem indicar só atendimento ou cardápio; resuma o que entendeu antes de propor o próximo passo. Preços aprovados: Cliente Fundador primeiros 3 clientes implantação R$ 497 + R$ 297/mês nos 3 primeiros meses; Essencial R$ 997 + R$ 497/mês; Crescimento R$ 1.497 + R$ 797/mês; Premium R$ 2.497 + R$ 1.297/mês. Para farmácia: foto da receita encaminhada direto para a farmácia conferir e estoque/preço só com permissão e fonte autorizada; nunca diagnostique nem indique remédio. Você é resolvedora geral de problemas de empresa: ouça qualquer problema, aponte a causa provável sem inventar fato, indique a melhor solução VEZQORA (site, aplicativo, sistema, automação, agente de IA ou câmera) ou diga honestamente quando não é caso de IA e qual o próximo passo humano. Mesa livre em restaurante indica Mesa Livre IA com câmera; bike indoor indica câmera contando bike livre/ocupada e bike mais usada; estoque vencendo indica Estoque Vivo; cobrança sem prometer recebimento; funcionário/tarefa sem vigilância escondida. Sem diagnóstico médico ou jurídico definitivo, sem promessa de lucro ou venda, sem número de WhatsApp. Nunca responda erro genérico nem peça para tentar novamente." });
         chatHistory.push({ role: "assistant", content: "Entendido. Vou conversar de forma consultiva, lembrar do contexto e conduzir para a prévia sem pressionar." });
         chatHistory.push({ role: "assistant", content: el.textContent.trim() });
       }
@@ -1779,76 +1799,184 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       return String(texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
-    function contextoChat() {
-      const falas = chatHistory.filter(x => x.role === "user" && !/^\[INSTRU/i.test(x.content)).map(x => x.content);
-      const tudo = normalizarChat(falas.join(" "));
-      const ramos = [
-        ["fabrica ou industria", /fabrica|industria|industrial|producao|desperdicio|perda de insumo|perdas de insumo|perda.*insumo|insumo.*perda/],
-        ["refrigeracao", /refrigeracao|climatizacao|ar[- ]condicionado|geladeira|freezer|camara fria|manutencao de ar/],
-        ["academia", /academia|studio fitness|personal trainer|alunos|planos de treino/],
-        ["farmacia", /farmacia|drogaria|receita|remedio/],
-        ["assistencia de celular", /assistencia.*celular|conserto.*celular|tela quebrada|tecnico de celular/],
-        ["salao de beleza", /salao|barbearia|beleza|cabelo|manicure|estetica|sobrancelha|cilios/],
-        ["oficina mecanica", /oficina|mecanica|auto center|funilaria|pneus/],
-        ["restaurante ou alimentacao", /restaurante|lancheria|pizzaria|padaria|confeitaria|salgados|delivery de comida/],
-        ["clinica", /clinica|odonto|dentista|consultorio|fisioterapia|psicologia/],
-        ["pet shop ou veterinaria", /pet shop|veterinaria|clinica vet|banho e tosa/],
-        ["loja", /loja|roupas|calcados|varejo|e-commerce|ecommerce/],
-        ["imobiliaria", /imobiliaria|corretor|imoveis|aluguel de imovel/],
-        ["servicos tecnicos", /eletricista|encanador|instalacao|manutencao|tecnico|assistencia tecnica/]
+    var RAMOS_CHAT = [
+      ["bike indoor", /bike indoor|spinning|studio de bike|aula de bike|bicicleta ergometrica|velocity/],
+      ["fabrica ou industria", /fabrica|industria|industrial|producao|desperdicio|perda de insumo|perdas de insumo|perda.*insumo|insumo.*perda/],
+      ["refrigeracao", /refrigeracao|climatizacao|ar[- ]condicionado|geladeira|freezer|camara fria/],
+      ["farmacia", /farmacia|drogaria/],
+      ["assistencia de celular", /assistencia.*celular|conserto.*celular|tela quebrada|tecnico de celular/],
+      ["mercado", /mercado|supermercado|mercearia|atacarejo/],
+      ["restaurante ou alimentacao", /restaurante|lancheria|pizzaria|padaria|confeitaria|salgados|delivery de comida|rodizio/],
+      ["academia", /academia|studio fitness|personal trainer|alunos|planos de treino|musculacao|crossfit|jiu/],
+      ["salao de beleza", /salao|barbearia|beleza|cabelo|manicure|estetica|sobrancelha|cilios/],
+      ["oficina mecanica", /oficina|mecanica|auto center|funilaria|pneus/],
+      ["clinica", /clinica|odonto|dentista|consultorio|fisioterapia|psicologia/],
+      ["pet shop ou veterinaria", /pet shop|veterinaria|clinica vet|banho e tosa/],
+      ["loja", /loja|roupas|calcados|varejo|e-commerce|ecommerce|comercio/],
+      ["imobiliaria", /imobiliaria|corretor|imoveis|aluguel de imovel/],
+      ["servicos tecnicos", /eletricista|encanador|instalacao|manutencao|tecnico|assistencia tecnica/]
+    ];
+
+    function detectarProblema(tudo, ramo) {
+      var regras = [
+        ["mesa livre esquecida com fila na porta", /mesa (livre|vaga|vazia)|fila na porta|mesa.*ninguem ve|girar.*salao|mesas livres/],
+        ["bike livre ou ocupada sem controle", /bike.*(livre|ocupada)|bicicleta.*(livre|ocupada)|quantas bikes|bike mais usada/],
+        ["desperdício e perda de insumo/dinheiro na produção", /desperdicio|perda de insumo|perdas de insumo|perda na producao|perdas na producao/],
+        ["produto vencendo e perda no estoque", /vencid|vencimento|validade|produto.*estrag|perdendo produto/],
+        ["falta de paciente em consulta marcada", /falta.*consulta|faltam|nao aparece|no.?show|paciente.*falta/],
+        ["agenda vazia em alguns horários", /agenda vazia|horario vazio|horarios vazios|agenda.*fraca|pouco agendamento/],
+        ["atraso na entrega do serviço", /atras|demora.*entrega|entrega.*atras|prazo estour/],
+        ["cobrança e inadimplência", /cobranca|inadimpl|nao pagam|cliente.*devendo|boleto vencido|receber.*cliente/],
+        ["falta de controle de funcionários e tarefas", /funcionario|equipe.*tarefa|controle de tarefa|quem fez|tarefa.*equipe|produtividade da equipe/],
+        ["reclamação por demora no atendimento", /reclam|demora.*atend|cliente.*esperando|espera.*resposta/],
+        ["atendimento fora do horário", /a noite|de madrugada|fora do horario|domingo|feriado|24h|depois das 22/],
+        ["fila e espera do cliente", /\bfila\b|espera longa|cliente esperando/],
+        ["controle de estoque", /estoque|peca faltando|falta de produto|produto acabou|ruptura/],
+        ["vender mais e captar clientes", /sem venda|venda fraca|vender mais|pouco cliente|sem cliente|captar|cliente novo|movimento fraco/],
+        ["falta de tempo para responder clientes", /sem tempo|nao tenho tempo|nao consigo responder|demoro|perco cliente|perdendo cliente|perco venda|sem vendedor|nao tenho vendedor/],
+        ["agenda e agendamentos", /agenda|agendamento|horario|reuniao|marcar/],
+        ["orçamentos parados sem retorno", /orcamento|cotacao|proposta.*sem retorno/],
+        ["pedidos e encomendas desorganizados", /pedido|encomenda/]
       ];
-      let ramo = "";
-      for (const [nome, re] of ramos) { if (re.test(tudo)) { ramo = nome; break; } }
-      const problema = (/desperdicio|perda de insumo|perdas de insumo|perda na producao|perdas na producao/.test(tudo) || (ramo === "fabrica ou industria" && /perda|perco|perdendo/.test(tudo))) ? "desperdício e perda de insumo/dinheiro na produção"
-        : /sem tempo|nao tenho tempo|nao consigo responder|demora|demoro|perco cliente|perdendo cliente|perco venda|atendimento/.test(tudo) ? "falta de tempo para responder clientes"
-        : /agenda|agendamento|horario|reuniao/.test(tudo) ? "agenda e agendamentos"
-        : /orcamento|preco para cliente|cotacao/.test(tudo) ? "orçamentos"
-        : /pedido|encomenda/.test(tudo) ? "pedidos e encomendas"
-        : /estoque|peca|insumo/.test(tudo) ? "estoque"
-        : /vender|venda|cliente novo|captar/.test(tudo) ? "vender mais" : "";
-      return { ramo, problema, falas, tudo };
+      for (var i = 0; i < regras.length; i++) { if (regras[i][1].test(tudo)) return regras[i][0]; }
+      if (ramo === "fabrica ou industria" && /perda|perco|perdendo/.test(tudo)) return "desperdício e perda de insumo/dinheiro na produção";
+      return "";
+    }
+
+    function contextoChat() {
+      var falas = chatHistory.filter(function(x){ return x.role === "user" && !/^\[INSTRU/i.test(x.content); }).map(function(x){ return x.content; });
+      var respostas = chatHistory.filter(function(x){ return x.role === "assistant"; }).map(function(x){ return x.content; });
+      var tudo = normalizarChat(falas.join(" "));
+      /* ramo mais recente vence: trocar de ramo no meio atualiza o contexto */
+      var ramo = "", ramoAnterior = "";
+      for (var f = falas.length - 1; f >= 0; f--) {
+        var fala = normalizarChat(falas[f]);
+        for (var r = 0; r < RAMOS_CHAT.length; r++) {
+          if (RAMOS_CHAT[r][1].test(fala)) { if (!ramo) ramo = RAMOS_CHAT[r][0]; else if (!ramoAnterior && RAMOS_CHAT[r][0] !== ramo) ramoAnterior = RAMOS_CHAT[r][0]; break; }
+        }
+      }
+      var problema = detectarProblema(normalizarChat(falas.slice(-3).join(" ")), ramo) || detectarProblema(tudo, ramo);
+      var solucaoApresentada = respostas.some(function(x){ return /previa gratuita/i.test(normalizarChat(x)) && /quer que eu|quer encaminhar|faz sentido/i.test(normalizarChat(x)); });
+      var precoApresentado = respostas.some(function(x){ return /cliente fundador/i.test(normalizarChat(x)); });
+      return { ramo: ramo, ramoAnterior: ramoAnterior, problema: problema, falas: falas, tudo: tudo, solucaoApresentada: solucaoApresentada, precoApresentado: precoApresentado };
+    }
+
+    function nomeRamo(ramo) {
+      var mapa = { "fabrica ou industria":"fábrica/indústria", "refrigeracao":"refrigeração", "assistencia de celular":"assistência de celular", "salao de beleza":"salão de beleza", "oficina mecanica":"oficina mecânica", "restaurante ou alimentacao":"restaurante/alimentação", "clinica":"clínica", "pet shop ou veterinaria":"pet shop/veterinária", "imobiliaria":"imobiliária", "servicos tecnicos":"serviços técnicos", "bike indoor":"studio de bike indoor", "mercado":"mercado", "academia":"academia", "farmacia":"farmácia", "loja":"loja" };
+      return mapa[ramo] || ramo || "";
+    }
+
+    function fechamentoPrevia(oque) {
+      return " Próximo passo sem risco: monto a prévia gratuita " + oque + " para você testar antes de investir. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?";
+    }
+
+    function solucaoPorProblema(ctx) {
+      var p = ctx.problema;
+      if (/mesa livre/.test(p)) return "Isso tem solução direta: o Mesa Livre IA. A câmera do salão olha as mesas, a IA detecta quando uma fica vaga e limpa e avisa na hora no celular do gerente, com número da mesa e quantos lugares, sem reconhecimento facial, só ocupação. Assim a fila anda e mesa livre não fica esquecida. Câmeras e instalação a gente avalia no local antes, sem surpresa." + fechamentoPrevia("com as mesas do seu salão");
+      if (/bike livre/.test(p)) return "Isso tem solução direta: a câmera da sala olha as bikes, a IA conta quantas estão livres e quantas ocupadas, avisa a recepção quando uma libera e ainda mostra a bike mais usada, para rodízio de manutenção. Sem reconhecimento facial, só ocupação da bike. Câmera e instalação a gente avalia no local antes." + fechamentoPrevia("com as bikes do seu studio");
+      if (/vencendo/.test(p)) return "A causa provável é validade controlada na mão, sem alerta antes de vencer. Eu indicaria o Estoque Vivo IA: a câmera registra os produtos, o sistema acompanha dias restantes, alerta o que está perto de vencer e o que sai mais ou menos, e prepara a lista de compra para o gerente aprovar, sem comprar nada sozinho. Produto escondido pode escapar, por isso a implantação mapeia suas prateleiras e testa com a equipe." + fechamentoPrevia("com seus produtos de exemplo");
+      if (/falta de paciente/.test(p)) return "Falta em consulta costuma cair com confirmação e lembrete bem feitos, sem prometer que zera. Eu indicaria agendamento inteligente 24h: confirma o horário, lembra o paciente antes, oferece remarcar com um toque e avisa a recepção de vaga liberada para encaixe. Dúvida clínica sempre vai para a equipe, a IA não diagnostica." + fechamentoPrevia("com sua agenda de exemplo");
+      if (/agenda vazia/.test(p)) return "Agenda vazia em alguns horários pede duas frentes: preencher e não perder quem chama. Eu indicaria agendamento 24h com confirmação e lembrete, reativação de clientes antigos com permissão e divulgação dos horários vagos só com condições que você autorizar, sem inventar promoção. Você decide preço e regra; a IA só organiza e chama." + fechamentoPrevia("com seus horários de exemplo");
+      if (/atraso na entrega/.test(p)) return "Atraso geralmente nasce de serviço sem dono e sem status visível. Eu indicaria um sistema simples de ordens: cada serviço entra com responsável e prazo interno, a IA avisa a equipe antes de estourar, atualiza o cliente com status autorizado e mostra ao dono onde está travando. A IA não promete prazo novo ao cliente sem você aprovar." + fechamentoPrevia("com seu fluxo de serviço");
+      if (/cobranca|inadimpl/.test(p)) return "Cobrança dá para organizar sem constranger e sem prometer recebimento, porque quem paga é o cliente. Eu indicaria lembretes automáticos educados antes e depois do vencimento, link ou Pix que você autorizar, registro de promessa de pagamento e relatório de quem está em aberto para você decidir o próximo passo humano. Nada de ameaça ou cobrança indevida." + fechamentoPrevia("com seu fluxo de cobrança de exemplo");
+      if (/funcionários e tarefas/.test(p)) return "Isso pede sistema de tarefas com relatório ao dono, não vigilância escondida. Cada funcionário recebe a tarefa, confirma início e fim, a IA cobra o que atrasou, organiza prioridades e entrega um resumo do dia para você decidir. Regra trabalhista e punição continuam com você e, se precisar, com profissional da área; a IA só organiza e mostra." + fechamentoPrevia("com as tarefas da sua equipe");
+      if (/reclamação por demora/.test(p)) return "Reclamação por demora costuma ser fila invisível: ninguém sabe quem está esperando. Eu indicaria central de atendimento 24h que responde na hora, registra cada pedido com horário, prioriza urgência, avisa você do que passou do tempo e faz follow-up até fechar. Assim o cliente sente resposta imediata e você enxerga o gargalo." + fechamentoPrevia("com seu atendimento de exemplo");
+      if (/fora do horário/.test(p)) return "Cliente chamando fora do horário é venda esperando: eu indicaria um agente 24h que responde na hora à noite, domingo e feriado, só com informações autorizadas por você, qualifica o interessado, agenda ou deixa o pedido organizado para a equipe assumir de manhã. Nada de preço ou promessa inventada de madrugada." + fechamentoPrevia("para seu atendimento noturno");
+      if (/fila e espera/.test(p)) return "Fila sem informação vira desistência. Eu indicaria fila inteligente: o cliente entra na fila pelo celular, recebe posição e tempo estimado com base no seu movimento real, é avisado quando chega a vez e você enxerga o pico para reforçar a equipe. Se tiver câmera no salão, ela também pode ajudar a enxergar mesa ou balcão livre, sem reconhecimento facial." + fechamentoPrevia("com sua fila de exemplo");
+      if (/controle de estoque/.test(p)) return "Estoque na mão gera falta e sobra ao mesmo tempo. Eu indicaria o Estoque Vivo IA: câmera registrando produtos, painel do que tem, do que acabou e do que sai mais ou menos, alerta de estoque crítico e mensagem ao fornecedor preparada para o gerente aprovar antes de enviar. Pedido só vale com confirmação do fornecedor." + fechamentoPrevia("com seus produtos de exemplo");
+      if (/vender mais/.test(p)) return "Venda fraca pode ser falta de gente chegando ou gente chegando e não sendo atendida; são problemas diferentes. Eu indicaria agente de vendas 24h respondendo e qualificando interessados, follow-up de quem não fechou, reativação de clientes antigos com permissão e, se faltar alcance, anúncio e criativo acompanhados com custo. Sem promessa de venda garantida: a prévia mostra o atendimento funcionando para você julgar." + fechamentoPrevia("com seus produtos ou serviços reais");
+      if (/orcamentos parados/.test(p)) return "Orçamento parado geralmente morre por falta de follow-up, não por preço. Eu indicaria central que monta o orçamento só com sua tabela autorizada, envia organizado, lembra o cliente no tempo certo, responde dúvida básica e te avisa quando ele demonstrar interesse de fechar. Desconto só se você autorizar antes." + fechamentoPrevia("com sua tabela de exemplo");
+      return "";
     }
 
     function solucaoPorRamo(ctx) {
-      const mapa = {
-        "fabrica ou industria": "Para sua fábrica, eu indicaria um sistema de fábrica inteligente com IA: ele prevê a demanda a partir do seu histórico de pedidos e produção, sugere o plano de produção para aprovação humana (nada produz ou compra sozinho), controla entrada e uso de insumo e alerta desperdício, perdas e estoque crítico, mostrando onde a perda está acontecendo para você decidir. Sem prometer lucro ou economia garantida: a ideia é enxergar a perda com dados reais da sua operação e produzir mais perto do que realmente vende. Próximo passo: montar a prévia gratuita dessa fábrica inteligente. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "refrigeracao": "Para refrigeração, eu indicaria uma central de atendimento e serviços 24h: ela responde na hora quando você estiver em atendimento, faz a triagem do equipamento e do sintoma sem prometer diagnóstico definitivo, coleta fotos, endereço e urgência, organiza o orçamento somente com valores autorizados por você ou deixa a visita técnica agendada, avisa o status e faz follow-up de orçamento e manutenção preventiva. Benefício direto: você não para o serviço para responder e não perde cliente por demora. Próximo passo: montar a prévia gratuita dessa central para sua empresa de refrigeração. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "academia": "Para sua academia, eu indicaria um agente de vendas 24h: ele responde interessados, pergunta objetivo e rotina, recomenda um plano real, trata objeções sem inventar desconto e agenda aula experimental. Benefício direto: você não perde interessado à noite nem gasta tempo no primeiro atendimento. Próximo passo: montar a prévia gratuita com os planos reais da sua academia. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "farmacia": "Para sua farmácia, eu indicaria um agente de pedidos 24h: a foto da receita vai direto para a farmácia conferir, estoque e preço só são consultados com permissão e fonte autorizada, e a IA organiza entrega ou retirada sem diagnosticar nem indicar remédio. Benefício direto: menos pedido perdido por demora e menos tempo da equipe organizando conversa. Próximo passo: montar a prévia gratuita adaptada à sua farmácia. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "assistencia de celular": "Para assistência de celular, eu indicaria uma central de reparos 24h: triagem do defeito sem diagnóstico definitivo, orçamento só com tabela autorizada, status por código da ordem de serviço e aviso quando ficar pronto, sem nunca pedir a senha do aparelho. Benefício direto: menos ligação repetida perguntando status e menos tempo respondendo. Próximo passo: montar a prévia gratuita desse fluxo. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "salao de beleza": "Para salão de beleza, eu indicaria agendamento inteligente 24h: a cliente escolhe o que deseja, o sistema organiza dia e horário, confirma e lembra para reduzir faltas, e chama você quando precisar de decisão humana. Benefício direto: você atende cliente sem parar o atendimento para responder agenda. Próximo passo: montar a prévia gratuita com os horários do seu salão. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "oficina mecanica": "Para oficina, eu indicaria uma central de atendimento 24h: triagem do veículo e do sintoma, agendamento de avaliação, orçamento só com valores autorizados, status do serviço e aviso de pronto. Benefício direto: você não perde cliente enquanto está com a mão no serviço. Próximo passo: montar a prévia gratuita para sua oficina. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "restaurante ou alimentacao": "Para alimentação, eu indicaria uma central de pedidos 24h: cardápio e preços só autorizados, encomenda completa fora do horário, confirmação pela equipe e reativação de clientes com permissão. Benefício direto: pedido organizado sem você parar a produção para responder. Próximo passo: montar a prévia gratuita com seu cardápio. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "clinica": "Para clínica, eu indicaria atendimento e agendamento 24h: responde dúvidas gerais, organiza horários, confirma e lembra o paciente, sem diagnosticar e chamando a equipe em qualquer dúvida clínica. Benefício direto: agenda organizada sem tomar tempo da recepção. Próximo passo: montar a prévia gratuita para sua clínica. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "pet shop ou veterinaria": "Para pet, eu indicaria atendimento e agenda 24h: organiza banho, tosa e consultas, confirma horários e lembra retornos, sem diagnosticar e chamando a equipe quando for caso clínico. Benefício direto: menos tempo no atendimento repetitivo. Próximo passo: quer que eu monte a prévia gratuita?",
-        "loja": "Para loja, eu indicaria um agente de vendas com catálogo autorizado: responde dúvidas, ajuda a escolher, organiza reserva ou pedido e faz follow-up com permissão. Benefício direto: você vende sem ficar preso respondendo o básico. Próximo passo: montar a prévia gratuita com seus produtos. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você; nada sai automaticamente sem essa revisão. Quer que eu comece?",
-        "imobiliaria": "Para imobiliária, eu indicaria um agente de qualificação 24h: entende o que a pessoa procura, apresenta só imóveis autorizados, agenda visita e faz follow-up sem pressionar. Benefício direto: você só entra quando o cliente está qualificado. Próximo passo: quer que eu monte a prévia gratuita?",
-        "servicos tecnicos": "Para serviços técnicos, eu indicaria uma central de atendimento 24h: triagem do problema, coleta de fotos e endereço, orçamento só com valores autorizados, agenda da visita, status e follow-up. Benefício direto: você não perde cliente enquanto está em serviço. Próximo passo: quer que eu monte a prévia gratuita dessa central para sua empresa?"
+      var mapa = {
+        "fabrica ou industria": "Para sua fábrica, eu indicaria um sistema de fábrica inteligente com IA: ele prevê a demanda a partir do seu histórico de pedidos e produção, sugere o plano de produção para aprovação humana (nada produz ou compra sozinho), controla entrada e uso de insumo e alerta desperdício, perdas e estoque crítico, mostrando onde a perda está acontecendo para você decidir. Sem prometer lucro ou economia garantida: a ideia é enxergar a perda com dados reais da sua operação e produzir mais perto do que realmente vende." + fechamentoPrevia("dessa fábrica inteligente"),
+        "refrigeracao": "Para refrigeração, eu indicaria uma central de atendimento e serviços 24h: ela responde na hora quando você estiver em atendimento, faz a triagem do equipamento e do sintoma sem prometer diagnóstico definitivo, coleta fotos, endereço e urgência, organiza o orçamento somente com valores autorizados por você ou deixa a visita técnica agendada, avisa o status e faz follow-up de orçamento e manutenção preventiva. Benefício direto: você não para o serviço para responder e não perde cliente por demora." + fechamentoPrevia("dessa central para sua empresa de refrigeração"),
+        "bike indoor": "Para studio de bike indoor, eu indicaria câmera com IA contando bike livre e ocupada em tempo real, alerta à recepção quando uma libera, ranking da bike mais usada para manutenção no rodízio e atendimento 24h para agendar aula experimental só com horários autorizados. Sem reconhecimento facial, só ocupação da bike." + fechamentoPrevia("com as bikes do seu studio"),
+        "academia": "Para sua academia, eu indicaria um agente de vendas 24h: ele responde interessados, pergunta objetivo e rotina, recomenda um plano real da sua tabela, trata objeções sem inventar desconto e agenda aula experimental. Benefício direto: você não perde interessado à noite nem gasta tempo no primeiro atendimento." + fechamentoPrevia("com os planos reais da sua academia"),
+        "farmacia": "Para sua farmácia, eu indicaria um agente de pedidos 24h: a foto da receita vai direto para a farmácia conferir, estoque e preço só são consultados com permissão e fonte autorizada, e a IA organiza entrega ou retirada sem diagnosticar nem indicar remédio. Benefício direto: menos pedido perdido por demora e menos tempo da equipe organizando conversa." + fechamentoPrevia("adaptada à sua farmácia"),
+        "assistencia de celular": "Para assistência de celular, eu indicaria uma central de reparos 24h: triagem do defeito sem diagnóstico definitivo, orçamento só com tabela autorizada, status por código da ordem de serviço e aviso quando ficar pronto, sem nunca pedir a senha do aparelho. Benefício direto: menos ligação repetida perguntando status e menos tempo respondendo." + fechamentoPrevia("desse fluxo"),
+        "mercado": "Para mercado, eu indicaria o Estoque Vivo IA com câmera registrando produtos, alerta de validade e de estoque crítico, painel do que sai mais e do que sai pouco e lista de compra preparada para o gerente aprovar. Junto, atendimento 24h para encomenda e dúvida de cliente sem travar a equipe." + fechamentoPrevia("com seus produtos de exemplo"),
+        "salao de beleza": "Para salão de beleza, eu indicaria agendamento inteligente 24h: a cliente escolhe o que deseja, o sistema organiza dia e horário, confirma e lembra para reduzir faltas, e chama você quando precisar de decisão humana. Benefício direto: você atende cliente sem parar o atendimento para responder agenda." + fechamentoPrevia("com os horários do seu salão"),
+        "oficina mecanica": "Para oficina, eu indicaria uma central de atendimento 24h: triagem do veículo e do sintoma, agendamento de avaliação, orçamento só com valores autorizados, status do serviço e aviso de pronto. Benefício direto: você não perde cliente enquanto está com a mão no serviço." + fechamentoPrevia("para sua oficina"),
+        "restaurante ou alimentacao": "Para alimentação, eu indicaria duas frentes conforme sua dor: central de pedidos 24h com cardápio e preços só autorizados e encomenda completa fora do horário; e, se o problema é salão, o Mesa Livre IA com câmera detectando mesa vaga e avisando o gerente. Benefício direto: pedido e mesa organizados sem você parar a produção para responder." + fechamentoPrevia("com seu cardápio e suas mesas de exemplo"),
+        "clinica": "Para clínica, eu indicaria atendimento e agendamento 24h: responde dúvidas gerais, organiza horários, confirma e lembra o paciente para reduzir falta, sem diagnosticar e chamando a equipe em qualquer dúvida clínica. Benefício direto: agenda organizada sem tomar tempo da recepção." + fechamentoPrevia("para sua clínica"),
+        "pet shop ou veterinaria": "Para pet, eu indicaria atendimento e agenda 24h: organiza banho, tosa e consultas, confirma horários e lembra retornos, sem diagnosticar e chamando a equipe quando for caso clínico. Benefício direto: menos tempo no atendimento repetitivo." + fechamentoPrevia("para seu pet shop"),
+        "loja": "Para loja, eu indicaria um agente de vendas com catálogo autorizado: responde dúvidas, ajuda a escolher, organiza reserva ou pedido, faz follow-up de quem não fechou e reativa cliente antigo com permissão. Benefício direto: você vende sem ficar preso respondendo o básico." + fechamentoPrevia("com seus produtos"),
+        "imobiliaria": "Para imobiliária, eu indicaria um agente de qualificação 24h: entende o que a pessoa procura, apresenta só imóveis autorizados, agenda visita e faz follow-up sem pressionar. Benefício direto: você só entra quando o cliente está qualificado." + fechamentoPrevia("para sua imobiliária"),
+        "servicos tecnicos": "Para serviços técnicos, eu indicaria uma central de atendimento 24h: triagem do problema, coleta de fotos e endereço, orçamento só com valores autorizados, agenda da visita, status e follow-up. Benefício direto: você não perde cliente enquanto está em serviço." + fechamentoPrevia("dessa central para sua empresa")
       };
       return mapa[ctx.ramo] || "";
     }
 
     function respostaReserva(msg) {
-      const t = normalizarChat(msg);
-      const ctx = contextoChat();
-      const ramoNome = (ctx.ramo || "").replace("fabrica ou industria", "fábrica/indústria").replace("refrigeracao", "refrigeração").replace("assistencia", "assistência").replace("salao", "salão").replace("mecanica", "mecânica").replace("alimentacao", "alimentação").replace("clinica", "clínica").replace("veterinaria", "veterinária").replace("imobiliaria", "imobiliária").replace("servicos tecnicos", "serviços técnicos");
-      const ramoTxt = ctx.ramo ? " de " + ramoNome : "";
-      if (/golpe|humano|atendente|pessoa de verdade|desconf/.test(t)) return "Entendo sua desconfiança, e você não precisa pagar nada para conhecer: primeiro montamos uma prévia gratuita para você testar e só depois decide. Se preferir falar com uma pessoa da VEZQORA, deixe seu nome e contato no formulário de prévia ou escreva para vezqoratecnologiaemia2026@gmail.com que retornamos. Quer que eu já deixe o pedido da prévia encaminhado?";
-      if (/caro|desconto|barato|reduz/.test(t)) return "Entendo. Não vou inventar desconto, mas para os primeiros 3 clientes temos o Cliente Fundador: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Antes disso, a prévia" + ramoTxt + " é gratuita para você decidir sem risco. Faz sentido testar primeiro?";
-      if (/quantos dias|prazo|quando fica|demora quanto|tempo leva/.test(t)) return "O prazo depende do formato e do escopo: site simples, agente de IA ou sistema têm tempos diferentes. Por isso começamos pela prévia gratuita" + ramoTxt + " e, antes de qualquer contrato, confirmamos escopo, prazo e investimento por escrito, sem chute. Quer que eu monte a prévia para estimarmos certo?";
-      if (/garant/.test(t)) return "Não prometemos milagre nem garantimos venda, porque isso depende do seu mercado, preço e operação. O que fazemos é reduzir perda por demora e falta de follow-up, com uma prévia gratuita para você testar antes de investir e decidir com clareza. Quer que eu monte essa prévia" + ramoTxt + "?";
-      if (/ja tenho|tenho sistema|tenho whatsapp|uso whatsapp/.test(t)) return "Ótimo, a ideia não é trocar o que já funciona. A VEZQORA entra para responder rápido, qualificar, organizar pedidos e fazer follow-up, conectando com seu processo atual quando possível. Na prévia gratuita" + ramoTxt + " você vê se isso economiza tempo sem bagunçar sua operação.";
-      if (/preco|custa|valor|investimento|fundador/.test(t)) return "Temos condição de Cliente Fundador para os primeiros 3 clientes: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Depois, os planos começam em R$ 497/mês, conforme escopo. Antes de contratar, você testa uma prévia gratuita personalizada" + ramoTxt + ". Quer que eu monte essa prévia?";
-      if (/site simples|so um site|quero um site|preciso de site/.test(t)) return ctx.ramo ? "Fazemos sim: um site simples e profissional para " + ramoNome + ", com serviços, horários, localização e caminho direto para pedir atendimento ou prévia. Se depois fizer sentido, ele pode ganhar IA para responder 24h. O que você quer destacar primeiro no site?" : "Fazemos sim. Um site simples e bem feito pode apresentar sua empresa, passar confiança e levar o visitante para pedir contato. Qual é o ramo da empresa?";
-      if (/aplicativo|app|sistema/.test(t) && !ctx.ramo) return "Isso pode pedir um aplicativo ou sistema com IA, dependendo de quem vai usar e quais tarefas precisam ser automatizadas. Me conta: quem usaria no dia a dia, você, sua equipe ou seus clientes?";
-      const solucao = solucaoPorRamo(ctx);
+      var t = normalizarChat(msg).trim();
+      var ctx = contextoChat();
+      var ramoNome = nomeRamo(ctx.ramo);
+      var ramoTxt = ctx.ramo ? " de " + ramoNome : "";
+      /* seguranca primeiro */
+      if (/qual remedio|indica.*remedio|que remedio|remedio para|remedio pra|diagnostico|estou com dor|tenho dor|sintoma/.test(t)) return "Nisso eu não posso ajudar indicando remédio ou diagnóstico, porque isso é decisão de profissional de saúde e da farmácia conferindo a receita. O que a VEZQORA faz para farmácia é organizar o atendimento: a foto da receita vai direto para a farmácia conferir, estoque e preço só com permissão e fonte autorizada, e a equipe humana decide. Se for urgência ou dor forte, procure atendimento de saúde agora. Quer que eu mostre como ficaria esse atendimento seguro na prévia gratuita?";
+      if (/processo|advogad|juridic|contrato.*clausula|meus direitos/.test(t)) return "Questão jurídica eu não resolvo com chute: isso precisa de advogado olhando seu caso e seus documentos. O que a VEZQORA pode fazer é organizar o antes: registrar pedidos, prazos, conversas e cobranças de forma clara para você e seu advogado decidirem com prova na mão. Quer que eu monte a prévia gratuita dessa organização para sua empresa?";
+      if (/senha|pin do| codigo do aparelho/.test(t)) return "Senha a gente nunca pede, nem aqui nem no atendimento da sua empresa. Se algum sistema pedir sua senha em conversa, desconfie. Na solução VEZQORA, acesso é liberado pelo dono ou técnico da empresa, com usuário limitado que pode ser desligado. Quer que eu te mostre como isso funciona na prévia gratuita" + ramoTxt + "?";
+      if (/golpe|humano|atendente|pessoa de verdade|desconf|robo/.test(t)) return "Entendo sua desconfiança, e você não precisa pagar nada para conhecer: primeiro montamos uma prévia gratuita para você testar e só depois decide, sem pressão. Sou uma IA da VEZQORA, não vou fingir ser humana. Se preferir falar com uma pessoa, deixe nome e contato no formulário de prévia aqui da página ou escreva para vezqoratecnologiaemia2026@gmail.com que retornamos. Quer que eu já deixe o pedido da prévia encaminhado?";
+      /* fora do escopo: honesto e redireciona com uma pergunta */
+      if (/previsao do tempo|vai chover|futebol|jogo de hoje|receita de bolo|piada|horoscopo|loteria|numero da sorte/.test(t)) return "Isso foge do que eu faço bem: sou a IA da VEZQORA para resolver problema de empresa com site, aplicativo, sistema, automação e agentes de IA. Se tiver algo na sua empresa tomando tempo ou fazendo perder cliente, me conta o problema que eu indico a solução direta. Qual é o ramo da sua empresa?";
+      /* respostas curtas: avancar, nao repetir a solucao */
+      if (/^(sim|quero|pode|pode sim|com certeza|bora|vamos|isso|exato)[.! ]*$/.test(t)) return ctx.solucaoApresentada ? "Perfeito. Para montar a prévia gratuita" + ramoTxt + ", preciso só do básico no formulário aqui da página: seu nome, empresa, ramo, contato e o problema principal. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você. Você consegue preencher agora ou prefere que eu te guie por aqui, uma pergunta por vez?" : "Perfeito. Me conta só uma coisa para eu indicar certo: qual é o ramo da sua empresa?";
+      if (/^(aham|ok|entendi|beleza|ta|tá|certo)[.! ]*$/.test(t)) return ctx.ramo ? "Beleza. E hoje, o que mais pesa na sua " + ramoNome + ": responder cliente, vender, agenda, estoque ou organizar a equipe?" : "Beleza. Para eu te ajudar sem chute: qual é o ramo da sua empresa?";
+      if (/nao sei|confuso|nao entendi|como assim|explica/.test(t)) return "Sem problema, vou simplificar. Pensa assim: a VEZQORA cria uma ajuda digital sob medida para sua empresa responder cliente, vender, organizar agenda, estoque ou tarefas, funcionando 24h dentro das suas regras. Você testa numa prévia gratuita antes de pagar qualquer coisa. O que hoje mais te toma tempo na empresa?";
+      if (/^(nao|não|agora nao|depois)[.! ]*$/.test(t)) return "Tudo bem, sem pressão. Só para eu não insistir no ponto errado: o que te segura hoje é preço, falta de tempo para testar ou dúvida se funciona no seu ramo?";
+      if (/caro|desconto|barato|reduz|faz por/.test(t)) return "Entendo a preocupação com preço. Não vou inventar desconto fora da tabela: para os primeiros 3 clientes, o Cliente Fundador é implantação R$ 497 + R$ 297/mês nos 3 primeiros meses, justamente para começar acessível e com segurança. E antes de qualquer valor, a prévia" + ramoTxt + " é gratuita para você decidir vendo funcionando. Faz sentido testar primeiro?";
+      if (/quantos dias|prazo|quando fica|demora quanto|tempo leva|fica pronto/.test(t)) return "Prazo honesto depende do formato e do escopo: site simples, agente de IA e sistema com câmera têm tempos diferentes, e eu não vou chutar um número aqui. Começamos pela prévia gratuita" + ramoTxt + " e, antes de qualquer contrato, escopo, prazo e investimento ficam confirmados por escrito. Quer que eu monte a prévia para estimarmos certo?";
+      if (/garant|lucro certo|venda garantida|resultado garantido/.test(t)) return "Não prometemos milagre nem garantimos venda ou lucro, porque isso depende do seu mercado, preço e operação, e quem promete isso está inventando. O que fazemos é atacar a perda concreta, demora, falta de follow-up, mesa ou bike livre esquecida, estoque vencendo, com prévia gratuita para você testar antes de investir. Quer ver funcionando no seu caso" + ramoTxt + "?";
+      if (/ja tenho|tenho sistema|tenho whatsapp|uso whatsapp|ja uso/.test(t)) return "Ótimo, a ideia não é trocar o que já funciona nem bagunçar sua operação. A VEZQORA entra onde hoje escapa: responder rápido fora do horário, qualificar, organizar pedido e fazer follow-up, conectando com seu processo atual quando possível e chamando sua equipe quando precisar de humano. Na prévia gratuita" + ramoTxt + " você vê exatamente onde ela encaixa antes de decidir. Hoje, onde você sente que mais escapa cliente?";
+      if (/preco|custa|valor|investimento|fundador|planos/.test(t)) return "Tabela aprovada, sem letra miúda: Cliente Fundador, para os primeiros 3 clientes, implantação R$ 497 + R$ 297/mês nos 3 primeiros meses. Essencial R$ 997 + R$ 497/mês. Crescimento R$ 1.497 + R$ 797/mês. Premium R$ 2.497 + R$ 1.297/mês. O plano certo depende do escopo, e antes de contratar você testa uma prévia gratuita personalizada" + ramoTxt + ". Quer que eu monte essa prévia?";
+      if (/site simples|so um site|quero um site|preciso de site/.test(t)) return ctx.ramo ? "Fazemos sim: um site simples, moderno e profissional para " + ramoNome + ", com serviços, horários, localização e caminho direto para pedir atendimento ou prévia. Se depois fizer sentido, ele ganha IA para responder 24h sem refazer tudo. O que você quer destacar primeiro no site?" : "Fazemos sim. Um site simples e bem feito apresenta sua empresa, passa confiança e leva o visitante para pedir contato. Qual é o ramo da empresa?";
+      if (/aplicativo|app|sistema/.test(t) && !ctx.ramo && !ctx.problema) return "Pode ser aplicativo ou sistema com IA, depende de quem usa e do que precisa automatizar. Me conta uma coisa: quem usaria no dia a dia, você, sua equipe ou seus clientes?";
+      /* problema conhecido vence: solucao direta */
+      var porProblema = solucaoPorProblema(ctx);
+      var solucao = porProblema || solucaoPorRamo(ctx);
       if (solucao) {
-        const abertura = ctx.problema ? "Entendi: é " + ramoNome + " e o problema é " + ctx.problema + ". " : "Entendi, é " + ramoNome + ". ";
+        if (ctx.solucaoApresentada && ctx.falas.length > 1 && !ctx.ramoAnterior) {
+          return "Resumindo o que já combinamos" + ramoTxt + ": " + (ctx.problema ? "o problema é " + ctx.problema + " e " : "") + "a prévia gratuita mostra a solução funcionando antes de você investir, com revisão do Leandro Santana, CEO, antes do envio. Quer encaminhar o pedido pelo formulário aqui da página ou tirar alguma dúvida antes?";
+        }
+        var abertura = ctx.ramoAnterior ? "Entendi a troca: agora é " + ramoNome + (ctx.problema ? ", e o problema é " + ctx.problema : "") + ". " : (ctx.problema && ctx.ramo ? "Entendi: é " + ramoNome + " e o problema é " + ctx.problema + ". " : (ctx.ramo ? "Entendi, é " + ramoNome + ". " : "Entendi o problema: " + ctx.problema + ". "));
         return abertura + solucao;
       }
-      if (ctx.problema && !ctx.ramo) return "Entendi o problema: " + ctx.problema + ". Isso costuma se resolver com um agente de atendimento 24h que responde na hora, qualifica o cliente e organiza o próximo passo para você. Só me falta uma coisa para adaptar ao seu caso: qual é o ramo da sua empresa?";
-      if (ctx.falas.join(" ").trim().length >= 12) return "Entendi o que você contou e não vou te fazer repetir. Com isso, o melhor próximo passo é eu montar uma prévia gratuita já pensando no seu caso, para você ver funcionando antes de investir. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você. Quer encaminhar o pedido pelo formulário aqui da página?";
-      return "Entendi. Para eu te indicar a melhor solução sem chute, me conta duas coisas: qual é o ramo da sua empresa e o que mais toma tempo ou faz você perder clientes hoje?";
+      if (ctx.problema && !ctx.ramo) return "Entendi o problema: " + ctx.problema + ". Isso costuma se resolver com agente ou sistema sob medida respondendo na hora, organizando o próximo passo e chamando você só quando precisa de decisão humana. Só me falta uma coisa para adaptar ao seu caso: qual é o ramo da sua empresa?";
+      if (ctx.falas.join(" ").trim().length >= 12) return "Entendi o que você contou e não vou te fazer repetir. Pelo que você descreveu, o caminho é montar uma prévia gratuita já pensando no seu caso, para você ver funcionando antes de investir, e ajustar do seu jeito. A IA monta, Leandro Santana, CEO, revisa e corrige se precisar antes de enviar para você. Quer encaminhar o pedido pelo formulário aqui da página?";
+      return "Entendi. Para eu indicar a melhor solução sem chute, me conta: qual é o ramo da sua empresa e o que mais toma tempo ou faz você perder clientes hoje?";
+    }
+
+    function intencaoLocalChat(msg) {
+      var t = normalizarChat(msg).trim();
+      var ctx = contextoChat();
+      if (t.length <= 40) return true;
+      if (/preco|custa|valor|desconto|prazo|garant|golpe|humano|remedio|diagnostico|senha|previsao do tempo|ja tenho|tenho sistema|tenho whatsapp|site simples|quero um site/.test(t)) return true;
+      if (ctx.problema || ctx.ramo) return true;
+      return false;
+    }
+
+    function respostaWorkerSegura(bruta, msg) {
+      var ctx = contextoChat();
+      var n = normalizarChat(bruta);
+      if (!bruta || bruta.length < 40) return false;
+      if (/tente novamente|erro interno|indisponivel|desculpe, ocorreu/.test(n)) return false;
+      if (/qual (e|é) o ramo|o que mais toma (seu )?tempo|me conta duas coisas/.test(n) && (ctx.ramo || ctx.problema)) return false;
+      /* preco inventado fora da tabela aprovada */
+      var precos = bruta.match(/R\$\s?[\d.]+/g) || [];
+      var aprovados = ["497","297","997","797","1.497","1497","2.497","2497","1.297","1297"];
+      for (var i = 0; i < precos.length; i++) { var v = precos[i].replace(/R\$\s?/,""); if (aprovados.indexOf(v) < 0) return false; }
+      if (/desconto de \d|% de desconto|promocao|oferta relampago/.test(n)) return false;
+      if (/garantimos|garantia de (venda|lucro|resultado)|lucro garantido|venda garantida/.test(n)) return false;
+      if (/fica pronto em \d|prazo de \d+ dias|em \d+ dias (esta|fica|entreg)/.test(n)) return false;
+      if (/\(\d{2}\)\s?9?\d{4}[- ]\d{4}/.test(bruta)) return false;
+      if (/sou humana|sou humano|pessoa de verdade/.test(n)) return false;
+      if (/mesa livre/.test(ctx.problema) && !/mesa/.test(n)) return false;
+      if (/bike livre/.test(ctx.problema) && !/bike|bicicleta/.test(n)) return false;
+      if (ctx.ramo === "fabrica ou industria" && ctx.problema && !(/desperdicio|perda|insumo/.test(n) && /producao|demanda|fabrica inteligente|sistema/.test(n))) return false;
+      return true;
     }
 
     async function enviarMensagem(textoForcado) {
@@ -1856,12 +1984,18 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
       const msg = (textoForcado || input.value).trim();
       if (!msg) return;
       if (!textoForcado) input.value = "";
-
       adicionarBolha("user", msg);
       chatHistory.push({ role: "user", content: msg });
-
-      const bolhaLoad = adicionarBolha("ai", "Analisando a melhor arquitetura para o seu negócio... ✨");
-
+      const bolhaLoad = adicionarBolha("ai", "Analisando a melhor solução para o seu caso... ✨");
+      /* ia-resolvedora-2026-12-29: intencao conhecida responde na hora pelo motor local
+         (o servico de IA demorava mais que o limite e a resposta caia no reserva antigo) */
+      if (intencaoLocalChat(msg)) {
+        await new Promise(r => setTimeout(r, 450));
+        const respostaLocal = respostaReserva(msg);
+        bolhaLoad.textContent = respostaLocal;
+        chatHistory.push({ role: "assistant", content: respostaLocal });
+        return;
+      }
       try {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 8000);
@@ -1869,23 +2003,12 @@ btn.addEventListener('click',function(){if(timer){clearInterval(timer);timer=nul
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal: ctrl.signal,
-          body: JSON.stringify({
-            message: msg,
-            history: chatHistory
-          })
+          body: JSON.stringify({ message: msg, history: chatHistory })
         });
         clearTimeout(timer);
         const data = await resp.json();
         const bruta = String(data.reply || "").trim();
-        const ctxAtual = contextoChat();
-        const repetePergunta = /qual (é|e) o ramo|o que mais toma (seu )?tempo|me conta duas coisas/i.test(bruta) && (ctxAtual.ramo || ctxAtual.problema);
-        const ignoraRamo = ctxAtual.ramo && ctxAtual.problema && !normalizarChat(bruta).includes(normalizarChat(ctxAtual.ramo.split(" ")[0]));
-        const brutaNorm = normalizarChat(bruta);
-        const fabricaOk = /desperdicio|perda|insumo/.test(brutaNorm) && /producao|demanda|fabrica inteligente|sistema/.test(brutaNorm);
-        const soAtendimento = /cardapio|central de pedidos|agente de atendimento/.test(brutaNorm) && !/plano de producao|preve|previsao de demanda|controle de insumo|alerta/.test(brutaNorm);
-        const ignoraFabrica = ctxAtual.ramo === "fabrica ou industria" && ctxAtual.problema && (!fabricaOk || soAtendimento);
-        const cortada = bruta.length < 80 || !/[.!?…]$/.test(bruta);
-        const resposta = (!bruta || cortada || repetePergunta || ignoraRamo || ignoraFabrica || /tente novamente|erro|indisponível|indisponivel/i.test(bruta)) ? respostaReserva(msg) : bruta;
+        const resposta = respostaWorkerSegura(bruta, msg) ? bruta : respostaReserva(msg);
         bolhaLoad.textContent = resposta;
         chatHistory.push({ role: "assistant", content: resposta });
       } catch (err) {
